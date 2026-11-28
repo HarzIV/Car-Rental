@@ -11,17 +11,14 @@
             "id": "b95a0832ca9ee06c",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "UI Structure.canvas",
-                "viewState": {
-                  "x": -169.17948701220416,
-                  "y": 529.4023009053152,
-                  "zoom": -0.9999999999999999
-                }
+                "file": "SixtSevenst_UML_Obsidian.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "UI Structure"
+              "icon": "lucide-file",
+              "title": "SixtSevenst_UML_Obsidian"
             }
           }
         ]
@@ -195,7 +192,8 @@
   "active": "b95a0832ca9ee06c",
   "lastOpenFiles": [
     "Pasted image 20261119182915.png",
-    "Welcome.md",
-    "UI Structure.canvas"
+    "SixtSevenst_UML_Obsidian.md",
+    "UI Structure.canvas",
+    "Welcome.md"
   ]
 }
