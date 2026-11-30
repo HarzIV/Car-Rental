@@ -75,16 +75,12 @@ public class UserRepository {
      * Searches for a user in the users.json
      * 
      * @param userName  The username
-     * @param password  The password (not hashed)
      *
      * @return  Returns a {@code User} object containing the users data if the 
-     *          login was successful or {@code null} if the JSON file was
-     *          not found, wrongly formatted or the userName or password
-     *          was incorrect
+     *          user was found or {@code null} if the JSON file was
+     *          not found, wrongly formatted or the user wasn't found
      */
-    public static User getUser(String userName, String password) {
-        String hashedPassword = Hash.sha256(password);
-
+    public static User getUser(String userName) {
         User result = null;
 
         try {
@@ -104,21 +100,13 @@ public class UserRepository {
                     // current user is not the one
                     continue;
                 }
-                    
-                // compare hashed password
-                String currentHashedPassword = user.get("hashedPassword").getAsString();
-                if (!currentHashedPassword.equals(hashedPassword)) {
-                    // wrong password
-                    break;
-                }
+
+                int userID = i;
+                User.Role role = User.Role.stringToEnum(user.get("role").toString());
+                String hashedPassword = user.get("hashedPassword").getAsString();
 
                 // assign the user
-                result = new User();
-                result.userID = i;
-                result.userName = userName;
-                        
-                String role = user.get("role").toString();
-                result.role = User.Role.stringToEnum(role);
+                result = new User(userName, userID, role, hashedPassword);
             }
         }
         catch (Exception e) {

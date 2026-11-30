@@ -26,7 +26,60 @@ public class User {
         }
     };
 
-    public Role role;
-    public String userName;
-    public int userID;
+    public User(String userName, int userID, Role role, String hashedPassword) {
+        this.userName = userName;
+        this.userID = userID;
+        this.role = role;
+        this.hashedPassword = hashedPassword;
+
+        authenticated = false;
+    }
+
+    /**
+     * Authenticates the user
+     * 
+     * @param password  Password for the account
+     *
+     * @return  Returns {@code true} if the password is correct and {@code false} if not.
+     *          If the authentication was successful, it is saved and can be checked by
+     *          calling {@code authenticated()}. 
+     */
+    public boolean authenticate(String password) {
+        if (hashedPassword.equals(Hash.sha256(password))) {
+            authenticated = true;
+        }
+
+        return authenticated;
+    }
+
+    /**
+     * Check the authentication state of the user
+     *
+     * @return  Returns {@code true} if the user is authenticated and {@code false} if not.
+     */
+    public boolean authenticated() {
+        return authenticated;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public int getUserID() {
+        return userID;
+    }
+
+    private String userName;
+    
+    private int userID;
+    
+    private Role role;
+
+    private String hashedPassword;
+
+    private boolean authenticated;
 }
