@@ -1,70 +1,51 @@
 package carrental.controller;
 
+import java.io.IOException;
+
 import carrental.backend.AdminService;
 import carrental.backend.AuthService;
+import carrental.backend.Car;
 import carrental.backend.CarFilter;
-import carrental.backend.CarList;
 import carrental.backend.RentalService;
 import carrental.ui.AdminView;
 import carrental.ui.BookingView;
 import carrental.ui.CarDetailView;
-import carrental.ui.CarListView;
 import carrental.ui.FilterView;
 import carrental.ui.LoginManager;
-import carrental.ui.MainMenu;
+import carrental.ui.UserCarOverview;
 
 public class AppController {
-    private Screen currentScreen = Screen.LOGIN;
+    private Screen currentScreen = Screen.CAR_LIST;
     private CarFilter filter;
     private String selectedCarID;
     private SessionManager session;
     private AuthService auth;
-    private CarList cars;
+    private final Car[] cars;
+    private final com.googlecode.lanterna.screen.Screen terminalScreen;
     private RentalService rentals;
     private AdminService admin;
     private LoginManager loginView;
-    private MainMenu mainMenu;
-    private CarListView carListView;
     private FilterView filterView;
     private CarDetailView carDetailView;
     private BookingView bookingView;
     private AdminView adminView;
 
-    public void run() {
+    public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
+        this.cars = cars;
+        this.terminalScreen = terminalScreen;
+    }
 
+    public void run() throws IOException {
         while (currentScreen != Screen.EXIT) {
-
             switch (currentScreen) {
-
-                case LOGIN:
-                    handleLogin();
-                    break;
-
-                case MAIN_MENU:
-                    handleMainMenu();
-                    break;
-
-                case CAR_LIST:
-                    handleCarList();
-                    break;
-
-                default:
-                    throw new IllegalStateException(
-                        "Screen not implemented"
-                    );
+                case CAR_LIST -> handleCarList();
+                default -> throw new IllegalStateException("Screen not implemented: " + currentScreen);
             }
         }
     }
 
-    public void handleLogin() {
-
-    }
-
-    public void handleMainMenu() {
-
-    }
-
-    public void handleCarList() {
-
+    private void handleCarList() throws IOException {
+        UserCarOverview.ListCars(cars, terminalScreen);
+        currentScreen = Screen.EXIT;
     }
 }

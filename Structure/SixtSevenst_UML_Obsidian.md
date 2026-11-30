@@ -16,12 +16,14 @@ class LoginManager {
   + readPassword() String
   + showError(message: String) void
 }
-class MainMenu {
+class UserMainPage {
+  <<existing>>
   + show(role: Role) void
   + readAction() MenuAction
   + showError(message: String) void
 }
-class CarListView {
+class UserCarOverview {
+  <<existing>>
   + show(cars: List~Car~) void
   + readAction() MenuAction
   + readCarId() String
@@ -56,8 +58,8 @@ class AppController {
   - rentals: RentalService
   - admin: AdminService
   - loginView: LoginManager
-  - mainMenu: MainMenu
-  - carListView: CarListView
+  - mainMenu: UserMainPage
+  - carListView: UserCarOverview
   - filterView: FilterView
   - carDetailView: CarDetailView
   - bookingView: BookingView
@@ -244,8 +246,8 @@ class AvailabilityChoice {
   ANY
 }
 AppController --> "1" LoginManager
-AppController --> "1" MainMenu
-AppController --> "1" CarListView
+AppController --> "1" UserMainPage
+AppController --> "1" UserCarOverview
 AppController --> "1" FilterView
 AppController --> "1" CarDetailView
 AppController --> "1" BookingView
@@ -272,8 +274,8 @@ AvailabilityRepository ..> Booking : loads / saves
 UserRepository ..> User : loads
 CarList ..> CarFilter : uses
 style LoginManager fill:#e8f2ff,stroke:#3269a5,color:#182330
-style MainMenu fill:#e8f2ff,stroke:#3269a5,color:#182330
-style CarListView fill:#e8f2ff,stroke:#3269a5,color:#182330
+style UserMainPage fill:#e8f2ff,stroke:#3269a5,color:#182330
+style UserCarOverview fill:#e8f2ff,stroke:#3269a5,color:#182330
 style FilterView fill:#e8f2ff,stroke:#3269a5,color:#182330
 style CarDetailView fill:#e8f2ff,stroke:#3269a5,color:#182330
 style BookingView fill:#e8f2ff,stroke:#3269a5,color:#182330
@@ -296,7 +298,8 @@ style AvailabilityRepository fill:#e9e4f7,stroke:#695097,color:#182330
 ```
 
 ## Design notes
-- Main creates the shared backend objects, views, session and controller once, then calls `run()`. Constructors and routine accessors are omitted where not central to the diagram.
+- Main loads cars with `CarLoader`, opens one Lanterna screen, and passes both to `AppController`. Views receive the running screen when called. The controller currently opens the `UserCarOverview` demo and exits when the view returns. Main closes the screen on exit. The diagram shows the planned view methods and shared dependencies for the full flow.
+- Main will create the shared backend objects, views, session and controller once, then call `run()`. Constructors and routine accessors are omitted where not central to the diagram.
 - The controller owns the navigation loop and coordinates calls; views read input and render results. Backend classes never call UI classes.
 - `CarList` owns the inventory and proposed cars.json persistence; `UserRepository` owns users.json. The exact availability.json schema is unverified; `AvailabilityRepository` is only a proposed storage boundary for availability and bookings.
 - `Role` controls menus but backend methods enforce authorization. Never display or log password hashes.
@@ -304,4 +307,4 @@ style AvailabilityRepository fill:#e9e4f7,stroke:#695097,color:#182330
 - `BigDecimal` is a Java decimal type suitable for money; `LocalDate` represents a date; `Optional<T>` represents a possibly absent result.
 - Proposed admin statistics and financial fields are illustrative. Booked value is not necessarily revenue. Agree on actual definitions.
 - Error handling: agree on exceptions or result types for invalid inputs, denied operations and storage failures.
-- Enum values and method contracts need team approval. No existing implementation has been inspected.
+- Enum values and method contracts need team approval.
