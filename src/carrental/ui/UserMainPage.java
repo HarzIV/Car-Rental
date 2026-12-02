@@ -12,7 +12,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
 public class UserMainPage {
     public static void frontpage() throws Exception {
-        String[] options = { "Auto mieten", "Auto zurückgeben", "Beenden" };
+        String[] options = { "Auto mieten", "Beenden" };
         int selected = 0;
 
         // Pfad ggf. an den Speicherort deiner cars.json anpassen
@@ -48,8 +48,6 @@ public class UserMainPage {
                 } else if (type == KeyType.Enter) {
                     if (selected == 0) {
                         UserCarOverview.ListCars(screen, cars);
-                    } else if (selected == 1) {
-                        // TODO: Rückgabe-Seite aufrufen
                     } else {
                         break;
                     }
