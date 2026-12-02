@@ -9,6 +9,6 @@ import carrental.ui.UserCarOverview;;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        UserCarOverview.ListCars(CarLoader.load("data/cars.json"));
+        UserMainPage.frontpage();
     }
 }

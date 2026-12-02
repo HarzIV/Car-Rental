@@ -1,9 +1,7 @@
 package carrental.ui;
 
-import java.io.Console;
-
-import carrental.backend.User;
-import carrental.backend.json.UserRepository;
+import carrental.backend.Car;
+import carrental.backend.CarLoader;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -16,6 +14,9 @@ public class UserMainPage {
     public static void frontpage() throws Exception {
         String[] options = { "Auto mieten", "Auto zurückgeben", "Beenden" };
         int selected = 0;
+
+        // Pfad ggf. an den Speicherort deiner cars.json anpassen
+        Car[] cars = CarLoader.load("data/cars.json");
 
         try (Screen screen = new DefaultTerminalFactory()
                 .setForceTextTerminal(true)
@@ -45,9 +46,13 @@ public class UserMainPage {
                 } else if (type == KeyType.ArrowDown) {
                     selected = (selected + 1) % options.length;
                 } else if (type == KeyType.Enter) {
-                    if (selected == options.length - 1)
+                    if (selected == 0) {
+                        UserCarOverview.ListCars(screen, cars);
+                    } else if (selected == 1) {
+                        // TODO: Rückgabe-Seite aufrufen
+                    } else {
                         break;
-                    // hier die jeweilige Aktion aufrufen
+                    }
                 } else if (type == KeyType.Escape || type == KeyType.EOF) {
                     break;
                 }
