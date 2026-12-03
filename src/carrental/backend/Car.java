@@ -1,10 +1,13 @@
 package carrental.backend;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Car {
     public int ageRequirement = 21;
     public String brand = "BMW";
     public String category = "SUV";
     public double consumptionPer100km = 6.5;
+    @SerializedName(value = "depositInEuro", alternate = { "deposit" })
     public double depositInEuro = 500.00;
     public int doors = 4;
     public int forceInHorsePower = 550;

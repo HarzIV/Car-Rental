@@ -1,5 +1,7 @@
 package carrental.ui;
 
+import java.io.IOException;
+
 import carrental.backend.Car;
 
 import com.googlecode.lanterna.SGR;
@@ -9,14 +11,17 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 public class UserCarOverview {
-    public static boolean ListCars(Screen screen, Car[] carList) throws Exception {
-        int selected = 0;
+    public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
+        int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
 
         while (true) {
             screen.doResizeIfNecessary();
             screen.clear();
             TextGraphics g = screen.newTextGraphics();
 
+            if (carList.length == 0) {
+                g.putString(2, 1, "Keine Autos vorhanden. [ESC] Zurück");
+            }
             for (int i = 0; i < carList.length; i++) {
                 if (i == selected) {
                     g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
@@ -27,10 +32,10 @@ public class UserCarOverview {
             screen.refresh();
 
             KeyStroke key = screen.readInput(); // wartet auf Taste
-            KeyType type = key.getKeyType();
+            KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                break;
+                return -1;
             } else if (carList.length == 0) {
                 continue; // keine Autos vorhanden
             } else if (type == KeyType.ArrowUp) {
@@ -38,10 +43,8 @@ public class UserCarOverview {
             } else if (type == KeyType.ArrowDown) {
                 selected = (selected + 1) % carList.length;
             } else if (type == KeyType.Enter) {
-                DetailedCarView.show(screen, carList, selected); // Weiterleitung
+                return selected;
             }
         }
-
-        return true;
     }
 }

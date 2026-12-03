@@ -2,33 +2,20 @@ package carrental.controller;
 
 import java.io.IOException;
 
-import carrental.backend.AdminService;
-import carrental.backend.AuthService;
 import carrental.backend.Car;
-import carrental.backend.CarFilter;
-import carrental.backend.RentalService;
-import carrental.ui.AdminView;
-import carrental.ui.BookingView;
-import carrental.ui.CarDetailView;
-import carrental.ui.FilterView;
+import carrental.backend.User;
+import carrental.ui.DetailedCarView;
 import carrental.ui.LoginManager;
 import carrental.ui.UserCarOverview;
+import carrental.ui.UserMainPage;
 
+/** Links the UI screens while sharing one terminal and login session. */
 public class AppController {
-    private Screen currentScreen = Screen.CAR_LIST;
-    private CarFilter filter;
-    private String selectedCarID;
-    private SessionManager session;
-    private AuthService auth;
+    private Screen currentScreen = Screen.LOGIN;
+    private final SessionManager session = new SessionManager();
     private final Car[] cars;
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
-    private RentalService rentals;
-    private AdminService admin;
-    private LoginManager loginView;
-    private FilterView filterView;
-    private CarDetailView carDetailView;
-    private BookingView bookingView;
-    private AdminView adminView;
+    private int selectedCarIndex;
 
     public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
         this.cars = cars;
@@ -36,16 +23,60 @@ public class AppController {
     }
 
     public void run() throws IOException {
-        while (currentScreen != Screen.EXIT) {
-            switch (currentScreen) {
-                case CAR_LIST -> handleCarList();
-                default -> throw new IllegalStateException("Screen not implemented: " + currentScreen);
+        terminalScreen.setCursorPosition(null);
+        try {
+            while (currentScreen != Screen.EXIT) {
+                switch (currentScreen) {
+                    case LOGIN -> {
+                        User user = LoginManager.login(terminalScreen);
+                        if (user == null) {
+                            currentScreen = Screen.EXIT;
+                        } else {
+                            session.login(user);
+                            currentScreen = nextScreen(currentScreen, MenuAction.LOGIN);
+                        }
+                    }
+                    case MAIN_MENU -> {
+                        MenuAction action = UserMainPage.frontpage(terminalScreen);
+                        if (action == MenuAction.LOGOUT) {
+                            session.logout();
+                        }
+                        currentScreen = nextScreen(currentScreen, action);
+                    }
+                    case CAR_LIST -> {
+                        int index = UserCarOverview.selectCar(terminalScreen, cars, selectedCarIndex);
+                        if (index < 0) {
+                            currentScreen = nextScreen(currentScreen, MenuAction.BACK);
+                        } else {
+                            selectedCarIndex = index;
+                            currentScreen = nextScreen(currentScreen, MenuAction.DETAILS);
+                        }
+                    }
+                    case CAR_DETAILS -> {
+                        DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+                        currentScreen = nextScreen(currentScreen, MenuAction.BACK);
+                    }
+                    default -> throw new IllegalStateException("Screen not implemented: " + currentScreen);
+                }
             }
+        } finally {
+            session.logout();
         }
     }
 
-    private void handleCarList() throws IOException {
-        UserCarOverview.ListCars(cars, terminalScreen);
-        currentScreen = Screen.EXIT;
+    static Screen nextScreen(Screen current, MenuAction action) {
+        return switch (action) {
+            case LOGIN -> current == Screen.LOGIN ? Screen.MAIN_MENU : current;
+            case SHOW_CARS -> current == Screen.MAIN_MENU ? Screen.CAR_LIST : current;
+            case DETAILS -> current == Screen.CAR_LIST ? Screen.CAR_DETAILS : current;
+            case BACK -> switch (current) {
+                case CAR_DETAILS -> Screen.CAR_LIST;
+                case CAR_LIST -> Screen.MAIN_MENU;
+                default -> current;
+            };
+            case LOGOUT -> Screen.LOGIN;
+            case QUIT -> Screen.EXIT;
+            default -> current;
+        };
     }
 }

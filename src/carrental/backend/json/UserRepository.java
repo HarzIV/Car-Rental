@@ -102,7 +102,7 @@ public class UserRepository {
                 }
 
                 int userID = i;
-                User.Role role = User.Role.stringToEnum(user.get("role").toString());
+                User.Role role = User.Role.stringToEnum(user.get("role").getAsString());
                 String hashedPassword = user.get("hashedPassword").getAsString();
 
                 // assign the user

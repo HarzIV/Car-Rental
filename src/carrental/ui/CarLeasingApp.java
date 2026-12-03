@@ -7,50 +7,21 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import carrental.Main;
+import carrental.backend.User;
+import carrental.backend.json.UserRepository;
 
 public class CarLeasingApp {
 
-    // ---------- Testdata ----------
-
-    // {Username, password, Type}
-    private static final String[][] BENUTZER = {
-            { "owner", "owner", "Owner" },
-            { "mitarbeiter", "mitarbeiter", "Mitarbeiter" },
-            { "kunde", "kunde", "Kunde" }
-    };
-
-    public static void main() throws Exception {
-        Screen screen = new DefaultTerminalFactory().createScreen();
-        screen.startScreen();
-        try {
-            String role = anmelden(screen);
-            if (role == null) {
-                return;
-            }
-
-            switch (role) {
-                case "Kunde":
-                    UserMainPage.frontpage();
-                    break;
-                case "Owner":
-                    // TODO: Owner-Ansicht öffnen
-                    break;
-                case "Mitarbeiter":
-                    // TODO: Mitarbeiter-Ansicht öffnen
-                    break;
-                default:
-                    break;
-            }
-        } finally {
-            screen.stopScreen();
-        }
+    /** Compatibility entry point; Main owns the terminal lifecycle. */
+    public static void main() throws IOException {
+        Main.main(new String[0]);
     }
 
     // ---------- Sign in ----------
 
-    //Returns the roll
-    public static String anmelden(Screen screen) throws IOException {
+    // Returns the authenticated backend user.
+    public static User anmelden(Screen screen) throws IOException {
         String[] input = { "", "" }; // Username, Password
         int active = 0;
         String meldung = "";
@@ -65,7 +36,7 @@ public class CarLeasingApp {
             screen.refresh();
 
             KeyStroke key = screen.readInput();
-            KeyType type = key.getKeyType();
+            KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
                 return null;
@@ -80,10 +51,9 @@ public class CarLeasingApp {
                     active = 1;
                     continue;
                 }
-                for (String[] b : BENUTZER) {
-                    if (b[0].equals(input[0]) && b[1].equals(input[1])) {
-                        return b[2];
-                    }
+                User user = UserRepository.getUser(input[0]);
+                if (user != null && user.authenticate(input[1])) {
+                    return user;
                 }
                 meldung = "Benutzername oder Passwort falsch.";
                 input[1] = "";
@@ -101,32 +71,4 @@ public class CarLeasingApp {
         return g;
     }
 
-    /** Selectionmenu */
-    private static int menu(Screen screen, String titel, String... optionen) throws IOException {
-        int selected = 0;
-
-        while (true) {
-            TextGraphics g = neueSeite(screen, titel);
-            for (int i = 0; i < optionen.length; i++) {
-                if (i == selected) {
-                    g.putString(2, i + 3, "> " + optionen[i], SGR.REVERSE);
-                } else {
-                    g.putString(2, i + 3, "  " + optionen[i]);
-                }
-            }
-            screen.refresh();
-
-            KeyType type = screen.readInput().getKeyType();
-
-            if (type == KeyType.ArrowUp) {
-                selected = (selected - 1 + optionen.length) % optionen.length;
-            } else if (type == KeyType.ArrowDown) {
-                selected = (selected + 1) % optionen.length;
-            } else if (type == KeyType.Enter) {
-                return selected;
-            } else if (type == KeyType.Escape || type == KeyType.EOF) {
-                return -1;
-            }
-        }
-    }
 }

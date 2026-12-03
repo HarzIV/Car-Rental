@@ -11,14 +11,17 @@
             "id": "b95a0832ca9ee06c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "SixtSevenst_UML_Obsidian.md",
-                "mode": "source",
-                "source": false
+                "file": "UI Structure.canvas",
+                "viewState": {
+                  "x": -841.0524406509458,
+                  "y": 763.4639860730961,
+                  "zoom": 0.20000000000000018
+                }
               },
-              "icon": "lucide-file",
-              "title": "SixtSevenst_UML_Obsidian"
+              "icon": "lucide-layout-dashboard",
+              "title": "UI Structure"
             }
           }
         ]
@@ -83,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "3406e6ba0c344438",
@@ -191,8 +195,8 @@
   },
   "active": "b95a0832ca9ee06c",
   "lastOpenFiles": [
-    "Pasted image 20261119182915.png",
     "SixtSevenst_UML_Obsidian.md",
+    "Pasted image 20261119182915.png",
     "UI Structure.canvas",
     "Welcome.md"
   ]
