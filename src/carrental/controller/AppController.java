@@ -3,7 +3,6 @@ package carrental.controller;
 import java.io.IOException;
 
 import carrental.backend.Car;
-import carrental.backend.User;
 import carrental.ui.DetailedCarView;
 import carrental.ui.LoginManager;
 import carrental.ui.UserCarOverview;
@@ -28,16 +27,15 @@ public class AppController {
             while (currentScreen != Screen.EXIT) {
                 switch (currentScreen) {
                     case LOGIN -> {
-                        User user = LoginManager.login(terminalScreen);
-                        if (user == null) {
+                        if (LoginManager.login(terminalScreen, session) == null) {
                             currentScreen = Screen.EXIT;
                         } else {
-                            session.login(user);
                             currentScreen = nextScreen(currentScreen, MenuAction.LOGIN);
                         }
                     }
                     case MAIN_MENU -> {
-                        MenuAction action = UserMainPage.frontpage(terminalScreen);
+                        MenuAction action = UserMainPage.frontpage(terminalScreen,
+                                session.getCurrentUser().getRole());
                         if (action == MenuAction.LOGOUT) {
                             session.logout();
                         }

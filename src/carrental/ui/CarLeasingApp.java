@@ -9,7 +9,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import carrental.Main;
 import carrental.backend.User;
-import carrental.backend.json.UserRepository;
+import carrental.controller.SessionManager;
 
 public class CarLeasingApp {
 
@@ -22,6 +22,10 @@ public class CarLeasingApp {
 
     // Returns the authenticated backend user.
     public static User anmelden(Screen screen) throws IOException {
+        return anmelden(screen, new SessionManager());
+    }
+
+    public static User anmelden(Screen screen, SessionManager session) throws IOException {
         String[] input = { "", "" }; // Username, Password
         int active = 0;
         String meldung = "";
@@ -51,9 +55,8 @@ public class CarLeasingApp {
                     active = 1;
                     continue;
                 }
-                User user = UserRepository.getUser(input[0]);
-                if (user != null && user.authenticate(input[1])) {
-                    return user;
+                if (LoginManager.login(input[0], input[1], session)) {
+                    return session.getCurrentUser();
                 }
                 meldung = "Benutzername oder Passwort falsch.";
                 input[1] = "";

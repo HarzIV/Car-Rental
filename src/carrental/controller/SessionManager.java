@@ -1,13 +1,17 @@
 package carrental.controller;
 
-import carrental.backend.User; 
+import carrental.backend.AuthService;
+import carrental.backend.User;
 
-class SessionManager {
+public class SessionManager {
 
+    private final AuthService auth = new AuthService();
     private User currentUser;
 
-    public void login(User user) {
-        currentUser = user;
+    /** Checks credentials in the backend and starts a session only on success. */
+    public boolean login(String userName, String password) {
+        currentUser = auth.login(userName, password);
+        return isLoggedIn();
     }
 
     public void logout() {

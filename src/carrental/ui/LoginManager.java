@@ -6,14 +6,26 @@ import java.io.IOException;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.User;
-import carrental.backend.json.UserRepository;
+import carrental.controller.SessionManager;
 
 public class LoginManager {
     public static User login(Screen screen) throws IOException {
-        return CarLeasingApp.anmelden(screen);
+        return login(screen, new SessionManager());
+    }
+
+    public static User login(Screen screen, SessionManager session) throws IOException {
+        return CarLeasingApp.anmelden(screen, session);
+    }
+
+    public static boolean login(String userName, String password, SessionManager session) {
+        return session.login(userName, password);
     }
 
     public static User login() {
+        return login(new SessionManager());
+    }
+
+    public static User login(SessionManager session) {
         Console console = System.console();
 
         if (console == null) {
@@ -24,15 +36,15 @@ public class LoginManager {
         String userName = console.readLine();
 
         System.out.print("Password: ");
-        String password = new String(console.readPassword());
+        char[] passwordInput = console.readPassword();
+        String password = passwordInput == null ? null : new String(passwordInput);
 
-        User user = UserRepository.getUser(userName);
-        if (user == null || !user.authenticate(password)) {
+        if (!login(userName, password, session)) {
             System.err.println("Authentication failed.");
             return null;
         }
 
-        return user;
+        return session.getCurrentUser();
     }
 
     public static void signup() {

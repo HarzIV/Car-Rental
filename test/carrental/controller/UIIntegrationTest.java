@@ -43,6 +43,23 @@ public class UIIntegrationTest {
         check(!user.authenticate("wrong"), "Invalid retry clears authentication");
         check(UserRepository.getUser("missing") == null, "Missing user returns null");
 
+        SessionManager session = new SessionManager();
+        check(!session.isLoggedIn() && session.getCurrentUser() == null, "Session starts empty");
+        check(!LoginManager.login("missing", "wrong", session), "Unknown credentials return false");
+        check(!LoginManager.login("tester", "wrong", session), "Wrong password returns false");
+        check(!session.isLoggedIn(), "Failed login does not start a session");
+        check(LoginManager.login("tester", "test-password", session), "Valid credentials return true");
+        check(session.getCurrentUser().authenticated()
+                && session.getCurrentUser().getRole() == User.Role.ADMIN,
+                "Session stores the authenticated backend user and role");
+        check(!session.login("tester", "wrong") && session.getCurrentUser() == null,
+                "Failed login clears a previous session");
+        check(!session.login(null, "test-password") && !session.login("tester", null),
+                "Missing credentials return false");
+        session.login("tester", "test-password");
+        session.logout();
+        check(!session.isLoggedIn() && session.getCurrentUser() == null, "Logout clears the session");
+
         try (TestScreen screen = new TestScreen()) {
             screen.text("missing").key(KeyType.Enter).text("wrong").key(KeyType.Enter)
                     .key(KeyType.Escape);
@@ -52,8 +69,9 @@ public class UIIntegrationTest {
         try (TestScreen screen = new TestScreen()) {
             screen.text("tester").key(KeyType.Enter).text("wrong").key(KeyType.Enter)
                     .text("test-password").key(KeyType.Enter);
-            User loggedIn = LoginManager.login(screen);
+            User loggedIn = LoginManager.login(screen, session);
             check(loggedIn != null && loggedIn.authenticated(), "Failed password can be retried");
+            check(loggedIn == session.getCurrentUser(), "UI login updates the shared session");
             check(screen.saw("*****"), "Password input is masked");
             check(!screen.saw("test-password"), "Password never appears on screen");
         }
@@ -81,6 +99,13 @@ public class UIIntegrationTest {
             screen.key(KeyType.EOF);
             check(UserMainPage.frontpage(screen) == MenuAction.QUIT, "EOF exits menu");
         }
+        for (User.Role role : User.Role.values()) {
+            try (TestScreen screen = new TestScreen()) {
+                screen.key(KeyType.Escape);
+                UserMainPage.frontpage(screen, role);
+                check(screen.saw("Hauptmenü - " + role), "Main menu receives role " + role);
+            }
+        }
         try (TestScreen screen = new TestScreen()) {
             screen.text("tester").key(KeyType.Enter).text("test-password").key(KeyType.Enter)
                     .key(KeyType.Enter) // main menu -> list
@@ -91,6 +116,7 @@ public class UIIntegrationTest {
                     .key(KeyType.Escape); // exit login
             new AppController(cars, screen).run();
             check(screen.saw("FAHRZEUGDETAILS"), "Controller opens real detail view");
+            check(screen.saw("Hauptmenü - Admin"), "Controller passes the authenticated role to the menu");
             check(screen.loginPages() == 2, "Logout returns to login");
             check(screen.inputConsumed(), "Controller consumes full navigation sequence");
         }
