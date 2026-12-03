@@ -82,7 +82,7 @@ public class DetailedCarView {
         row(g, y++, " Kilometer inkl.: " + c.kilometerPerDay + " / Tag");
         line(g, y++, "-");
         row(g, y++, columns(" PREIS     " + zahl("%.2f", c.pricePerDayInEuro) + " EUR / Tag",
-                "Kaution: " + zahl("%.2f", c.depositInEuro) + " EUR"));
+                "Kaution: " + zahl("%.2f", c.deposit) + " EUR"));
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
                 "Status:   Unbekannt"));
         line(g, y++, "=");

@@ -34,7 +34,7 @@ public class UIIntegrationTest {
 
         Files.writeString(Path.of("data/cars.json"),
                 "{\"cars\":[{\"name\":\"Fixture car\",\"deposit\":250}]}");
-        check(CarLoader.load("data/cars.json")[0].depositInEuro == 250,
+        check(CarLoader.load("data/cars.json")[0].deposit == 250,
                 "JSON deposit is displayed correctly in car details");
 
         User user = UserRepository.getUser("tester");
