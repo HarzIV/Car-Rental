@@ -13,7 +13,8 @@ public enum MenuAction {
     EMPLOYEES("Mitarbeiter"),
     BACK("Zurück"),
     LOGOUT("Abmelden"),
-    QUIT("Beenden");
+    QUIT("Beenden"),
+    CREATE_USER("Account erstellen");
 
     private final String label;
 

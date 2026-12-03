@@ -12,5 +12,6 @@ public enum Screen {
     STATISTICS,
     FINANCIALS,
     EMPLOYEES,
-    EXIT
+    EXIT,
+    CREATE_USER
 }

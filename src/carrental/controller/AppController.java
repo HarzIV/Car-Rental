@@ -3,6 +3,7 @@ package carrental.controller;
 import java.io.IOException;
 
 import carrental.backend.Car;
+import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
 import carrental.ui.LoginManager;
 import carrental.ui.UserCarOverview;
@@ -28,7 +29,7 @@ public class AppController {
                 switch (currentScreen) {
                     case LOGIN -> {
                         if (LoginManager.login(terminalScreen, session) == null) {
-                            currentScreen = Screen.EXIT;
+                            currentScreen = Screen.CREATE_USER;
                         } else {
                             currentScreen = nextScreen(currentScreen, MenuAction.LOGIN);
                         }
@@ -53,6 +54,13 @@ public class AppController {
                         DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
                         currentScreen = nextScreen(currentScreen, MenuAction.BACK);
                     }
+                    case CREATE_USER -> {
+                        if (CreateUser.show(terminalScreen) == MenuAction.LOGIN) {
+                            currentScreen = Screen.LOGIN;
+                        } else {
+                            currentScreen = nextScreen(currentScreen, MenuAction.CREATE_USER);
+                        }
+                    }
                     default -> throw new IllegalStateException("Screen not implemented: " + currentScreen);
                 }
             }
@@ -69,6 +77,7 @@ public class AppController {
             case BACK -> switch (current) {
                 case CAR_DETAILS -> Screen.CAR_LIST;
                 case CAR_LIST -> Screen.MAIN_MENU;
+                case CREATE_USER -> Screen.LOGIN;
                 default -> current;
             };
             case LOGOUT -> Screen.LOGIN;
