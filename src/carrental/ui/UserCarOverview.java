@@ -1,7 +1,5 @@
 package carrental.ui;
 
-import java.io.IOException;
-
 import carrental.backend.Car;
 
 import com.googlecode.lanterna.SGR;
@@ -11,9 +9,8 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 public class UserCarOverview {
-    public static boolean ListCars(Car[] carList, Screen screen) throws IOException {
+    public static boolean ListCars(Screen screen, Car[] carList) throws Exception {
         int selected = 0;
-        screen.setCursorPosition(null); // Cursor ausblenden
 
         while (true) {
             screen.doResizeIfNecessary();
@@ -32,16 +29,16 @@ public class UserCarOverview {
             KeyStroke key = screen.readInput(); // wartet auf Taste
             KeyType type = key.getKeyType();
 
-            if (type == KeyType.ArrowUp) {
+            if (type == KeyType.Escape || type == KeyType.EOF) {
+                break;
+            } else if (carList.length == 0) {
+                continue; // keine Autos vorhanden
+            } else if (type == KeyType.ArrowUp) {
                 selected = (selected - 1 + carList.length) % carList.length;
             } else if (type == KeyType.ArrowDown) {
                 selected = (selected + 1) % carList.length;
             } else if (type == KeyType.Enter) {
-                if (selected == carList.length - 1)
-                    break;
-                // hier die jeweilige Aktion aufrufen
-            } else if (type == KeyType.Escape || type == KeyType.EOF) {
-                break;
+                DetailedCarView.show(screen, carList, selected); // Weiterleitung
             }
         }
 

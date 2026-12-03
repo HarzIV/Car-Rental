@@ -15,8 +15,14 @@ public class LoginManager {
         System.out.print("Password: ");
         String password = new String(console.readPassword());
 
-        User user = UserRepository.getUser(userName, password);
+        User user = UserRepository.getUser(userName);
         if (user == null) {
+            System.err.println("Authentication failed.");
+        }
+
+        user.authenticate(password);
+        if (user.authenticated() == false) {
+            // wrong password
             System.err.println("Authentication failed.");
         }
 
