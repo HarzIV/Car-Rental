@@ -34,8 +34,7 @@ public class AppController {
                         }
                     }
                     case MAIN_MENU -> {
-                        MenuAction action = UserMainPage.frontpage(terminalScreen,
-                                session.getCurrentUser().getRole());
+                        MenuAction action = UserMainPage.frontpage(terminalScreen, session.getCurrentUser().getRole());
                         if (action == MenuAction.LOGOUT) {
                             session.logout();
                         }
