@@ -15,9 +15,9 @@
               "state": {
                 "file": "UI Structure.canvas",
                 "viewState": {
-                  "x": -169.17948701220416,
-                  "y": 529.4023009053152,
-                  "zoom": -0.9999999999999999
+                  "x": -841.0524406509458,
+                  "y": 763.4639860730961,
+                  "zoom": 0.20000000000000018
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -86,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "3406e6ba0c344438",
@@ -194,8 +195,9 @@
   },
   "active": "b95a0832ca9ee06c",
   "lastOpenFiles": [
+    "SixtSevenst_UML_Obsidian.md",
     "Pasted image 20261119182915.png",
-    "Welcome.md",
-    "UI Structure.canvas"
+    "UI Structure.canvas",
+    "Welcome.md"
   ]
 }

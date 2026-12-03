@@ -27,6 +27,10 @@ public class DetailedCarView {
 
     /** Zeigt die Detailseite. Startet beim Auto mit dem übergebenen Index. */
     public static void show(Screen screen, Car[] cars, int index) throws IOException {
+        if (cars.length == 0) {
+            return;
+        }
+        index = Math.max(0, Math.min(index, cars.length - 1));
         String meldung = "";
 
         while (true) {
@@ -36,7 +40,7 @@ public class DetailedCarView {
             screen.refresh();
 
             KeyStroke key = screen.readInput();
-            KeyType type = key.getKeyType();
+            KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
                 return; // zurück zur Liste
@@ -48,14 +52,7 @@ public class DetailedCarView {
                 meldung = "";
             } else if (type == KeyType.Character
                     && Character.toLowerCase(key.getCharacter()) == 'b') {
-                Car car = cars[index];
-                if (true) { //TODO: Availability check needs to be inserted here
-                    // TODO: hier später die Buchung im Backend speichern
-                    // car.available = false;
-                    meldung = "Buchung erfolgreich!";
-                } /*else {
-                    meldung = "Dieses Auto ist nicht verfügbar.";
-                }*/
+                meldung = "Buchung noch nicht verfügbar: Backend fehlt.";
             }
         }
     }
@@ -87,9 +84,7 @@ public class DetailedCarView {
         row(g, y++, columns(" PREIS     " + zahl("%.2f", c.pricePerDayInEuro) + " EUR / Tag",
                 "Kaution: " + zahl("%.2f", c.depositInEuro) + " EUR"));
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
-                "Status:   " + (true  //TODO: Availability check needs to be inserted here too
-                        ? "[##########] VERFÜGBAR"
-                        : "[----------] BELEGT")));
+                "Status:   Unbekannt"));
         line(g, y++, "=");
         row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
         line(g, y++, "=");

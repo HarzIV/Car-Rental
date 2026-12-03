@@ -45,9 +45,7 @@ public class User {
      *          calling {@code authenticated()}. 
      */
     public boolean authenticate(String password) {
-        if (hashedPassword.equals(Hash.sha256(password))) {
-            authenticated = true;
-        }
+        authenticated = hashedPassword.equals(Hash.sha256(password));
 
         return authenticated;
     }
