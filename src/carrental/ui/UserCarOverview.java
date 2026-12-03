@@ -2,6 +2,8 @@ package carrental.ui;
 
 import java.io.IOException;
 
+import javax.xml.crypto.dsig.keyinfo.KeyValue;
+
 import carrental.backend.Car;
 
 import com.googlecode.lanterna.SGR;
@@ -11,6 +13,9 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 public class UserCarOverview {
+    public static final int BACK = -1;
+    public static final int OPEN_FILTER = -2;
+
     public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
         int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
 
@@ -35,7 +40,9 @@ public class UserCarOverview {
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                return -1;
+                return BACK;
+            } else if (key.getKeyType() == KeyType.Character && Character.toLowerCase(key.getCharacter()) == 'f') {
+                return OPEN_FILTER;
             } else if (carList.length == 0) {
                 continue; // keine Autos vorhanden
             } else if (type == KeyType.ArrowUp) {

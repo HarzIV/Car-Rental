@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import carrental.backend.Car;
 import carrental.ui.DetailedCarView;
+import carrental.ui.FilterView;
 import carrental.ui.LoginManager;
 import carrental.ui.UserCarOverview;
 import carrental.ui.UserMainPage;
@@ -41,10 +42,16 @@ public class AppController {
                         }
                         currentScreen = nextScreen(currentScreen, action);
                     }
+                    case FILTERS -> {
+                        FilterView.show(terminalScreen);
+                        currentScreen = nextScreen(currentScreen, MenuAction.BACK);
+                    }
                     case CAR_LIST -> {
                         int index = UserCarOverview.selectCar(terminalScreen, cars, selectedCarIndex);
-                        if (index < 0) {
+                        if (index == UserCarOverview.BACK) {
                             currentScreen = nextScreen(currentScreen, MenuAction.BACK);
+                        } else if (index == UserCarOverview.OPEN_FILTER) {
+                            currentScreen = nextScreen(currentScreen, MenuAction.FILTER);
                         } else {
                             selectedCarIndex = index;
                             currentScreen = nextScreen(currentScreen, MenuAction.DETAILS);
@@ -68,10 +75,12 @@ public class AppController {
             case SHOW_CARS -> current == Screen.MAIN_MENU ? Screen.CAR_LIST : current;
             case DETAILS -> current == Screen.CAR_LIST ? Screen.CAR_DETAILS : current;
             case BACK -> switch (current) {
+                case FILTERS -> Screen.CAR_LIST;
                 case CAR_DETAILS -> Screen.CAR_LIST;
                 case CAR_LIST -> Screen.MAIN_MENU;
                 default -> current;
             };
+            case FILTER -> Screen.FILTERS;
             case LOGOUT -> Screen.LOGIN;
             case QUIT -> Screen.EXIT;
             default -> current;

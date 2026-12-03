@@ -12,9 +12,12 @@ public class Main {
     public static void main(String[] args) throws IOException {
         Car[] cars = CarLoader.load("data/cars.json");
 
-        try (Screen terminalScreen = new DefaultTerminalFactory()
-                .setForceTextTerminal(true)
-                .createScreen()) {
+        DefaultTerminalFactory factory = new DefaultTerminalFactory()
+        .setForceTextTerminal(false)
+        .setPreferTerminalEmulator(true)
+        .setTerminalEmulatorTitle("Car Rental System");
+
+        try (Screen terminalScreen = factory.createScreen()) {
             terminalScreen.startScreen();
             AppController controller = new AppController(cars, terminalScreen);
             controller.run();
