@@ -37,7 +37,7 @@ public class AppController {
                         }
                     }
                     case MAIN_MENU -> {
-                        MenuAction action = UserMainPage.frontpage(terminalScreen);
+                        MenuAction action = UserMainPage.frontpage(terminalScreen, User.Role.ADMIN);
                         if (action == MenuAction.LOGOUT) {
                             session.logout();
                         }
