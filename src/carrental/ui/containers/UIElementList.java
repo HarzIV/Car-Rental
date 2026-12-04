@@ -7,7 +7,6 @@ import java.util.LinkedList;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.gui2.menu.Menu;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -15,7 +14,7 @@ import com.googlecode.lanterna.screen.Screen;
 import carrental.controller.MenuAction;
 import carrental.ui.elements.UIElement;
 
-public class Container {
+public class UIElementList {
     private UIElement[] uiElements;
 
     private UIElement[] selectableElements;
@@ -39,18 +38,18 @@ public class Container {
         list.toArray(selectableElements);
     }
 
-    public Container(UIElement[] elements) {
+    public UIElementList(UIElement[] elements) {
         if (elements != null) {
             this.uiElements = Arrays.copyOf(elements, elements.length);
             setSelectableElements();
         }
     }
 
-    public Container() {
+    public UIElementList() {
 
     }
 
-    public Container setElements(UIElement[] elements) {
+    public UIElementList setElements(UIElement[] elements) {
         if (elements != null) {
             this.uiElements = Arrays.copyOf(elements, elements.length);
             setSelectableElements();
@@ -67,13 +66,13 @@ public class Container {
         return menuAction;
     }
 
-    public Container setPaddingX(int p) {
+    public UIElementList setPaddingX(int p) {
         paddingX = p;
 
         return this;
     }
 
-    public Container setPaddingY(int p) {
+    public UIElementList setPaddingY(int p) {
         paddingY = p;
 
         return this;
@@ -93,10 +92,10 @@ public class Container {
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
 
             if (selectableElements.length > 0 && selectableElements[selected] == uiElements[i]) {
-                g.enableModifiers(SGR.REVERSE);
-                g.putString(paddingX, i, "> ");
+                //g.enableModifiers(SGR.REVERSE);
+                g.putString(paddingX, i + paddingY, "> ");
                 uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
-                g.disableModifiers(SGR.REVERSE);
+                //g.disableModifiers(SGR.REVERSE);
             } else {
                 uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
             }
@@ -145,6 +144,13 @@ public class Container {
 
             case Enter -> {
                 menuAction = selectableElements[selected].getMenuAction();
+            }
+            
+            case EOF -> {
+                menuAction = MenuAction.BACK;
+            }
+            case Escape -> {
+                menuAction = MenuAction.BACK;
             }
         }
     }

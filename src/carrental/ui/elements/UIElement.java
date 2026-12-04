@@ -9,7 +9,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import carrental.controller.MenuAction;
 
 public abstract class UIElement {
-    private boolean selectable = false;
+    private boolean selectable = true;
     private TextColor color;
     private SGR modifier;
     private int padding;

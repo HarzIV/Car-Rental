@@ -2,6 +2,8 @@ package carrental.controller;
 
 import java.io.IOException;
 
+import com.googlecode.lanterna.input.KeyStroke;
+
 import carrental.backend.Car;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
@@ -17,6 +19,8 @@ public class AppController {
     private final Car[] cars;
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
     private int selectedCarIndex;
+
+    private FilterView filterView = new FilterView();
 
     public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
         this.cars = cars;
@@ -43,7 +47,15 @@ public class AppController {
                         currentScreen = nextScreen(currentScreen, action);
                     }
                     case FILTERS -> {
-                        FilterView.alternativeShow(terminalScreen);
+                        while (true) {
+                            filterView.show(terminalScreen);
+                            KeyStroke key = terminalScreen.readInput();
+                            filterView.update(key);
+
+                            if (filterView.getMenuAction() == MenuAction.BACK) {
+                                break;
+                            }
+                        }
                         currentScreen = nextScreen(currentScreen, MenuAction.BACK);
                     }
                     case CAR_LIST -> {

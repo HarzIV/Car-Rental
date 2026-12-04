@@ -1,6 +1,7 @@
 package carrental.ui;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -9,20 +10,48 @@ import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
 import carrental.controller.MenuAction;
-import carrental.ui.containers.Container;
+import carrental.ui.containers.UIElementList;
 import carrental.ui.elements.Option;
 import carrental.ui.elements.Selector;
 import carrental.ui.elements.Seperator;
 import carrental.ui.elements.StaticText;
+import carrental.ui.elements.Tuple;
 import carrental.ui.elements.UIElement;
 import carrental.ui.menus.BooleanSelection;
 import carrental.ui.menus.PriceSpanInput;
 import carrental.ui.menus.Selection;
 import carrental.ui.menus.TimeSpanInput;
 
-public class FilterView extends Container {
+public class FilterView extends UIElementList {
+    private UIElement carTypeFilterInfo;
+    private UIElement priceSpanFilterInfo;
+    private UIElement dateSpanFilterInfo;
+    private UIElement motorTypeFilterInfo;
+    private UIElement transmissionFilterInfo;
 
     public FilterView() {
+
+        carTypeFilterInfo = new StaticText()
+            .setText("Kein Filter")
+            .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
+
+        priceSpanFilterInfo = new StaticText()
+            .setText("Kein Filter")
+            .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
+
+        dateSpanFilterInfo = new StaticText()
+            .setText("Kein Filter")
+            .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
+
+        motorTypeFilterInfo = new StaticText()
+            .setText("Kein Filter")
+            .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
+
+        transmissionFilterInfo = new StaticText()
+            .setText("Kein Filter")
+            .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
+
+
         setElements(new UIElement[] {
 
             new StaticText()
@@ -30,25 +59,45 @@ public class FilterView extends Container {
                 .setModifier(SGR.BOLD)
                 .setPadding(-2),
 
-            new Option()
-                .setText("Auto Typ")
-                .setMenuAction(MenuAction.FILTER_CAR_TYPE),
+            new Tuple(
+                new Option()
+                    .setText("Auto Typ")
+                    .setMenuAction(MenuAction.FILTER_CAR_TYPE),
 
-            new Option()
-                .setText("Preisspanne")
-                .setMenuAction(MenuAction.FILTER_PRICE_RANGE),
+                carTypeFilterInfo
+            ).setOffset(18),
 
-            new Option()
-                .setText("Zeitraum")
-                .setMenuAction(MenuAction.FILTER_DATE_RANGE),
+            new Tuple(
+                new Option()
+                    .setText("Preisspanne")
+                    .setMenuAction(MenuAction.FILTER_PRICE_RANGE),
 
-            new Option()
-                .setText("Motor Typ")
-                .setMenuAction(MenuAction.FILTER_MOTOR_TYPE),
+                priceSpanFilterInfo
+            ).setOffset(18),
 
-            new Option()
-                .setText("Getriebe")
-                .setMenuAction(MenuAction.FILTER_TRANSMISSION),
+            new Tuple(
+                new Option()
+                    .setText("Zeitraum")
+                    .setMenuAction(MenuAction.FILTER_DATE_RANGE),
+
+                dateSpanFilterInfo
+            ).setOffset(18),
+
+            new Tuple(
+                new Option()
+                    .setText("Motor Typ")
+                    .setMenuAction(MenuAction.FILTER_MOTOR_TYPE),
+
+                motorTypeFilterInfo
+            ).setOffset(18),
+
+            new Tuple(
+                new Option()
+                    .setText("Getriebe")
+                    .setMenuAction(MenuAction.FILTER_TRANSMISSION),
+
+                transmissionFilterInfo
+            ).setOffset(18),
 
             new Option()
                 .setText("Alle zurücksetzen")
@@ -60,6 +109,7 @@ public class FilterView extends Container {
 
         });
     }
+    
     
     @Override
     public void onMenuAction(MenuAction action) {
