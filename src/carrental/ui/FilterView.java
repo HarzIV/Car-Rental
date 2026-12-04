@@ -5,6 +5,10 @@ import com.googlecode.lanterna.screen.Screen;
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
+import carrental.ui.containers.Container;
+import carrental.ui.elements.Option;
+import carrental.ui.elements.StaticText;
+import carrental.ui.elements.UIElement;
 import carrental.ui.menus.BooleanSelection;
 import carrental.ui.menus.PriceSpanInput;
 import carrental.ui.menus.Selection;
@@ -74,6 +78,30 @@ public class FilterView {
                 else {
                     additionalInfo[TRANSMISSION] = filters.transmissionType;
                 }
+            }
+        }
+    }
+
+    private static Container container = new Container(new UIElement[] {
+            new StaticText("Filter einstellen"),
+            new Option("Auto Typ"), 
+            new Option("Preisspanne"), 
+            new Option("Zeitspanne"), 
+            new Option("Motor Typ"),
+            new Option("Getriebe"),
+            new Option("Alle Zurücksetzen"),
+            new Option("Zurück")
+        });
+
+    public static void alternativeShow(Screen screen) {
+        while (true) {
+            try {
+                container.show(screen);
+                var key = screen.readInput();
+                container.update(key);
+            }
+            catch (Exception e) {
+
             }
         }
     }

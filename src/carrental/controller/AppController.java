@@ -43,7 +43,7 @@ public class AppController {
                         currentScreen = nextScreen(currentScreen, action);
                     }
                     case FILTERS -> {
-                        FilterView.show(terminalScreen);
+                        FilterView.alternativeShow(terminalScreen);
                         currentScreen = nextScreen(currentScreen, MenuAction.BACK);
                     }
                     case CAR_LIST -> {
