@@ -1,5 +1,8 @@
 package carrental.backend.json;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -7,8 +10,18 @@ import com.google.gson.FormattingStyle;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+
+import javax.management.relation.Role;
+
+import java.time.Duration;
 
 // import carrental.backend.Hash;
 import carrental.backend.Car;
@@ -16,7 +29,11 @@ import carrental.backend.Car;
 
 public class CarRepository {
     private static final Path CARS_JSON_PATH = Path.of("data/cars.json");
+    private static final Path CAR_AVAILABILTIY = Path.of("data/availability.json");
+
     private static final FormattingStyle JSON_FORMATTING_STYLE = FormattingStyle.PRETTY.withIndent("    ");
+
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     /**
      * Creates a new car in the Cars.json file. This way when a car is created,
@@ -60,20 +77,20 @@ public class CarRepository {
 
             // Create new json car object
             JsonObject newCar = new JsonObject();
-            newCar.addProperty("ageRequirement", ageRequirement); 
-            newCar.addProperty("brand", brand); 
-            newCar.addProperty("category", category); 
-            newCar.addProperty("consumptionPer100km", consumptionPer100km); 
-            newCar.addProperty("deposit", deposit); 
-            newCar.addProperty("doors", doors); 
-            newCar.addProperty("forceInHorsePower", forceInHorsePower); 
-            newCar.addProperty("kilometerPerDay", kilometerPerDay); 
-            newCar.addProperty("motor", motor); 
-            newCar.addProperty("name", name); 
-            newCar.addProperty("numberPlate", numberPlate); 
-            newCar.addProperty("pricePerDayInEuro", pricePerDayInEuro); 
-            newCar.addProperty("seats", seats); 
-            newCar.addProperty("transmission", transmission); 
+            newCar.addProperty("ageRequirement", ageRequirement);
+            newCar.addProperty("brand", brand);
+            newCar.addProperty("category", category);
+            newCar.addProperty("consumptionPer100km", consumptionPer100km);
+            newCar.addProperty("deposit", deposit);
+            newCar.addProperty("doors", doors);
+            newCar.addProperty("forceInHorsePower", forceInHorsePower);
+            newCar.addProperty("kilometerPerDay", kilometerPerDay);
+            newCar.addProperty("motor", motor);
+            newCar.addProperty("name", name);
+            newCar.addProperty("numberPlate", numberPlate);
+            newCar.addProperty("pricePerDayInEuro", pricePerDayInEuro);
+            newCar.addProperty("seats", seats);
+            newCar.addProperty("transmission", transmission);
 
             carArray.add(newCar);
 
@@ -104,16 +121,109 @@ public class CarRepository {
 
             carArray = new Car[jsonCarArray.size()];
 
-            // Get all cars out of the json file, convert them into Car objects and add them to carArray
+            // Get all cars out of the json file, convert them into Car objects and add them
+            // to carArray
             for (int i = 0; i < jsonCarArray.size(); i++) {
                 JsonObject carObject = jsonCarArray.get(i).getAsJsonObject();
                 Car car = new Car(carObject);
                 carArray[i] = car;
             }
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
 
         }
         return carArray;
+    }
+
+    /**
+     * Returns the availabiliy - current time is handeled by this method
+     * 
+     * @param car
+     * @param role
+     * @return If car is available currently or not
+     */
+    //TODO : Add a functionality for the role parameter
+    
+    public static boolean checkIfCarisCurrentlyAvailable(Car car, Role role) throws IOException {
+        Instant timeOfCheck = Instant.now();
+        String plate = car.numberPlate;
+
+        String json = Files.readString(CAR_AVAILABILTIY);
+        String arrayName = "notAvailable";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("numberPlate")
+                    && !object.get("numberPlate").isJsonNull()
+                    && object.get("numberPlate").getAsString().equals(plate)) {
+
+                // Store unavailability dates
+                String from = object.get("from").getAsString();
+                String to = object.get("to").getAsString();
+
+                // Convert them to Instant for comparision
+                Instant unavailableFrom = LocalDate.parse(from, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
+                        .toInstant();
+                Instant unavailableTo = LocalDate.parse(to, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
+                        .toInstant();
+
+                // If the time of check is between from and to
+                if (!timeOfCheck.isBefore(unavailableFrom) && timeOfCheck.isBefore(unavailableTo)) {
+                    return false;
+                } else {
+                    continue;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Returns the availabiliy - Use this for checks in the future only
+     * 
+     * @param car
+     * @param role
+     * @param timeOfCheck 
+     * @return If car is available currently or not
+     */
+    //TODO : Add a functionality for the role parameter
+    public static boolean checkIfCarisCurrentlyAvailable(Car car, Role role, Instant timeOfCheck) throws IOException {
+        String plate = car.numberPlate;
+
+        String json = Files.readString(CAR_AVAILABILTIY);
+        String arrayName = "notAvailable";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("numberPlate")
+                    && !object.get("numberPlate").isJsonNull()
+                    && object.get("numberPlate").getAsString().equals(plate)) {
+
+                // Store unavailability dates
+                String from = object.get("from").getAsString();
+                String to = object.get("to").getAsString();
+
+                // Convert them to Instant for comparision
+                Instant unavailableFrom = LocalDate.parse(from, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
+                        .toInstant();
+                Instant unavailableTo = LocalDate.parse(to, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
+                        .toInstant();
+
+                // If the time of check is between from and to
+                if (!timeOfCheck.isBefore(unavailableFrom) && timeOfCheck.isBefore(unavailableTo)) {
+                    return false;
+                } else {
+                    continue;
+                }
+            }
+        }
+
+        return true;
     }
 }

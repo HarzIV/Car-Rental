@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import carrental.backend.Car;
 import carrental.backend.CarLoader;
+import carrental.backend.json.CarRepository;
 import carrental.controller.AppController;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
