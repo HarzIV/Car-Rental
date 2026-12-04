@@ -30,7 +30,6 @@ public class FilterView extends UIElementList {
     private UIElement transmissionFilterInfo;
 
     public FilterView() {
-
         carTypeFilterInfo = new StaticText()
             .setText("Kein Filter")
             .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
@@ -52,13 +51,12 @@ public class FilterView extends UIElementList {
             .setTextColor(TextColor.ANSI.BLACK_BRIGHT);
 
 
-        setElements(new UIElement[] {
-
+        setElements(
             new StaticText()
                 .setText("Filter einstellen")
                 .setModifier(SGR.BOLD)
                 .setPadding(-2),
-
+                
             new Tuple(
                 new Option()
                     .setText("Auto Typ")
@@ -107,15 +105,14 @@ public class FilterView extends UIElementList {
                 .setText("Zurück")
                 .setMenuAction(MenuAction.BACK)
 
-        });
+        );
     }
-    
     
     @Override
     public void onMenuAction(MenuAction action) {
         switch (action) {
             case FILTER_CAR_TYPE -> {
-
+                //menu.push()
             }
 
             case FILTER_PRICE_RANGE -> {

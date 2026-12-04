@@ -1,5 +1,6 @@
 package carrental.ui.elements;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -8,7 +9,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 public class Tuple extends UIElement {
     private static final int NO_OFFSET = -1;
 
-    private LinkedList<UIElement> uiElements = new LinkedList<>();
+    private ArrayList<UIElement> uiElements = new ArrayList<>();
     private int offset = NO_OFFSET;
 
     public Tuple(UIElement... elements) {

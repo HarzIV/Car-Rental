@@ -5,6 +5,7 @@ import java.io.IOException;
 import javax.xml.crypto.dsig.keyinfo.KeyValue;
 
 import carrental.backend.Car;
+import carrental.ui.menus.Selection;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -17,6 +18,12 @@ public class UserCarOverview {
     public static final int OPEN_FILTER = -2;
 
     public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
+        //String title
+        if (carList.length == 0) {
+            //g.putString(2, 1, "Keine Autos vorhanden. [ESC] Zurück");
+        }
+        //Selection.select(screen, null, null)
+
         int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
 
         while (true) {

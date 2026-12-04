@@ -18,8 +18,10 @@ public class Selector extends UIElement {
         setSelectable(true);
     }
 
-    public void setElements(String[] elements) {
+    public Selector setElements(String[] elements) {
         this.elements = Arrays.copyOf(elements, elements.length);
+        
+        return this;
     }
 
     public void setSelected(int i) {

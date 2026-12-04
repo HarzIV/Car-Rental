@@ -8,10 +8,12 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
-import carrental.backend.CarFilter;
-
 public class Selection {
     public static final int NO_SELECTION = -1;
+
+    public static int select(Screen screen, String title, String[] options) {
+        return select(screen, title, options, null);
+    }
 
     public static int select(Screen screen, String title, String[] options, String[] additionalInfo) {
         int selected = 0;

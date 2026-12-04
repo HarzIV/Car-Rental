@@ -3,6 +3,7 @@ package carrental.ui.containers;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.ArrayList;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
@@ -15,9 +16,9 @@ import carrental.controller.MenuAction;
 import carrental.ui.elements.UIElement;
 
 public class UIElementList {
-    private UIElement[] uiElements;
+    private ArrayList<UIElement> uiElements = new ArrayList<>();
 
-    private UIElement[] selectableElements;
+    private ArrayList<UIElement> selectableElements = new ArrayList<>();
     private int selected = 0;
 
     private int paddingX = 2;
@@ -26,21 +27,20 @@ public class UIElementList {
     private MenuAction menuAction;
 
     private void setSelectableElements() {
-        LinkedList<UIElement> list = new LinkedList<>();
+        selectableElements.clear();
+
         for (UIElement e : uiElements) {
             if (e.isSelectable()) {
-                list.add(e);
+                selectableElements.add(e);
             }
         }
-
-        selectableElements = new UIElement[list.size()];
-
-        list.toArray(selectableElements);
     }
 
-    public UIElementList(UIElement[] elements) {
+    public UIElementList(UIElement... elements) {
         if (elements != null) {
-            this.uiElements = Arrays.copyOf(elements, elements.length);
+            for (UIElement e : elements) {
+                uiElements.add(e);
+            }
             setSelectableElements();
         }
     }
@@ -49,16 +49,18 @@ public class UIElementList {
 
     }
 
-    public UIElementList setElements(UIElement[] elements) {
+    public UIElementList setElements(UIElement... elements) {
         if (elements != null) {
-            this.uiElements = Arrays.copyOf(elements, elements.length);
+            for (UIElement e : elements) {
+                uiElements.add(e);
+            }
             setSelectableElements();
         }
 
         return this;
     }
 
-    public UIElement[] getSelectableElements() {
+    public ArrayList<UIElement> getSelectableElements() {
         return selectableElements;
     }
 
@@ -79,7 +81,7 @@ public class UIElementList {
     }
 
     public void show(Screen screen) throws IOException {
-        if (screen == null || uiElements == null || uiElements.length == 0) {
+        if (screen == null || uiElements.size() == 0) {
             return;
         }
 
@@ -88,16 +90,16 @@ public class UIElementList {
 
         TextGraphics g = screen.newTextGraphics();
 
-        for (int i = 0; i < uiElements.length; i++) {
+        for (int i = 0; i < uiElements.size(); i++) {
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
 
-            if (selectableElements.length > 0 && selectableElements[selected] == uiElements[i]) {
+            if (selectableElements.size() > 0 && selectableElements.get(selected) == uiElements.get(i)) {
                 //g.enableModifiers(SGR.REVERSE);
                 g.putString(paddingX, i + paddingY, "> ");
-                uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
+                uiElements.get(i).drawAt(g, paddingX + 2, i + paddingY);
                 //g.disableModifiers(SGR.REVERSE);
             } else {
-                uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
+                uiElements.get(i).drawAt(g, paddingX + 2, i + paddingY);
             }
         }
 
@@ -106,7 +108,7 @@ public class UIElementList {
 
     public void nextDown() {
         selected++;
-        if (selected >= selectableElements.length) {
+        if (selected >= selectableElements.size()) {
             selected = 0;
         }
     }
@@ -114,22 +116,22 @@ public class UIElementList {
     public void nextUp() {
         selected--;
         if (selected < 0) {
-            selected = selectableElements.length - 1;
+            selected = selectableElements.size() - 1;
         }
     }
 
     public void update(KeyStroke key) {
-        if (key == null || uiElements == null || selectableElements.length == 0) {
+        if (key == null || uiElements == null || selectableElements.size() == 0) {
             return;
         }
 
-        if (selected < 0 || selected >= selectableElements.length) {
+        if (selected < 0 || selected >= selectableElements.size()) {
             return;
         }
 
         menuAction = null;
 
-        selectableElements[selected].onInput(key);
+        selectableElements.get(selected).onInput(key);
 
         KeyType type = key.getKeyType();
 
@@ -143,7 +145,7 @@ public class UIElementList {
             }
 
             case Enter -> {
-                menuAction = selectableElements[selected].getMenuAction();
+                menuAction = selectableElements.get(selected).getMenuAction();
             }
             
             case EOF -> {
