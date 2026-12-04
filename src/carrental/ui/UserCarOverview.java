@@ -5,8 +5,11 @@ import java.io.IOException;
 import javax.xml.crypto.dsig.keyinfo.KeyValue;
 
 import carrental.backend.Car;
+import carrental.backend.User.Role;
+import carrental.backend.json.CarRepository;
 
 import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -28,10 +31,23 @@ public class UserCarOverview {
                 g.putString(2, 1, "Keine Autos vorhanden. [ESC] Zurück");
             }
             for (int i = 0; i < carList.length; i++) {
-                if (i == selected) {
-                    g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
+                // TODO: Session role must be implemented later
+                if (CarRepository.checkIfCarisCurrentlyAvailable(carList[i], null)) {
+                    if (i == selected) {
+                        g.setForegroundColor(TextColor.ANSI.WHITE);
+                        g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
+                    } else {
+                        g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
+                        g.putString(2, i + 1, "  " + carList[i].name);
+                    }
                 } else {
-                    g.putString(2, i + 1, "  " + carList[i].name);
+                    if (i == selected) {
+                        g.setForegroundColor(TextColor.ANSI.RED);
+                        g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
+                    } else {
+                        g.setForegroundColor(TextColor.ANSI.RED);
+                        g.putString(2, i + 1, "  " + carList[i].name);
+                    }
                 }
             }
             screen.refresh();
