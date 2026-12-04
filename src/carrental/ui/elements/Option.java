@@ -12,11 +12,13 @@ public class Option extends UIElement {
         setSelectable(true);
     }
 
-    public void set(String text) {
+    public Option setText(String text) {
         this.text = text;
+
+        return this;
     }
 
-    public String get() {
+    public String getText() {
         return text;
     }
 

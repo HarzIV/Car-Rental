@@ -1,12 +1,18 @@
 package carrental.ui;
 
+import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
+import carrental.controller.MenuAction;
 import carrental.ui.containers.Container;
 import carrental.ui.elements.Option;
+import carrental.ui.elements.Selector;
+import carrental.ui.elements.Seperator;
 import carrental.ui.elements.StaticText;
 import carrental.ui.elements.UIElement;
 import carrental.ui.menus.BooleanSelection;
@@ -14,13 +20,90 @@ import carrental.ui.menus.PriceSpanInput;
 import carrental.ui.menus.Selection;
 import carrental.ui.menus.TimeSpanInput;
 
-public class FilterView {
-    private static final int CAR_TYPE = 0;
-    private static final int PRICE_SPAN = 1;
-    private static final int TIME_SPAN = 2;
-    private static final int MOTOR_TYPE = 3;
-    private static final int TRANSMISSION = 4;
-    private static final int RESET = 5;
+public class FilterView extends Container {
+
+    public FilterView() {
+        setElements(new UIElement[] {
+
+            new StaticText()
+                .setText("Filter einstellen")
+                .setModifier(SGR.BOLD)
+                .setPadding(-2),
+
+            new Option()
+                .setText("Auto Typ")
+                .setMenuAction(MenuAction.FILTER_CAR_TYPE),
+
+            new Option()
+                .setText("Preisspanne")
+                .setMenuAction(MenuAction.FILTER_PRICE_RANGE),
+
+            new Option()
+                .setText("Zeitraum")
+                .setMenuAction(MenuAction.FILTER_DATE_RANGE),
+
+            new Option()
+                .setText("Motor Typ")
+                .setMenuAction(MenuAction.FILTER_MOTOR_TYPE),
+
+            new Option()
+                .setText("Getriebe")
+                .setMenuAction(MenuAction.FILTER_TRANSMISSION),
+
+            new Option()
+                .setText("Alle zurücksetzen")
+                .setMenuAction(MenuAction.FILTER_RESET_ALL),
+
+            new Option()
+                .setText("Zurück")
+                .setMenuAction(MenuAction.BACK)
+
+        });
+    }
+    
+    @Override
+    public void onMenuAction(MenuAction action) {
+        switch (action) {
+            case FILTER_CAR_TYPE -> {
+
+            }
+
+            case FILTER_PRICE_RANGE -> {
+
+            }
+
+            case FILTER_DATE_RANGE -> {
+
+            }
+
+            case FILTER_MOTOR_TYPE -> {
+
+            }
+
+            case FILTER_TRANSMISSION -> {
+
+            }
+
+            case FILTER_RESET_ALL -> {
+
+            }
+
+            case BACK -> {
+                
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
 
     private static String[] options = { 
         "Auto Typ", 
@@ -41,6 +124,13 @@ public class FilterView {
         "",
         ""
     };
+
+    private static final int CAR_TYPE = 0;
+    private static final int PRICE_SPAN = 1;
+    private static final int TIME_SPAN = 2;
+    private static final int MOTOR_TYPE = 3;
+    private static final int TRANSMISSION = 4;
+    private static final int RESET = 5;
 
     private static void updateInfo(CarFilter filters, int which) {
         switch (which) {
@@ -82,31 +172,7 @@ public class FilterView {
         }
     }
 
-    private static Container container = new Container(new UIElement[] {
-            new StaticText("Filter einstellen"),
-            new Option("Auto Typ"), 
-            new Option("Preisspanne"), 
-            new Option("Zeitspanne"), 
-            new Option("Motor Typ"),
-            new Option("Getriebe"),
-            new Option("Alle Zurücksetzen"),
-            new Option("Zurück")
-        });
-
-    public static void alternativeShow(Screen screen) {
-        while (true) {
-            try {
-                container.show(screen);
-                var key = screen.readInput();
-                container.update(key);
-            }
-            catch (Exception e) {
-
-            }
-        }
-    }
-
-    public static void show(Screen screen) {
+    public static void sho2w(Screen screen) {
         int selection = 0;
 
         CarFilter filters = CarFilter.getInstance();

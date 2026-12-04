@@ -7,10 +7,12 @@ import java.util.LinkedList;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.gui2.menu.Menu;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
+import carrental.controller.MenuAction;
 import carrental.ui.elements.UIElement;
 
 public class Container {
@@ -19,7 +21,10 @@ public class Container {
     private UIElement[] selectableElements;
     private int selected = 0;
 
-    private int padding = 2;
+    private int paddingX = 2;
+    private int paddingY = 1;
+
+    private MenuAction menuAction;
 
     private void setSelectableElements() {
         LinkedList<UIElement> list = new LinkedList<>();
@@ -45,15 +50,33 @@ public class Container {
 
     }
 
-    public void setElements(UIElement[] elements) {
+    public Container setElements(UIElement[] elements) {
         if (elements != null) {
             this.uiElements = Arrays.copyOf(elements, elements.length);
             setSelectableElements();
         }
+
+        return this;
     }
 
-    public void setPadding(int p) {
-        padding = p;
+    public UIElement[] getSelectableElements() {
+        return selectableElements;
+    }
+
+    public MenuAction getMenuAction() {
+        return menuAction;
+    }
+
+    public Container setPaddingX(int p) {
+        paddingX = p;
+
+        return this;
+    }
+
+    public Container setPaddingY(int p) {
+        paddingY = p;
+
+        return this;
     }
 
     public void show(Screen screen) throws IOException {
@@ -70,9 +93,12 @@ public class Container {
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
 
             if (selectableElements.length > 0 && selectableElements[selected] == uiElements[i]) {
-                g.putString(padding, i + 1, "> " + uiElements[i], SGR.REVERSE);
+                g.enableModifiers(SGR.REVERSE);
+                g.putString(paddingX, i, "> ");
+                uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
+                g.disableModifiers(SGR.REVERSE);
             } else {
-                g.putString(padding, i + 1, "  " + uiElements[i]);
+                uiElements[i].drawAt(g, paddingX + 2, i + paddingY);
             }
         }
 
@@ -102,6 +128,10 @@ public class Container {
             return;
         }
 
+        menuAction = null;
+
+        selectableElements[selected].onInput(key);
+
         KeyType type = key.getKeyType();
 
         switch (type) {
@@ -112,6 +142,14 @@ public class Container {
             case ArrowDown -> {
                 nextDown();
             }
+
+            case Enter -> {
+                menuAction = selectableElements[selected].getMenuAction();
+            }
         }
+    }
+
+    public void onMenuAction(MenuAction action) {
+
     }
 }

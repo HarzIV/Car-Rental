@@ -12,11 +12,13 @@ public class StaticText extends UIElement {
         setSelectable(false);
     }
 
-    public void set(String text) {
+    public StaticText setText(String text) {
         this.text = text;
+
+        return this;
     }
 
-    public String get() {
+    public String getText() {
         return text;
     }
 
