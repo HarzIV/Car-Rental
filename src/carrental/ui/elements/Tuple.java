@@ -30,10 +30,32 @@ public class Tuple extends UIElement {
         return this;
     }
 
+    public UIElement get(int i) {
+        if (i < 0 || i >= uiElements.size()) {
+            return null;
+        }
+
+        return uiElements.get(i);
+    }
+
+    public int size() {
+        return uiElements.size();
+    }
+
     public Tuple setOffset(int x) {
         offset = x;
 
         return this;
+    }
+
+    @Override
+    public int getStringLength() {
+        int max = 0;
+        for (UIElement e : uiElements) {
+            max = Math.max(e.getStringLength(), max);
+        }
+
+        return max;
     }
 
     @Override

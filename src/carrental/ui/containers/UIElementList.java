@@ -13,6 +13,8 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.controller.MenuAction;
+import carrental.controller.AppController;
+import carrental.ui.elements.Tuple;
 import carrental.ui.elements.UIElement;
 
 public class UIElementList {
@@ -24,7 +26,7 @@ public class UIElementList {
     private int paddingX = 2;
     private int paddingY = 1;
 
-    private MenuAction menuAction;
+    private Runnable function;
 
     private void setSelectableElements() {
         selectableElements.clear();
@@ -50,6 +52,8 @@ public class UIElementList {
     }
 
     public UIElementList setElements(UIElement... elements) {
+        uiElements.clear();
+
         if (elements != null) {
             for (UIElement e : elements) {
                 uiElements.add(e);
@@ -60,12 +64,17 @@ public class UIElementList {
         return this;
     }
 
-    public ArrayList<UIElement> getSelectableElements() {
-        return selectableElements;
+    public UIElementList addElement(UIElement element) {
+        if (element != null) {
+            uiElements.add(element);
+            setSelectableElements();
+        }
+
+        return this;
     }
 
-    public MenuAction getMenuAction() {
-        return menuAction;
+    public ArrayList<UIElement> getSelectableElements() {
+        return selectableElements;
     }
 
     public UIElementList setPaddingX(int p) {
@@ -80,6 +89,12 @@ public class UIElementList {
         return this;
     }
 
+    public UIElementList onEnter(Runnable func) {
+        function = func;
+
+        return this;
+    }
+
     public void show(Screen screen) throws IOException {
         if (screen == null || uiElements.size() == 0) {
             return;
@@ -89,6 +104,20 @@ public class UIElementList {
         screen.clear();
 
         TextGraphics g = screen.newTextGraphics();
+
+        int offset = 0;
+
+        for (UIElement e : uiElements) {
+            offset = Math.max(e.getStringLength(), offset);
+        }
+        offset += 2;
+
+        for (UIElement e : uiElements) {
+            if (e instanceof Tuple) {
+                Tuple t = (Tuple)e;
+                t.setOffset(offset);
+            }
+        }
 
         for (int i = 0; i < uiElements.size(); i++) {
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
@@ -121,17 +150,19 @@ public class UIElementList {
     }
 
     public void update(KeyStroke key) {
-        if (key == null || uiElements == null || selectableElements.size() == 0) {
+        if (key == null) {
             return;
         }
 
-        if (selected < 0 || selected >= selectableElements.size()) {
-            return;
+        UIElement current = null;
+
+        if (key != null && selectableElements.size() != 0 && selected >= 0 && selected < selectableElements.size()) {
+            current = selectableElements.get(selected);
         }
 
-        menuAction = null;
-
-        selectableElements.get(selected).onInput(key);
+        if (current != null) {
+            current.onInput(key);
+        }
 
         KeyType type = key.getKeyType();
 
@@ -145,19 +176,25 @@ public class UIElementList {
             }
 
             case Enter -> {
-                menuAction = selectableElements.get(selected).getMenuAction();
+                if (current != null) {
+                    Runnable func = current.getFunction();
+                    
+                    if (func != null) {
+                        func.run();
+                    }
+
+                    if (this.function != null) {
+                        this.function.run();
+                    }
+                }
             }
             
             case EOF -> {
-                menuAction = MenuAction.BACK;
+                AppController.pushAction(MenuAction.BACK);
             }
             case Escape -> {
-                menuAction = MenuAction.BACK;
+                AppController.pushAction(MenuAction.BACK);
             }
         }
-    }
-
-    public void onMenuAction(MenuAction action) {
-
     }
 }

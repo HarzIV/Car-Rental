@@ -4,12 +4,13 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
+import carrental.controller.AppController;
 import carrental.controller.MenuAction;
+import carrental.controller.Screen;
 import carrental.ui.containers.UIElementList;
 import carrental.ui.elements.Option;
 import carrental.ui.elements.Selector;
@@ -57,88 +58,44 @@ public class FilterView extends UIElementList {
                 .setModifier(SGR.BOLD)
                 .setPadding(-2),
                 
-            new Tuple(
-                new Option()
-                    .setText("Auto Typ")
-                    .setMenuAction(MenuAction.FILTER_CAR_TYPE),
+            new Tuple(new Option().setText("Auto Typ"), carTypeFilterInfo)
+                .onEnter(() -> {
+                    AppController.pushScreen(Screen.FILTER_CAR_TYPE);
+                }),
 
-                carTypeFilterInfo
-            ).setOffset(18),
+            new Tuple(new Option().setText("Preisspanne"), priceSpanFilterInfo)
+                .onEnter(() -> {
+                    AppController.pushScreen(Screen.FILTER_PRICE_RANGE);
+                }),
 
-            new Tuple(
-                new Option()
-                    .setText("Preisspanne")
-                    .setMenuAction(MenuAction.FILTER_PRICE_RANGE),
+            new Tuple(new Option().setText("Zeitraum"), dateSpanFilterInfo)
+                .onEnter(() -> {
+                    AppController.pushScreen(Screen.FILTER_DATE_RANGE);
+                }),
 
-                priceSpanFilterInfo
-            ).setOffset(18),
+            new Tuple(new Option().setText("Motor Typ"), motorTypeFilterInfo)
+                .onEnter(() -> {
+                    AppController.pushScreen(Screen.FILTER_MOTOR_TYPE);
+                }),
 
-            new Tuple(
-                new Option()
-                    .setText("Zeitraum")
-                    .setMenuAction(MenuAction.FILTER_DATE_RANGE),
-
-                dateSpanFilterInfo
-            ).setOffset(18),
-
-            new Tuple(
-                new Option()
-                    .setText("Motor Typ")
-                    .setMenuAction(MenuAction.FILTER_MOTOR_TYPE),
-
-                motorTypeFilterInfo
-            ).setOffset(18),
-
-            new Tuple(
-                new Option()
-                    .setText("Getriebe")
-                    .setMenuAction(MenuAction.FILTER_TRANSMISSION),
-
-                transmissionFilterInfo
-            ).setOffset(18),
+            new Tuple(new Option().setText("Getriebe"), transmissionFilterInfo)
+                .onEnter(() -> {
+                    AppController.pushScreen(Screen.FILTER_TRANSMISSION);
+                }),
 
             new Option()
-                .setText("Alle zurücksetzen")
-                .setMenuAction(MenuAction.FILTER_RESET_ALL),
+            .setText("Alle zurücksetzen")
+                .onEnter(() -> {
+                    CarFilter.getInstance().reset();
+                }),
 
             new Option()
-                .setText("Zurück")
-                .setMenuAction(MenuAction.BACK)
+            .setText("Zurück")
+                .onEnter(() -> {
+                    AppController.pushAction(MenuAction.BACK);;
+                })
 
         );
-    }
-    
-    @Override
-    public void onMenuAction(MenuAction action) {
-        switch (action) {
-            case FILTER_CAR_TYPE -> {
-                //menu.push()
-            }
-
-            case FILTER_PRICE_RANGE -> {
-
-            }
-
-            case FILTER_DATE_RANGE -> {
-
-            }
-
-            case FILTER_MOTOR_TYPE -> {
-
-            }
-
-            case FILTER_TRANSMISSION -> {
-
-            }
-
-            case FILTER_RESET_ALL -> {
-
-            }
-
-            case BACK -> {
-                
-            }
-        }
     }
 
 
@@ -217,7 +174,7 @@ public class FilterView extends UIElementList {
                 }
             }
         }
-    }
+    }/*
 
     public static void sho2w(Screen screen) {
         int selection = 0;
@@ -306,6 +263,6 @@ public class FilterView extends UIElementList {
         }
 
         return;
-    }
+    }*/
 } 
 

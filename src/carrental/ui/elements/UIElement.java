@@ -3,7 +3,6 @@ package carrental.ui.elements;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.gui2.menu.Menu;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import carrental.controller.MenuAction;
@@ -14,22 +13,12 @@ public abstract class UIElement {
     private SGR modifier;
     private int padding;
 
-    private MenuAction menuAction;
+    private Runnable function;
 
     public UIElement setSelectable(boolean val) {
         selectable = val;
 
         return this;
-    }
-
-    public UIElement setMenuAction(MenuAction action) {
-        menuAction = action;
-
-        return this;
-    }
-
-    public MenuAction getMenuAction() {
-        return menuAction;
     }
 
     public boolean isSelectable() {
@@ -38,6 +27,16 @@ public abstract class UIElement {
 
     public void onInput(KeyStroke key) {
 
+    }
+
+    public UIElement onEnter(Runnable func) {
+        function = func;
+
+        return this;
+    }
+
+    public Runnable getFunction() {
+        return function;
     }
 
     public UIElement setPadding(int p) {
@@ -65,6 +64,10 @@ public abstract class UIElement {
 
     public SGR getModifier() {
         return modifier;
+    }
+
+    public int getStringLength() {
+        return toString().length();
     }
 
     public int drawAt(TextGraphics g, int x, int y) {
