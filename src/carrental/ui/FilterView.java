@@ -20,7 +20,7 @@ public class FilterView {
 
     private static String[] options = { 
         "Auto Typ", 
-        "Preisspanne", 
+        "Preis pro Tag", 
         "Zeitspanne", 
         "Motor Typ",
         "Getriebe",
@@ -85,19 +85,19 @@ public class FilterView {
         filters.dateRange = null;
 
         while (selection != Selection.NO_SELECTION && selection != options.length - 1) {
-            selection = Selection.select(screen, "Filter einstellen", options, additionalInfo);
+            selection = Selection.get(screen, "Filter einstellen", options, additionalInfo);
 
             switch (selection) {
                 case CAR_TYPE -> {
                     String[] subOptions = { "Zurück" };
 
-                    Selection.select(screen, "Kategorie", subOptions, null);
+                    Selection.get(screen, "Kategorie", subOptions, null);
                 }
                 case PRICE_SPAN -> {
-                    PriceRange buffer = PriceSpanInput.select(screen);
+                    PriceRange buffer = PriceSpanInput.get(screen);
 
                     if (buffer == null) {
-                        if (BooleanSelection.select(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
+                        if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.priceRange = null;
                         }
                     }
@@ -108,10 +108,10 @@ public class FilterView {
                     updateInfo(filters, PRICE_SPAN);
                 }
                 case TIME_SPAN -> {
-                    DateRange buffer = TimeSpanInput.select(screen);
+                    DateRange buffer = TimeSpanInput.get(screen);
 
                     if (buffer == null) {
-                        if (BooleanSelection.select(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
+                        if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.dateRange = null;
                         }
                     }
@@ -124,7 +124,7 @@ public class FilterView {
                 case MOTOR_TYPE -> {
                     String[] subOptions = { "Diesel", "Benzin", "Elektro", "Hybrid", "Kein Filter" };
 
-                    int index = Selection.select(screen, "Motor Typ", subOptions, null);
+                    int index = Selection.get(screen, "Motor Typ", subOptions, null);
 
                     if (index == Selection.NO_SELECTION) {
                         break;
@@ -141,7 +141,7 @@ public class FilterView {
                 case TRANSMISSION -> {
                     String[] subOptions = { "Automatik", "Manuell", "Kein Filter" };
 
-                    int index = Selection.select(screen, "Getriebe", subOptions, null);
+                    int index = Selection.get(screen, "Getriebe", subOptions, null);
 
                     if (index == Selection.NO_SELECTION) {
                         break;

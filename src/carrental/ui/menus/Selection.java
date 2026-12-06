@@ -13,7 +13,7 @@ import carrental.backend.CarFilter;
 public class Selection {
     public static final int NO_SELECTION = -1;
 
-    public static int select(Screen screen, String title, String[] options, String[] additionalInfo) {
+    public static int get(Screen screen, String title, String[] options, String[] additionalInfo) {
         int selected = 0;
 
         int maxStringLen = 0;

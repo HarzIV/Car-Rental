@@ -136,7 +136,7 @@ public class PriceSpanInput {
         screen.refresh();
     }
 
-    public static PriceRange select(Screen screen) {
+    public static PriceRange get(Screen screen) {
         try {
             return selectPriceRange(screen);
         }

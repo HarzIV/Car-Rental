@@ -196,7 +196,7 @@ public class TimeSpanInput {
         screen.refresh();
     }
 
-    public static DateRange select(Screen screen) {
+    public static DateRange get(Screen screen) {
         try {
             return selectDateRange(screen);
         }
