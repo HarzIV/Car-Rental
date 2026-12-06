@@ -1,8 +1,7 @@
 package carrental.controller;
 
 import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.Stack;
 
 import carrental.backend.Car;
 import carrental.ui.CreateUser;
@@ -14,7 +13,7 @@ import carrental.ui.UserMainPage;
 
 /** Links the UI screens while sharing one terminal and login session. */
 public class AppController {
-    private final Deque<Screen> screens = new ArrayDeque<>();
+    private final Stack<Screen> screens = new Stack<>();
     private final SessionManager session = new SessionManager();
     private final Car[] cars;
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
