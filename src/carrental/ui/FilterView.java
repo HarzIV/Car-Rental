@@ -11,7 +11,7 @@ import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
 import carrental.ui.element.Element;
 import carrental.ui.element.Input;
-import carrental.ui.element.Option;
+import carrental.ui.element.Button;
 import carrental.ui.element.OptionWithPreview;
 import carrental.ui.element.Text;
 import carrental.ui.element.Title;
@@ -41,8 +41,8 @@ public class FilterView {
         timeSpan.setId(TIME_SPAN), 
         motorType.setId(MOTOR_TYPE),
         transmission.setId(TRANSMISSION),
-        new Option().setText("Alle Zurücksetzen").setId(RESET),
-        new Option().setText("Zurück")
+        new Button().setText("Alle Zurücksetzen").setId(RESET),
+        new Button().setText("Zurück")
     };
 
     private static void updateInfo(CarFilter filters, int which) {
@@ -108,7 +108,7 @@ public class FilterView {
                     Element[] subOptions = { 
                         new Title().setText("Kategorie"),
                         new Input().setText("Input:"),
-                        new Option().setText("Zurück") 
+                        new Button().setText("Zurück") 
                     };
 
                     Selection submenu = new Selection(subOptions);
@@ -150,11 +150,11 @@ public class FilterView {
                 case MOTOR_TYPE -> {
                     Element[] subOptions = { 
                         new Title().setText("Motor Typ"),
-                        new Option().setText("Diesel").setId(0), 
-                        new Option().setText("Benzin").setId(1), 
-                        new Option().setText("Elektro").setId(2), 
-                        new Option().setText("Hybrid").setId(3), 
-                        new Option().setText("Kein Filter").setId(4)
+                        new Button().setText("Diesel").setId(0), 
+                        new Button().setText("Benzin").setId(1), 
+                        new Button().setText("Elektro").setId(2), 
+                        new Button().setText("Hybrid").setId(3), 
+                        new Button().setText("Kein Filter").setId(4)
                     };
 
                     Selection submenu = new Selection(subOptions);
@@ -185,9 +185,9 @@ public class FilterView {
                 case TRANSMISSION -> {
                     Element[] subOptions = { 
                         new Title().setText("Getriebe").setId(0),
-                        new Option().setText("Automatik").setId(1), 
-                        new Option().setText("Manuell").setId(2), 
-                        new Option().setText("Kein Filter").setId(3) 
+                        new Button().setText("Automatik").setId(1), 
+                        new Button().setText("Manuell").setId(2), 
+                        new Button().setText("Kein Filter").setId(3) 
                     };
 
                     Selection submenu = new Selection(subOptions);

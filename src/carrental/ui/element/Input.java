@@ -31,6 +31,15 @@ public class Input extends Element {
             input += key.getCharacter();
         }
     }
+
+    /**
+     * Manually set the text of the input.
+     * @param text Maximum length is 30, anything longer gets cut.
+     */
+    public void setInput(String text){
+        text = (text.length() > maxLength) ? text.substring(0, maxLength) : text;
+        this.input = text;
+    }
     
     public String getInput() {
         return input;

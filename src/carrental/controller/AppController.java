@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Stack;
 
 import carrental.backend.Car;
+import carrental.ui.AddCars;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
 import carrental.ui.FilterView;
@@ -36,6 +37,7 @@ public class AppController {
                     case CAR_LIST -> handleCarList();
                     case CAR_DETAILS -> handleCarDetails();
                     case CREATE_USER -> handleCreateUser();
+                    case ADD_CAR -> handleAddCar();
                     case EXIT -> screens.clear();
                     default -> throw new IllegalStateException("Screen not implemented: " + screens.peek());
                 }
@@ -59,6 +61,7 @@ public class AppController {
         switch (action) {
             case SHOW_CARS -> screens.push(Screen.CAR_LIST);
             case FILTER -> screens.push(Screen.FILTERS);
+            case ADD_CAR -> screens.push(Screen.ADD_CAR);
             case LOGOUT -> logout();
             case QUIT -> screens.clear();
             default -> { }
@@ -92,6 +95,11 @@ public class AppController {
         if (action == MenuAction.LOGIN || action == MenuAction.BACK) {
             screens.pop();
         }
+    }
+
+    private void handleAddCar() throws IOException {
+        AddCars.show(terminalScreen);
+        screens.pop();
     }
 
     private void logout() {

@@ -1,6 +1,6 @@
 package carrental.ui.element;
 
-public class OptionWithPreview extends Option {
+public class OptionWithPreview extends Button {
     private String preview = "";
 
     public OptionWithPreview setText(String text) {

@@ -3,7 +3,7 @@ package carrental.ui.menus;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.ui.element.Element;
-import carrental.ui.element.Option;
+import carrental.ui.element.Button;
 import carrental.ui.element.Text;
 
 public class BooleanSelection {
