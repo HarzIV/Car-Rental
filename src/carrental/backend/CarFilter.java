@@ -8,9 +8,9 @@ public class CarFilter {
     public String transmissionType;
 
     public void reset() {
-        category = "";
-        motorType = "";
-        transmissionType = "";
+        category = null;
+        motorType = null;
+        transmissionType = null;
         priceRange = null;
         dateRange = null;
     }

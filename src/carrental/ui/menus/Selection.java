@@ -72,23 +72,38 @@ public class Selection {
 
     public Element get(Screen screen, KeyStroke key) throws IOException {
         options.get(selected).update(key);
+
         KeyType type = key == null ? KeyType.Unknown : key.getKeyType();
+
         if (type == KeyType.ArrowUp) {
             selected = (selected - 1 + options.size()) % options.size();
-        } else if (type == KeyType.ArrowDown) {
+        } 
+        else if (type == KeyType.ArrowDown) {
             selected = (selected + 1) % options.size();
         } 
         
         screen.doResizeIfNecessary();
         screen.clear();
+        
         TextGraphics g = screen.newTextGraphics();
+
         for (int i = 0; i < elements.size(); i++) {
+            Element element = elements.get(i);
+
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
-            if (elements.get(i) == options.get(selected)) {
-                g.putString(2, i + 1, "> " + elements.get(i), SGR.REVERSE);
-            } else if (elements.get(i).isSelectable()) {
+
+            if (element == options.get(selected)) {
+                if (element.isHighlightedOnSelection()) {
+                    g.putString(2, i + 1, "> " + elements.get(i), SGR.REVERSE);
+                }
+                else {
+                    g.putString(2, i + 1, "> " + elements.get(i));
+                }
+            } 
+            else if (elements.get(i).isSelectable()) {
                 g.putString(2, i + 1, "  " + elements.get(i));
-            } else {
+            } 
+            else {
                 SGR style = elements.get(i).getStyle();
                 if (style != null) {
                     g.putString(2, i + 1, elements.get(i).toString(), style);

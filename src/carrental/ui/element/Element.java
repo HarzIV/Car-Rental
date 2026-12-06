@@ -12,9 +12,19 @@ public class Element {
     private int id = NO_ID;
     private SGR style = null;
 
-    protected  Element setStyle(SGR style) {
+    private boolean highlighted = false;
+
+    protected Element setStyle(SGR style) {
         this.style = style;
         return this;
+    }
+
+    protected void setHighlightedOnSelection(boolean val) {
+        highlighted = val;
+    }
+
+    public boolean isHighlightedOnSelection() {
+        return highlighted;
     }
 
     public SGR getStyle() {

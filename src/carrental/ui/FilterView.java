@@ -67,7 +67,7 @@ public class FilterView {
                 }
             }
             case MOTOR_TYPE -> {
-                if (filters.motorType.equals("")) {
+                if (filters.motorType == null) {
                     motorType.setPreview("Kein Filter");
                 }
                 else {
@@ -75,7 +75,7 @@ public class FilterView {
                 }
             }
             case TRANSMISSION -> {
-                if (filters.transmissionType.equals("")) {
+                if (filters.transmissionType == null) {
                     transmission.setPreview("Kein Filter");
                 }
                 else {
