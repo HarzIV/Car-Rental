@@ -1,6 +1,8 @@
 package carrental.controller;
 
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 import carrental.backend.Car;
 import carrental.ui.CreateUser;
@@ -12,7 +14,7 @@ import carrental.ui.UserMainPage;
 
 /** Links the UI screens while sharing one terminal and login session. */
 public class AppController {
-    private Screen currentScreen = Screen.LOGIN;
+    private final Deque<Screen> screens = new ArrayDeque<>();
     private final SessionManager session = new SessionManager();
     private final Car[] cars;
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
@@ -21,54 +23,22 @@ public class AppController {
     public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
         this.cars = cars;
         this.terminalScreen = terminalScreen;
+        screens.push(Screen.LOGIN);
     }
 
     public void run() throws IOException {
         terminalScreen.setCursorPosition(null);
         try {
-            while (currentScreen != Screen.EXIT) {
-                switch (currentScreen) {
-                    case LOGIN -> {
-                        if (LoginManager.login(terminalScreen, session) == null) {
-                            currentScreen = Screen.CREATE_USER;
-                        } else {
-                            currentScreen = nextScreen(currentScreen, MenuAction.LOGIN);
-                        }
-                    }
-                    case MAIN_MENU -> {
-                        MenuAction action = UserMainPage.frontpage(terminalScreen, session.getCurrentUser().getRole());
-                        if (action == MenuAction.LOGOUT) {
-                            session.logout();
-                        }
-                        currentScreen = nextScreen(currentScreen, action);
-                    }
-                    case FILTERS -> {
-                        FilterView.show(terminalScreen);
-                        currentScreen = nextScreen(currentScreen, MenuAction.BACK);
-                    }
-                    case CAR_LIST -> {
-                        int index = UserCarOverview.selectCar(terminalScreen, cars, selectedCarIndex);
-                        if (index == UserCarOverview.BACK) {
-                            currentScreen = nextScreen(currentScreen, MenuAction.BACK);
-                        } else if (index == UserCarOverview.OPEN_FILTER) {
-                            currentScreen = nextScreen(currentScreen, MenuAction.FILTER);
-                        } else {
-                            selectedCarIndex = index;
-                            currentScreen = nextScreen(currentScreen, MenuAction.DETAILS);
-                        }
-                    }
-                    case CAR_DETAILS -> {
-                        DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
-                        currentScreen = nextScreen(currentScreen, MenuAction.BACK);
-                    }
-                    case CREATE_USER -> {
-                        if (CreateUser.show(terminalScreen) == MenuAction.LOGIN) {
-                            currentScreen = Screen.LOGIN;
-                        } else {
-                            currentScreen = nextScreen(currentScreen, MenuAction.CREATE_USER);
-                        }
-                    }
-                    default -> throw new IllegalStateException("Screen not implemented: " + currentScreen);
+            while (!screens.isEmpty()) {
+                switch (screens.peek()) {
+                    case LOGIN -> handleLogin();
+                    case MAIN_MENU -> handleMainMenu();
+                    case FILTERS -> handleFilters();
+                    case CAR_LIST -> handleCarList();
+                    case CAR_DETAILS -> handleCarDetails();
+                    case CREATE_USER -> handleCreateUser();
+                    case EXIT -> screens.clear();
+                    default -> throw new IllegalStateException("Screen not implemented: " + screens.peek());
                 }
             }
         } finally {
@@ -76,22 +46,58 @@ public class AppController {
         }
     }
 
-    static Screen nextScreen(Screen current, MenuAction action) {
-        return switch (action) {
-            case LOGIN -> current == Screen.LOGIN ? Screen.MAIN_MENU : current;
-            case SHOW_CARS -> current == Screen.MAIN_MENU ? Screen.CAR_LIST : current;
-            case DETAILS -> current == Screen.CAR_LIST ? Screen.CAR_DETAILS : current;
-            case BACK -> switch (current) {
-                case FILTERS -> Screen.CAR_LIST;
-                case CAR_DETAILS -> Screen.CAR_LIST;
-                case CAR_LIST -> Screen.MAIN_MENU;
-                case CREATE_USER -> Screen.LOGIN;
-                default -> current;
-            };
-            case FILTER -> Screen.FILTERS;
-            case LOGOUT -> Screen.LOGIN;
-            case QUIT -> Screen.EXIT;
-            default -> current;
-        };
+    private void handleLogin() throws IOException {
+        if (LoginManager.login(terminalScreen, session) == null) {
+            screens.push(Screen.CREATE_USER);
+        } else {
+            screens.clear();
+            screens.push(Screen.MAIN_MENU);
+        }
+    }
+
+    private void handleMainMenu() throws IOException {
+        MenuAction action = UserMainPage.frontpage(terminalScreen, session.getCurrentUser().getRole());
+        switch (action) {
+            case SHOW_CARS -> screens.push(Screen.CAR_LIST);
+            case FILTER -> screens.push(Screen.FILTERS);
+            case LOGOUT -> logout();
+            case QUIT -> screens.clear();
+            default -> { }
+        }
+    }
+
+    private void handleFilters() throws IOException {
+        FilterView.show(terminalScreen);
+        screens.pop();
+    }
+
+    private void handleCarList() throws IOException {
+        int index = UserCarOverview.selectCar(terminalScreen, cars, selectedCarIndex);
+        if (index == UserCarOverview.BACK) {
+            screens.pop();
+        } else if (index == UserCarOverview.OPEN_FILTER) {
+            screens.push(Screen.FILTERS);
+        } else {
+            selectedCarIndex = index;
+            screens.push(Screen.CAR_DETAILS);
+        }
+    }
+
+    private void handleCarDetails() throws IOException {
+        DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+        screens.pop();
+    }
+
+    private void handleCreateUser() throws IOException {
+        MenuAction action = CreateUser.show(terminalScreen);
+        if (action == MenuAction.LOGIN || action == MenuAction.BACK) {
+            screens.pop();
+        }
+    }
+
+    private void logout() {
+        session.logout();
+        screens.clear();
+        screens.push(Screen.LOGIN);
     }
 }
