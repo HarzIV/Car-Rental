@@ -27,7 +27,7 @@ public class Input extends Element {
 
         if (type == KeyType.Backspace && !input.isEmpty()) {
             input = input.substring(0, input.length() - 1);
-        } else if (type == KeyType.Character && input.length() < 30) {
+        } else if (type == KeyType.Character && input.length() < maxLength) {
             input += key.getCharacter();
         }
     }
@@ -38,6 +38,6 @@ public class Input extends Element {
 
     @Override
     public String toString() {
-        return super.toString() + " " + input;
+        return super.toString() + input;
     }
 }

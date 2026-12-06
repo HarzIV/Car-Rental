@@ -55,6 +55,6 @@ public class Selector extends Element {
             return "";
         }
 
-        return super.toString() + " " + options.get(selected);
+        return super.toString() + options.get(selected);
     }
 }

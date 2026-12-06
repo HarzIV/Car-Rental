@@ -2,6 +2,8 @@ package carrental.ui.menus;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
 
 import org.w3c.dom.Text;
@@ -14,21 +16,19 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.ui.element.Element;
+import carrental.ui.element.OptionWithPreview;
 
 public class Selection {
     private int selected = 0;
 
-    private Element[] elements = null;
-    private String[] additionalInfo = null;
+    private List<Element> elements = new ArrayList<>();
 
     private List<Element> options = new ArrayList<>();
     private int maxStringLen = 0;
 
-    public Selection(Element[] elements, String[] additionalInfo) {
-        this.elements = elements;
-        this.additionalInfo = additionalInfo;
-
-        for (Element element : elements) {
+    private void rebuild() {
+        options.clear();
+        for (Element element : this.elements) {
             if (element.isSelectable()) {
                 options.add(element);
             }
@@ -40,19 +40,34 @@ public class Selection {
         }
     }
 
-    public Selection(Element[] elements) {
-        this.elements = elements;
-
+    public Selection(Element... elements) {
         for (Element element : elements) {
-            if (element.isSelectable()) {
-                options.add(element);
-            }
+            this.elements.add(element);
         }
 
-        maxStringLen = 0;
-        for (Element option : options) {
-            maxStringLen = Math.max(maxStringLen, option.toString().length());
+        rebuild();
+    }
+
+    public void setElements(Element... elements) {
+        this.elements.clear();
+        options.clear();
+        for (Element element : elements) {
+            this.elements.add(element);
         }
+
+        rebuild();
+    }
+
+    public void addElements(Element... elements) {
+        for (Element e : elements) {
+            this.elements.add(e);
+        }
+
+        rebuild();
+    }
+
+    public void popElement() {
+        elements.remove(elements.size() - 1);
     }
 
     public Element get(Screen screen, KeyStroke key) throws IOException {
@@ -67,24 +82,23 @@ public class Selection {
         screen.doResizeIfNecessary();
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
-        int additionalInfoIndex = 0;
-        for (int i = 0; i < elements.length; i++) {
+        for (int i = 0; i < elements.size(); i++) {
             g.setForegroundColor(TextColor.ANSI.DEFAULT);
-            if (elements[i] == options.get(selected)) {
-                g.putString(2, i + 1, "> " + elements[i], SGR.REVERSE);
-            } else if (elements[i].isSelectable()) {
-                g.putString(2, i + 1, "  " + elements[i]);
+            if (elements.get(i) == options.get(selected)) {
+                g.putString(2, i + 1, "> " + elements.get(i), SGR.REVERSE);
+            } else if (elements.get(i).isSelectable()) {
+                g.putString(2, i + 1, "  " + elements.get(i));
             } else {
-                SGR style = elements[i].getStyle();
+                SGR style = elements.get(i).getStyle();
                 if (style != null) {
-                    g.putString(2, i + 1, elements[i].toString(), style);
+                    g.putString(2, i + 1, elements.get(i).toString(), style);
                 } else {
-                    g.putString(2, i + 1, elements[i].toString());
+                    g.putString(2, i + 1, elements.get(i).toString());
                 }
             }
-            if (additionalInfo != null && elements[i].isSelectable()) {
+            if (elements.get(i) instanceof OptionWithPreview && elements.get(i).isSelectable()) {
                 g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
-                g.putString(6 + maxStringLen, i + 1, additionalInfo[additionalInfoIndex++]);
+                g.putString(6 + maxStringLen, i + 1, ((OptionWithPreview)elements.get(i)).getPreview());
             }
         }
 

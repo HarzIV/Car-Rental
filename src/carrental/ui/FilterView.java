@@ -12,6 +12,7 @@ import carrental.backend.PriceRange;
 import carrental.ui.element.Element;
 import carrental.ui.element.Input;
 import carrental.ui.element.Option;
+import carrental.ui.element.OptionWithPreview;
 import carrental.ui.element.Text;
 import carrental.ui.element.Title;
 import carrental.ui.menus.BooleanSelection;
@@ -27,25 +28,21 @@ public class FilterView {
     private static final int TRANSMISSION = 4;
     private static final int RESET = 5;
 
+    private static OptionWithPreview carType = new OptionWithPreview().setText("Auto Typ").setPreview("Kein Filter");
+    private static OptionWithPreview priceRange = new OptionWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
+    private static OptionWithPreview timeSpan = new OptionWithPreview().setText("Zeitraum").setPreview("Kein Filter");
+    private static OptionWithPreview motorType = new OptionWithPreview().setText("Motor Typ").setPreview("Kein Filter");
+    private static OptionWithPreview transmission = new OptionWithPreview().setText("Getriebe").setPreview("Kein Filter");
+
     private static Element[] options = { 
         new Text().setText("Filter einstellen"),
-        new Option().setText("Auto Typ").setId(CAR_TYPE), 
-        new Option().setText("Preis pro Tag").setId(PRICE_SPAN), 
-        new Option().setText("Zeitspanne").setId(TIME_SPAN), 
-        new Option().setText("Motor Typ").setId(MOTOR_TYPE),
-        new Option().setText("Getriebe").setId(TRANSMISSION),
+        carType.setId(CAR_TYPE),
+        priceRange.setId(PRICE_SPAN),
+        timeSpan.setId(TIME_SPAN), 
+        motorType.setId(MOTOR_TYPE),
+        transmission.setId(TRANSMISSION),
         new Option().setText("Alle Zurücksetzen").setId(RESET),
         new Option().setText("Zurück")
-    };
-
-    private static String[] additionalInfo = { 
-        "Kein Filter", 
-        "Kein Filter", 
-        "Kein Filter", 
-        "Kein Filter",
-        "Kein Filter",
-        "",
-        ""
     };
 
     private static void updateInfo(CarFilter filters, int which) {
@@ -55,34 +52,34 @@ public class FilterView {
             }
             case PRICE_SPAN -> {
                 if (filters.priceRange == null) {
-                    additionalInfo[PRICE_SPAN] = "Kein Filter";
+                    priceRange.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[PRICE_SPAN] = filters.priceRange.toString();
+                    priceRange.setPreview(filters.priceRange.toString());
                 }
             }
             case TIME_SPAN -> {
                 if (filters.dateRange == null) {
-                    additionalInfo[TIME_SPAN] = "Kein Filter";
+                    timeSpan.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[TIME_SPAN] = filters.dateRange.toString();
+                    timeSpan.setPreview(filters.dateRange.toString());
                 }
             }
             case MOTOR_TYPE -> {
                 if (filters.motorType.equals("")) {
-                    additionalInfo[MOTOR_TYPE] = "Kein Filter";
+                    motorType.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[MOTOR_TYPE] = filters.motorType;
+                    motorType.setPreview(filters.motorType);
                 }
             }
             case TRANSMISSION -> {
                 if (filters.transmissionType.equals("")) {
-                    additionalInfo[TRANSMISSION] = "Kein Filter";
+                    transmission.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[TRANSMISSION] = filters.transmissionType;
+                    transmission.setPreview(filters.transmissionType);
                 }
             }
         }
@@ -219,7 +216,7 @@ public class FilterView {
                 }
                 case RESET -> {
                     filters.reset();
-                    for (int i = 0; i < additionalInfo.length; i++) {
+                    for (int i = 0; i < 5; i++) {
                         updateInfo(filters, i);
                     }
                 }
