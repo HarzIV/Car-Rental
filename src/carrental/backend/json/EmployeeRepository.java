@@ -1,0 +1,109 @@
+package carrental.backend.json;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+public class EmployeeRepository {
+    private static final Path EMPLOYEE_PATH = Path.of("data/availability.json");
+
+    public EmployeeRepository(String username) throws IOException {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        JsonObject root = JsonParser.parseString(Files.readString(EMPLOYEE_PATH)).getAsJsonObject();
+        JsonArray employees = root.getAsJsonArray("employees");
+
+        JsonObject newEmployee = new JsonObject();
+        newEmployee.addProperty("userName", username);
+        newEmployee.addProperty("carsRentedOut", 0);
+        newEmployee.addProperty("revenueInEuros", 0.0);
+
+        employees.add(newEmployee);
+
+        Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
+    }
+
+    public int getCarsRentedOut(String username) throws IOException {
+        String json = Files.readString(EMPLOYEE_PATH);
+        String arrayName = "employees";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("userName")
+                    && !object.get("userName").isJsonNull()
+                    && object.get("userName").getAsString().equals(username)) {
+
+                return object.get("carsRentedOut").getAsInt();
+            }
+        }
+
+        return -1;
+    }
+
+    public double getRevenueOfEmployee(String username) throws IOException {
+        String json = Files.readString(EMPLOYEE_PATH);
+        String arrayName = "employees";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("userName")
+                    && !object.get("userName").isJsonNull()
+                    && object.get("userName").getAsString().equals(username)) {
+
+                return object.get("revenueInEuros").getAsDouble();
+            }
+        }
+
+        return -1.0;
+    }
+
+    public void AddRentedCar(String username) throws IOException {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        JsonObject root = JsonParser.parseString(Files.readString(EMPLOYEE_PATH)).getAsJsonObject();
+        JsonArray employees = root.getAsJsonArray("employees");
+
+        for (JsonElement element : employees) {
+            JsonObject e = element.getAsJsonObject();
+            if (e.get("userName").getAsString().equals(username)) {
+                e.addProperty("carsRentedOut", e.get("carsRentedOut").getAsInt() + 1);
+            }
+        }
+
+        Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
+    }
+
+    public void AddRevenue(String username, double revenueInEuros) throws IOException{
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        JsonObject root = JsonParser.parseString(Files.readString(EMPLOYEE_PATH)).getAsJsonObject();
+        JsonArray employees = root.getAsJsonArray("employees");
+
+        for (JsonElement element : employees) {
+            JsonObject e = element.getAsJsonObject();
+            if (e.get("userName").getAsString().equals(username)) {
+                e.addProperty("revenueInEuros", e.get("revenueInEuros").getAsDouble() + revenueInEuros);
+            }
+        }
+
+        Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
+    }
+}
