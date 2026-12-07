@@ -1,0 +1,9 @@
+{
+    "employees": [
+        {
+            "userName" : "Klaus6",
+            "carsRentedOut" : 0,
+            "revenueInEuros" : 0
+        }
+    ]
+}
