@@ -1,0 +1,123 @@
+package carrental.ui;
+import java.io.IOException;
+
+import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.input.KeyStroke;
+
+import carrental.backend.json.CarRepository;
+import carrental.ui.menus.Selection;
+import carrental.ui.element.Input;
+import carrental.ui.element.Title;
+import carrental.ui.element.Element;
+import carrental.ui.element.Button;
+import carrental.ui.element.Text;
+
+public class AddCars {
+    // Set to red at the beginning, to signal that this is only an example
+    // private static TextColor entryFieldColor = TextColor.ANSI.RED;
+    
+    private static final String[] inputNames = {
+        "Age requirements:       ",
+        "Brand:                  ",
+        "Category:               ",
+        "Usage per 100km:        ",
+        "Required deposit:       ",
+        "Door count:             ",
+        "Force in HP:            ",
+        "Max kilometers per day: ",
+        "Motor:                  ",
+        "Name:                   ",
+        "Plate number:           ",
+        "Daily rate:             ",
+        "Seat count:             ",
+        "Transmition type:       ",
+    };
+
+    private static final String[] buttonNames = {
+        "SAVE NEW CAR",
+        "RESET ALL OPTIONS",
+        "GO BACK"
+    };
+
+    private static void clearInputs(Input[] inputs) {
+        for (Input input : inputs) {
+            input.setInput("");
+        }
+    }
+
+    public static void show(Screen screen) throws IOException {
+        Element title = new Title().setText("Create new Car");
+        
+        // Create all inputs
+        Input[] inputs = new Input[inputNames.length];
+        for (int i = 0; i < inputNames.length; i++) {
+            String name = inputNames[i];
+            Input input = new Input().setText(name);
+            inputs[i] = input;
+        }
+
+        // Create all options
+        Button[] buttons = new Button[buttonNames.length];
+        for (int i = 0; i < buttonNames.length; i++) {
+            String name = buttonNames[i];
+            Button button = new Button().setText(name);
+            buttons[i] = button;
+        }
+
+        // Add all elements
+        Selection menu = new Selection(title);
+        menu.addElements(inputs);
+        menu.addElements(new Text()); // Empty line to visually seperate the buttons, from the rest
+        menu.addElements(buttons);
+
+
+        KeyStroke key = new KeyStroke(KeyType.Unknown);
+
+        while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
+            Element element = menu.get(screen, key);
+            key = screen.readInput();
+
+            if (key.getKeyType() != KeyType.Enter) {
+                continue;
+            }
+
+            // When user presses save car
+            if (element == buttons[0]) {
+                try {
+                    boolean success = CarRepository.createCar(
+                        Integer.parseInt(inputs[0].getInput()),
+                        inputs[1].getInput(),
+                        inputs[2].getInput(),
+                        Double.parseDouble(inputs[3].getInput()),
+                        Double.parseDouble(inputs[4].getInput()),
+                        Integer.parseInt(inputs[5].getInput()),
+                        Integer.parseInt(inputs[6].getInput()),
+                        Integer.parseInt(inputs[7].getInput()),
+                        inputs[8].getInput(),
+                        inputs[9].getInput(),
+                        inputs[10].getInput(),
+                        Double.parseDouble(inputs[11].getInput()),
+                        Integer.parseInt(inputs[12].getInput()),
+                        inputs[13].getInput());
+
+                    if (success) {
+                        clearInputs(inputs);
+                    }
+                } catch (Exception e) {
+                    // Do nothing as this is caused by an input having the wrong format
+                }
+            }
+            // Reset Inputs
+            else if (element == buttons[1]) {
+                clearInputs(inputs);
+            }
+             // Go back
+            else if (element == buttons[2]) {
+                break;
+            }
+        }
+
+        return;
+    }
+}

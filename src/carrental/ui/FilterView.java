@@ -1,10 +1,20 @@
 package carrental.ui;
 
+import java.security.Key;
+
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
+import carrental.ui.element.Element;
+import carrental.ui.element.Input;
+import carrental.ui.element.Button;
+import carrental.ui.element.OptionWithPreview;
+import carrental.ui.element.Text;
+import carrental.ui.element.Title;
 import carrental.ui.menus.BooleanSelection;
 import carrental.ui.menus.PriceSpanInput;
 import carrental.ui.menus.Selection;
@@ -18,24 +28,21 @@ public class FilterView {
     private static final int TRANSMISSION = 4;
     private static final int RESET = 5;
 
-    private static String[] options = { 
-        "Auto Typ", 
-        "Preisspanne", 
-        "Zeitspanne", 
-        "Motor Typ",
-        "Getriebe",
-        "Alle Zurücksetzen",
-        "Zurück"
-    };
+    private static OptionWithPreview carType = new OptionWithPreview().setText("Auto Typ").setPreview("Kein Filter");
+    private static OptionWithPreview priceRange = new OptionWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
+    private static OptionWithPreview timeSpan = new OptionWithPreview().setText("Zeitraum").setPreview("Kein Filter");
+    private static OptionWithPreview motorType = new OptionWithPreview().setText("Motor Typ").setPreview("Kein Filter");
+    private static OptionWithPreview transmission = new OptionWithPreview().setText("Getriebe").setPreview("Kein Filter");
 
-    private static String[] additionalInfo = { 
-        "Kein Filter", 
-        "Kein Filter", 
-        "Kein Filter", 
-        "Kein Filter",
-        "Kein Filter",
-        "",
-        ""
+    private static Element[] options = { 
+        new Text().setText("Filter einstellen"),
+        carType.setId(CAR_TYPE),
+        priceRange.setId(PRICE_SPAN),
+        timeSpan.setId(TIME_SPAN), 
+        motorType.setId(MOTOR_TYPE),
+        transmission.setId(TRANSMISSION),
+        new Button().setText("Alle Zurücksetzen").setId(RESET),
+        new Button().setText("Zurück")
     };
 
     private static void updateInfo(CarFilter filters, int which) {
@@ -45,34 +52,34 @@ public class FilterView {
             }
             case PRICE_SPAN -> {
                 if (filters.priceRange == null) {
-                    additionalInfo[PRICE_SPAN] = "Kein Filter";
+                    priceRange.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[PRICE_SPAN] = filters.priceRange.toString();
+                    priceRange.setPreview(filters.priceRange.toString());
                 }
             }
             case TIME_SPAN -> {
                 if (filters.dateRange == null) {
-                    additionalInfo[TIME_SPAN] = "Kein Filter";
+                    timeSpan.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[TIME_SPAN] = filters.dateRange.toString();
+                    timeSpan.setPreview(filters.dateRange.toString());
                 }
             }
             case MOTOR_TYPE -> {
                 if (filters.motorType.equals("")) {
-                    additionalInfo[MOTOR_TYPE] = "Kein Filter";
+                    motorType.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[MOTOR_TYPE] = filters.motorType;
+                    motorType.setPreview(filters.motorType);
                 }
             }
             case TRANSMISSION -> {
                 if (filters.transmissionType.equals("")) {
-                    additionalInfo[TRANSMISSION] = "Kein Filter";
+                    transmission.setPreview("Kein Filter");
                 }
                 else {
-                    additionalInfo[TRANSMISSION] = filters.transmissionType;
+                    transmission.setPreview(filters.transmissionType);
                 }
             }
         }
@@ -80,24 +87,43 @@ public class FilterView {
 
     public static void show(Screen screen) {
         int selection = 0;
+        KeyStroke key = new KeyStroke(KeyType.Unknown);
 
         CarFilter filters = CarFilter.getInstance();
         filters.dateRange = null;
 
-        while (selection != Selection.NO_SELECTION && selection != options.length - 1) {
-            selection = Selection.select(screen, "Filter einstellen", options, additionalInfo);
+        Selection menu = new Selection(options);
+
+        try {
+        while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
+            selection = menu.get(screen, key).getId();
+            key = screen.readInput();
+
+            if (key.getKeyType() != KeyType.Enter) {
+                continue;
+            }
 
             switch (selection) {
                 case CAR_TYPE -> {
-                    String[] subOptions = { "Zurück" };
+                    Element[] subOptions = { 
+                        new Title().setText("Kategorie"),
+                        new Input().setText("Input:"),
+                        new Button().setText("Zurück") 
+                    };
 
-                    Selection.select(screen, "Kategorie", subOptions, null);
+                    Selection submenu = new Selection(subOptions);
+                    KeyStroke key2 = new KeyStroke(KeyType.Unknown);
+
+                    while (key2.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
+                        submenu.get(screen, key2);
+                        key2 = screen.readInput();
+                    }
                 }
                 case PRICE_SPAN -> {
-                    PriceRange buffer = PriceSpanInput.select(screen);
+                    PriceRange buffer = PriceSpanInput.get(screen);
 
                     if (buffer == null) {
-                        if (BooleanSelection.select(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
+                        if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.priceRange = null;
                         }
                     }
@@ -108,10 +134,10 @@ public class FilterView {
                     updateInfo(filters, PRICE_SPAN);
                 }
                 case TIME_SPAN -> {
-                    DateRange buffer = TimeSpanInput.select(screen);
+                    DateRange buffer = TimeSpanInput.get(screen);
 
                     if (buffer == null) {
-                        if (BooleanSelection.select(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
+                        if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.dateRange = null;
                         }
                     }
@@ -122,46 +148,84 @@ public class FilterView {
                     updateInfo(filters, TIME_SPAN);
                 }
                 case MOTOR_TYPE -> {
-                    String[] subOptions = { "Diesel", "Benzin", "Elektro", "Hybrid", "Kein Filter" };
+                    Element[] subOptions = { 
+                        new Title().setText("Motor Typ"),
+                        new Button().setText("Diesel").setId(0), 
+                        new Button().setText("Benzin").setId(1), 
+                        new Button().setText("Elektro").setId(2), 
+                        new Button().setText("Hybrid").setId(3), 
+                        new Button().setText("Kein Filter").setId(4)
+                    };
 
-                    int index = Selection.select(screen, "Motor Typ", subOptions, null);
+                    Selection submenu = new Selection(subOptions);
+                    KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
-                    if (index == Selection.NO_SELECTION) {
-                        break;
-                    }
-                    if (index == subOptions.length - 1) {
-                        filters.motorType = null;
-                    }
-                    else {
-                        filters.motorType = subOptions[index];
+                    while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
+                        Element selected = submenu.get(screen, key2);
+                        key2 = screen.readInput();
+
+                        if (key2.getKeyType() != KeyType.Enter) {
+                            continue;
+                        }
+
+                        if (selected.getId() == Element.NO_ID) {
+                            break;
+                        }
+                        if (selected.getId() == 4) {
+                            filters.motorType = null;
+                        }
+                        else {
+                            filters.motorType = selected.getText();
+                        }
+
+                        updateInfo(filters, MOTOR_TYPE);
                     }
 
-                    updateInfo(filters, MOTOR_TYPE);
                 }
                 case TRANSMISSION -> {
-                    String[] subOptions = { "Automatik", "Manuell", "Kein Filter" };
+                    Element[] subOptions = { 
+                        new Title().setText("Getriebe").setId(0),
+                        new Button().setText("Automatik").setId(1), 
+                        new Button().setText("Manuell").setId(2), 
+                        new Button().setText("Kein Filter").setId(3) 
+                    };
 
-                    int index = Selection.select(screen, "Getriebe", subOptions, null);
+                    Selection submenu = new Selection(subOptions);
+                    KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
-                    if (index == Selection.NO_SELECTION) {
-                        break;
-                    }
-                    if (index == subOptions.length - 1) {
-                        filters.transmissionType = null;
-                    }
-                    else {
-                        filters.transmissionType = subOptions[index];
-                    }
+                    while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
+                        Element selected = submenu.get(screen, key2);
+                        key2 = screen.readInput();
 
-                    updateInfo(filters, TRANSMISSION);
+                        if (key2.getKeyType() != KeyType.Enter) {
+                            continue;
+                        }
+
+                        if (selected.getId() == Element.NO_ID) {
+                            break;
+                        }
+                        if (selected.getId() == 3) {
+                            filters.transmissionType = null;
+                        }
+                        else {
+                            filters.transmissionType = selected.getText();
+                        }
+
+                        updateInfo(filters, TRANSMISSION);
+                    }
                 }
                 case RESET -> {
                     filters.reset();
-                    for (int i = 0; i < additionalInfo.length; i++) {
+                    for (int i = 0; i < 5; i++) {
                         updateInfo(filters, i);
                     }
                 }
             }
+
+        }
+        }
+        catch(Exception e) {
+            System.err.println(e);
         }
 
         return;

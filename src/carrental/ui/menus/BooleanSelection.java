@@ -2,10 +2,20 @@ package carrental.ui.menus;
 
 import com.googlecode.lanterna.screen.Screen;
 
-public class BooleanSelection {
-    public static boolean select(Screen screen, String title, String optionTrue, String optionFalse) {
-        int res = Selection.select(screen, title, new String[] {optionTrue, optionFalse}, null);
+import carrental.ui.element.Element;
+import carrental.ui.element.Button;
+import carrental.ui.element.Text;
 
-        return res == 0;
+public class BooleanSelection {
+    public static boolean get(Screen screen, String title, String optionTrue, String optionFalse) {
+        /*Element res = Selection.get(screen, new Element[] {
+            new Text().setText(title), 
+            new Option().setText(optionTrue).setId(0), 
+            new Option().setText(optionFalse).setId(1)
+        }, null);
+
+        return res.getId() == 0;*/
+
+        return false;
     }
 }

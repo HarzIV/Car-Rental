@@ -7,6 +7,7 @@ import javax.xml.crypto.dsig.keyinfo.KeyValue;
 import carrental.backend.Car;
 import carrental.backend.User.Role;
 import carrental.backend.json.CarRepository;
+import carrental.ui.menus.Selection;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
@@ -21,6 +22,8 @@ public class UserCarOverview {
 
     public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
         int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
+
+        //Selection.get(screen, "", null, null);
 
         while (true) {
             screen.doResizeIfNecessary();
