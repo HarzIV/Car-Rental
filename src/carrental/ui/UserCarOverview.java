@@ -7,7 +7,7 @@ import javax.xml.crypto.dsig.keyinfo.KeyValue;
 import carrental.backend.Car;
 import carrental.backend.User.Role;
 import carrental.backend.json.CarRepository;
-import carrental.ui.menus.Selection;
+import carrental.ui.menus.UIElementList;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;

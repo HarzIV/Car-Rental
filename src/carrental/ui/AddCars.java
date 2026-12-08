@@ -6,10 +6,12 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import carrental.backend.json.CarRepository;
-import carrental.ui.menus.Selection;
+import carrental.ui.menus.UIElementList;
 import carrental.ui.element.Input;
+import carrental.ui.element.IntegerInput;
 import carrental.ui.element.Title;
 import carrental.ui.element.Element;
+import carrental.ui.element.FloatingPointInput;
 import carrental.ui.element.Button;
 import carrental.ui.element.Text;
 
@@ -34,6 +36,29 @@ public class AddCars {
         "Transmition type:       ",
     };
 
+    private static enum InputType {
+        StringInput,
+        IntegerInput,
+        FloatingPointInput
+    }
+
+    private static final InputType[] inputTypes = {
+        InputType.IntegerInput,
+        InputType.StringInput,
+        InputType.StringInput,
+        InputType.FloatingPointInput,
+        InputType.FloatingPointInput,
+        InputType.IntegerInput,
+        InputType.IntegerInput,
+        InputType.IntegerInput,
+        InputType.StringInput,
+        InputType.StringInput,
+        InputType.StringInput,
+        InputType.FloatingPointInput,
+        InputType.IntegerInput,
+        InputType.StringInput,
+    };
+
     private static final String[] buttonNames = {
         "SAVE NEW CAR",
         "RESET ALL OPTIONS",
@@ -53,8 +78,17 @@ public class AddCars {
         Input[] inputs = new Input[inputNames.length];
         for (int i = 0; i < inputNames.length; i++) {
             String name = inputNames[i];
-            Input input = new Input().setText(name);
-            inputs[i] = input;
+            switch (inputTypes[i]) {
+                case StringInput -> {
+                    inputs[i] = new Input().setText(name);
+                }
+                case IntegerInput -> {
+                    inputs[i] = new IntegerInput().setText(name);
+                }
+                case FloatingPointInput -> {
+                    inputs[i] = new FloatingPointInput().setText(name);
+                }
+            }
         }
 
         // Create all options
@@ -66,7 +100,7 @@ public class AddCars {
         }
 
         // Add all elements
-        Selection menu = new Selection(title);
+        UIElementList menu = new UIElementList(title);
         menu.addElements(inputs);
         menu.addElements(new Text()); // Empty line to visually seperate the buttons, from the rest
         menu.addElements(buttons);
@@ -75,7 +109,7 @@ public class AddCars {
         KeyStroke key = new KeyStroke(KeyType.Unknown);
 
         while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-            Element element = menu.get(screen, key);
+            Element element = menu.update(screen, key);
             key = screen.readInput();
 
             if (key.getKeyType() != KeyType.Enter) {

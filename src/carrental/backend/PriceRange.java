@@ -1,5 +1,8 @@
 package carrental.backend;
 
+/**
+ * A record containing two doubles.
+ */ 
 public record PriceRange(double min, double max) {
     @Override
     public final String toString() {

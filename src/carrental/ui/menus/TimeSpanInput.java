@@ -6,7 +6,6 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.Locale;
-import java.util.Optional;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
@@ -17,12 +16,23 @@ import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.DateRange;
 
+/**
+ * Contains get() to get a time span selection screen in a calendar. 
+ * Independent of the other UI-Element classes.
+ */ 
 public class TimeSpanInput {
+    /**
+      * The main method for selecting the date range.
+      * @param screen  The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @return Returns a date range of type DateRange.
+      */
     private static DateRange selectDateRange(Screen screen) throws IOException {
+        // first possible date is today
         LocalDate selectedDate = LocalDate.now();
         LocalDate startDate = null;
 
         while (true) {
+            // drawing the calendar
             drawCalendar(screen, selectedDate, startDate);
 
             KeyStroke key = screen.readInput();
@@ -33,6 +43,7 @@ public class TimeSpanInput {
 
             KeyType type = key.getKeyType();
 
+            // selecting the date with arrow keys
             switch (type) {
                 case ArrowLeft:
                     selectedDate = selectedDate.minusDays(1);
@@ -52,32 +63,34 @@ public class TimeSpanInput {
 
                 case Enter:
                     if (startDate == null) {
-                        // Confirm first date
+                        // confirm first date
                         startDate = selectedDate;
 
-                        // Second date must be greater
+                        // second date must be greater
                         selectedDate = startDate.plusDays(1);
 
                     } else if (selectedDate.isAfter(startDate)) {
-                        // Confirm second date
+                        // confirm second date
                         return new DateRange(startDate, selectedDate);
                     }
                     break;
 
                 case Escape:
+                case EOF:
                     return null;
 
                 default:
                     break;
             }
 
+            // prevents selecting past days
             if (selectedDate != null &&
                 !selectedDate.isAfter(LocalDate.now().minusDays(1))) {
 
                 selectedDate = LocalDate.now();    
             }
 
-            // Prevent selecting a second date <= start date
+            // prevent selecting a second date smaller than the start date
             if (startDate != null &&
                 !selectedDate.isAfter(startDate)) {
 
@@ -86,6 +99,12 @@ public class TimeSpanInput {
         }
     }
 
+    /**
+      * Drawing the calendar.
+      * @param screen       The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @param selectedDate The currently selected date of type java.time.LocalDate.
+      * @param startDate    The first selected date. Pass {@code null}, if no date is already selected.
+      */
     private static void drawCalendar(Screen screen, LocalDate selectedDate, LocalDate startDate) throws IOException {
         screen.clear();
 
@@ -93,15 +112,13 @@ public class TimeSpanInput {
 
         YearMonth month = YearMonth.from(selectedDate);
 
-        int paddingX = 2;
-        int paddingY = 0;
+        final int paddingX = 2;
+        final int paddingY = 0;
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
-        // Title
+        // title
         String title = month.getMonth().getDisplayName(TextStyle.FULL, Locale.GERMAN) + " " + month.getYear();
-
-        //g.setForegroundColor(TextColor.ANSI.CYAN);
         g.enableModifiers(SGR.BOLD);
         g.putString(paddingX, paddingY, title);
         g.disableModifiers(SGR.BOLD);
@@ -112,11 +129,12 @@ public class TimeSpanInput {
             g.putString(paddingX, paddingY + 1, "Wählen Sie den letzten Tag aus");
         }
 
-        // Weekday headers
+        // weekday headers
         String[] weekdays = {
             "Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"
         };
 
+        // draw the weekday headers
         for (int i = 0; i < 7; i++) {
             g.setForegroundColor(TextColor.ANSI.YELLOW);
             g.putString(paddingX + i * 4, paddingY + 3, weekdays[i]);
@@ -128,7 +146,9 @@ public class TimeSpanInput {
         int offset = firstDay.getDayOfWeek().getValue() - 1;
         int daysInMonth = month.lengthOfMonth();
 
+        // drawing a month page
         for (int day = 1; day <= daysInMonth; day++) {
+            // calculate x and y position of the day in the calendar
             LocalDate date = month.atDay(day);
 
             int position = offset + day - 1;
@@ -142,7 +162,7 @@ public class TimeSpanInput {
             String label = String.format("%02d", day);
 
             if (date.equals(selectedDate)) {
-                // Current selection
+                // current selection
                 g.setForegroundColor(TextColor.ANSI.BLACK);
                 g.setBackgroundColor(TextColor.ANSI.GREEN);
                 g.putString(x, y, "[" + label + "]");
@@ -150,7 +170,7 @@ public class TimeSpanInput {
 
             } 
             else if (date.equals(startDate)) {
-                // Confirmed start date
+                // confirmed start date
                 g.setForegroundColor(TextColor.ANSI.GREEN);
                 g.putString(x, y, "[" + label + "]");
 
@@ -159,23 +179,24 @@ public class TimeSpanInput {
                        date.isAfter(startDate) &&
                        date.isBefore(selectedDate)) {
 
-                // Dates inside the selected range
+                // dates inside the selected range
                 g.setForegroundColor(TextColor.ANSI.CYAN);
                 g.putString(x, y, " " + label + " ");
 
             } 
             else if (date.isBefore(LocalDate.now())) {
-                // Dates before today
+                // dates before today
                 g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
                 g.putString(x, y, " " + label + " ");
             } 
             else {
+                // all other dates
                 g.setForegroundColor(TextColor.ANSI.WHITE);
                 g.putString(x, y, " " + label + " ");
             }
         }
 
-        // Bottom
+        // information below
         g.setForegroundColor(TextColor.ANSI.YELLOW);
         g.putString(paddingX, paddingY + 11, "Pfeiltasten: Navigieren");
         g.putString(paddingX, paddingY + 12, "Enter: Bestätigen  ESC: Zurück");
@@ -196,6 +217,12 @@ public class TimeSpanInput {
         screen.refresh();
     }
 
+    /**
+      * Select a date range. Returns when user is done selecting.
+      * @param screen The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @return Returns either the date range of type DateRange, or {@code null}, if an exception 
+      *         occurs or the menu is closed with Escape or EOF.
+      */
     public static DateRange get(Screen screen) {
         try {
             return selectDateRange(screen);

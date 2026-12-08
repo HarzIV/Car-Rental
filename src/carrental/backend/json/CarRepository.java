@@ -1,8 +1,6 @@
 package carrental.backend.json;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -20,8 +18,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 import javax.management.relation.Role;
-
-import java.time.Duration;
 
 // import carrental.backend.Hash;
 import carrental.backend.Car;
