@@ -1,5 +1,6 @@
 package carrental.ui;
 
+import java.io.IOException;
 import java.security.Key;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -21,6 +22,7 @@ import carrental.ui.menus.UIElementList;
 import carrental.ui.menus.TimeSpanInput;
 
 public class FilterView {
+    // button IDs
     private static final int CAR_TYPE = 0;
     private static final int PRICE_SPAN = 1;
     private static final int TIME_SPAN = 2;
@@ -30,12 +32,14 @@ public class FilterView {
     private static final int BACK = 6;
     private static final int NO_FILTER = 7;
 
+    // the buttons with preview
     private static ButtonWithPreview carType = new ButtonWithPreview().setText("Auto Typ").setPreview("Kein Filter");
     private static ButtonWithPreview priceRange = new ButtonWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
     private static ButtonWithPreview timeSpan = new ButtonWithPreview().setText("Zeitraum").setPreview("Kein Filter");
     private static ButtonWithPreview motorType = new ButtonWithPreview().setText("Motor Typ").setPreview("Kein Filter");
     private static ButtonWithPreview transmission = new ButtonWithPreview().setText("Getriebe").setPreview("Kein Filter");
 
+    // UI-Elements of the filter menu
     private static Element[] options = { 
         new Text().setText("Filter einstellen"),
         carType.setId(CAR_TYPE),
@@ -47,6 +51,11 @@ public class FilterView {
         new Button().setText("Zurück").setId(BACK)
     };
 
+    /**
+      * Updates the previews of a button of the filter menu
+      * @param filters the filters of type CarFilter.
+      * @param which The button ID
+      */ 
     private static void updateInfo(CarFilter filters, int which) {
         switch (which) {
             case CAR_TYPE -> {
@@ -87,51 +96,69 @@ public class FilterView {
         }
     }
 
-    public static void show(Screen screen) {
-        int selection = 0;
+    /**
+      * Show the filter settings menu. Returns when everything is selected.
+      * @param screen The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      */ 
+    public static void show(Screen screen) throws IOException {
         KeyStroke key = new KeyStroke(KeyType.Unknown);
 
+        // getting the current filters
         CarFilter filters = CarFilter.getInstance();
-        filters.dateRange = null;
 
+        // creating the main menu
         UIElementList menu = new UIElementList(options);
 
-        try {
         while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-            selection = menu.update(screen, key).getId();
+            // get the current selection
+            int selection = menu.update(screen, key).getId();
             key = screen.readInput();
 
             if (key.getKeyType() != KeyType.Enter) {
                 continue;
             }
 
+            // handling the selection because enter is pressed here.
+            // A submenu is being opened.
+
             switch (selection) {
                 case CAR_TYPE -> {
+                    // selection for the car type
+
                     Element[] subOptions = { 
                         new Title().setText("Kategorie"),
                         new Button().setText("Zurück") 
                     };
 
+                    // creating a submenu
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
+                    // finishes after the user is done configuring
                     while (submenu.isOpen()) {
                         submenu.update(screen, key2);
                         key2 = screen.readInput();
 
                         if (key2.getKeyType() == KeyType.Enter) {
+                            // something selected
                             submenu.close();
                         }
                     }
                 }
                 case PRICE_SPAN -> {
+                    // selection for the price span
+
+                    // calling the price span input screen to get the range
                     PriceRange buffer = PriceSpanInput.get(screen);
 
+                    // no input
                     if (buffer == null) {
+                        // delete the filter or leave it
                         if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.priceRange = null;
                         }
                     }
+                    // input
                     else {
                         filters.priceRange = buffer;
                     }
@@ -139,13 +166,19 @@ public class FilterView {
                     updateInfo(filters, PRICE_SPAN);
                 }
                 case TIME_SPAN -> {
+                    // selection for the time span
+
+                    // get the date range from the time span input screen
                     DateRange buffer = TimeSpanInput.get(screen);
 
+                    // no input
                     if (buffer == null) {
+                        // delete the filter or leave it
                         if (BooleanSelection.get(screen, "Soll der Filter entfernt werden?", "Ja", "Nein")) {
                             filters.dateRange = null;
                         }
                     }
+                    // input
                     else {
                         filters.dateRange = buffer;
                     }
@@ -153,6 +186,9 @@ public class FilterView {
                     updateInfo(filters, TIME_SPAN);
                 }
                 case MOTOR_TYPE -> {
+                    // selection for the motor type
+    
+                    // UI-Elements
                     Element[] subOptions = { 
                         new Title().setText("Motor Typ"),
                         new Button().setText("Diesel"), 
@@ -163,14 +199,17 @@ public class FilterView {
                         new Button().setText("Zurück").setId(BACK)
                     };
 
+                    // creating the submenu
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
+                    // finishes after the user is done configuring
                     while (submenu.isOpen()) {
                         Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
                         if (key2.getKeyType() == KeyType.Enter) {
+                            // something selected
                             switch (selected.getId()) {
                                 case NO_FILTER -> {
                                     filters.motorType = null;
@@ -188,6 +227,9 @@ public class FilterView {
 
                 }
                 case TRANSMISSION -> {
+                    // selection for the transmission type
+
+                    // UI-Elements
                     Element[] subOptions = { 
                         new Title().setText("Getriebe"),
                         new Button().setText("Automatik"), 
@@ -196,14 +238,17 @@ public class FilterView {
                         new Button().setText("Zurück").setId(BACK)
                     };
 
+                    // creating the submenu
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
+                    // finishes after the user is done configuring
                     while (submenu.isOpen()) {
                         Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
                         if (key2.getKeyType() == KeyType.Enter) {
+                            // something selected
                             switch (selected.getId()) {
                                 case NO_FILTER -> {
                                     filters.transmissionType = null;
@@ -220,20 +265,19 @@ public class FilterView {
                     }
                 }
                 case RESET -> {
+                    // resetting all filters
                     filters.reset();
+
+                    // update every button info
                     for (int i = 0; i < 5; i++) {
                         updateInfo(filters, i);
                     }
                 }
                 case BACK -> {
-                    return;
+                    // go back
+                    menu.close();
                 }
             }
-
-        }
-        }
-        catch(Exception e) {
-            System.err.println(e);
         }
 
         return;

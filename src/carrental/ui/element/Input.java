@@ -1,13 +1,14 @@
 package carrental.ui.element;
 
 import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
 
+/**
+ * A Input field UI-Element. Can be selected.
+ */ 
 public class Input extends Element {
     protected int maxLength = 30;
 
@@ -31,6 +32,11 @@ public class Input extends Element {
         return this;
     }
 
+    /**
+     * Set the maximum Length of the user inpu
+     * @param maxLength The maximum length
+     * @return Returns the current instance
+     */
     public Input setMaxLength(int maxLength) {
         this.maxLength = maxLength;
         return this;
@@ -38,7 +44,8 @@ public class Input extends Element {
 
     /**
      * Manually set the text of the input.
-     * @param text Maximum length is 30, anything longer gets cut.
+     * @param text Maximum length is 30 by default, anything longer gets cut.
+     *             {@code null} does nothing.
      */
     public Input setInput(String text){
         if (text == null) {
@@ -50,6 +57,9 @@ public class Input extends Element {
         return this;
     }
 
+    /**
+     * @return Returns the current user input.
+     */
     public String getInput() {
         return input.toString();
     }
@@ -67,19 +77,23 @@ public class Input extends Element {
         KeyType type = key.getKeyType();
 
         if (type == KeyType.Backspace && !input.isEmpty()) {
+            // removing a character from the current input
             input.deleteCharAt(input.length() - 1);
         } 
         else if (type == KeyType.Character && input.length() < maxLength) {
+            // adding a new character to the input
             input.append(key.getCharacter());
         }
     }
 
     @Override
     public void drawAt(TextGraphics textGraphics, int x, int y, boolean selected, int maxStringLen) {
+        // draw a blinking cursor when selected
         if (selected) {
             textGraphics.putString(x + toString().length() + 2, y, "_", SGR.BLINK);
         }
 
+        // main draw call
         super.drawAt(textGraphics, x, y, selected, maxStringLen);
     }
 }

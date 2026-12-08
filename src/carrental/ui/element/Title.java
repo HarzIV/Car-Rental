@@ -3,9 +3,13 @@ package carrental.ui.element;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 
+/**
+ * A basic title UI-Element. Is basically a text UI-Element but in bold.
+ */ 
 public class Title extends Text {
     public Title() {
         super();
+        // bold
         setStyle(SGR.BOLD);
     }
 

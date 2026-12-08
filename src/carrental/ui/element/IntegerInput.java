@@ -4,6 +4,9 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
+/**
+ * A Input field UI-Element for integers. Can be selected.
+ */ 
 public class IntegerInput extends Input {
     public IntegerInput() {
         setMaxLength(9);
@@ -28,11 +31,15 @@ public class IntegerInput extends Input {
         return this;
     }
 
+    @Override 
     public IntegerInput setMaxLength(int maxLength) {
         this.maxLength = maxLength;
         return this;
     }
 
+    /**
+     * @return Returns the current user input as an integer.
+     */
     public int getInputAsInt() {
         return Integer.parseInt(input.toString());
     }
@@ -44,12 +51,15 @@ public class IntegerInput extends Input {
         }
 
         KeyType type = key.getKeyType();
+
+        // removing a character from the current input
         if (type == KeyType.Backspace && !input.isEmpty()) {
             input.deleteCharAt(input.length() - 1);
         } 
         else if (type == KeyType.Character && input.length() < maxLength) {
             char c = key.getCharacter();
 
+            // checking if the input is a digit
             if (Character.isDigit(c)) {
                 input.append(c);
             }

@@ -2,9 +2,10 @@ package carrental.ui.element;
 
 import com.googlecode.lanterna.TextColor;
 
+/**
+ * A basic text UI-Element. Cannot be selected. Only visual.
+ */ 
 public class Text extends Element {
-    private TextColor textColor = TextColor.ANSI.DEFAULT;
-
     public Text() {
         setSelectable(false);
     }

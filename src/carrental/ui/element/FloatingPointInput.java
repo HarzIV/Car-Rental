@@ -4,6 +4,9 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
+/**
+ * A Input field UI-Element for floating point numbers. Can be selected.
+ */ 
 public class FloatingPointInput extends Input {
     public FloatingPointInput() {
         setMaxLength(9);
@@ -27,11 +30,15 @@ public class FloatingPointInput extends Input {
         return this;
     }
 
+    @Override 
     public FloatingPointInput setMaxLength(int maxLength) {
         this.maxLength = maxLength;
         return this;
     }
 
+    /**
+     * @return Returns the current user input as a double.
+     */
     public double getInputAsDouble() {
         return Double.parseDouble(input.toString());
     }
@@ -43,11 +50,15 @@ public class FloatingPointInput extends Input {
         }
 
         KeyType type = key.getKeyType();
+
         if (type == KeyType.Backspace && !input.isEmpty()) {
+            // removing a character from the current input
             input.deleteCharAt(input.length() - 1);
         } 
         else if (type == KeyType.Character && input.length() < maxLength) {
             char c = key.getCharacter();
+
+            // checking if the input is a digit or a comma. Only one comma allowed.
 
             if (Character.isDigit(c)) {
                 input.append(c);

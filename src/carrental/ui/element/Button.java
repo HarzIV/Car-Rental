@@ -1,9 +1,10 @@
 package carrental.ui.element;
 
-import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
 
+/**
+ * A Button UI-Element. Can be selected and is highlighted on selection.
+ */ 
 public class Button extends Element {
     public Button() {
         setHighlightedOnSelection(true);

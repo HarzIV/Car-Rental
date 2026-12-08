@@ -4,6 +4,12 @@ package carrental.backend;
  * Handels all user related thing, for the currently logged in user.
  */
 public class User {
+    private String userName;
+    private int userID;
+    private Role role;
+    private String hashedPassword;
+    private boolean authenticated;
+
     public enum Role {
         CLIENT,
         EMPLOYEE,
@@ -70,14 +76,4 @@ public class User {
     public int getUserID() {
         return userID;
     }
-
-    private String userName;
-    
-    private int userID;
-    
-    private Role role;
-
-    private String hashedPassword;
-
-    private boolean authenticated;
 }

@@ -7,6 +7,9 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
+/**
+ * A Selector UI-Element containing different options. Can be selected.
+ */ 
 public class Selector extends Element {
     private List<String> options = new ArrayList<>();
     private int selected = 0;
@@ -31,6 +34,11 @@ public class Selector extends Element {
         return this;
     }
 
+    /**
+     * Setting the options of the selector. Overwrites everything.
+     * @param options Any amount of options as strings.
+     * @return Returns the current instance.
+     */
     public Selector setOptions(String... options) {
         this.options.clear();
 
@@ -41,6 +49,10 @@ public class Selector extends Element {
         return this;
     }
 
+    /**
+     * @return Returns current selected option as a string. If the
+     *         selection is out of bounds, an empty string is returned.
+     */
     public String getSelectedOption() {
         if (selected < 0 || selected >= options.size()) {
             return "";
@@ -49,17 +61,16 @@ public class Selector extends Element {
         return options.get(selected);
     }
 
+    /**
+     * @return Returns the index of the currently selected option.
+     */
     public int getSelectedIndex() {
         return selected;
     }
 
     @Override
     public String toString() {
-        if (selected < 0 || selected >= options.size()) {
-            return "";
-        }
-
-        return super.toString() + options.get(selected);
+        return super.toString() + getSelectedOption();
     }
     
     @Override
@@ -74,6 +85,7 @@ public class Selector extends Element {
             return;
         }
 
+        // next option
         switch (type) {
             case ArrowLeft -> {
                 selected++;
@@ -83,6 +95,7 @@ public class Selector extends Element {
             }
         }
 
+        // keep the selection in bounds of the options list
         if (selected >= options.size()) {
             selected = 0;
         }
