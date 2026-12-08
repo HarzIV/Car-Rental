@@ -3,6 +3,9 @@ package carrental.controller;
 import java.io.IOException;
 import java.util.Stack;
 
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+
 import carrental.backend.Car;
 import carrental.ui.AddCars;
 import carrental.ui.CreateUser;
@@ -30,6 +33,15 @@ public class AppController {
         terminalScreen.setCursorPosition(null);
         try {
             while (!screens.isEmpty()) {
+
+                // some screens cant be closed without this...
+                KeyStroke key = terminalScreen.pollInput();
+                if (key != null) {
+                    if (key.getKeyType() == KeyType.EOF) {
+                        break;
+                    }
+                }
+
                 switch (screens.peek()) {
                     case LOGIN -> handleLogin();
                     case MAIN_MENU -> handleMainMenu();

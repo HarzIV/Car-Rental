@@ -27,6 +27,8 @@ public class FilterView {
     private static final int MOTOR_TYPE = 3;
     private static final int TRANSMISSION = 4;
     private static final int RESET = 5;
+    private static final int BACK = 6;
+    private static final int NO_FILTER = 7;
 
     private static ButtonWithPreview carType = new ButtonWithPreview().setText("Auto Typ").setPreview("Kein Filter");
     private static ButtonWithPreview priceRange = new ButtonWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
@@ -41,8 +43,8 @@ public class FilterView {
         timeSpan.setId(TIME_SPAN), 
         motorType.setId(MOTOR_TYPE),
         transmission.setId(TRANSMISSION),
-        new ButtonWithPreview().setText("Alle Zurücksetzen").setId(RESET),
-        new Button().setText("Zurück")
+        new Button().setText("Alle Zurücksetzen").setId(RESET),
+        new Button().setText("Zurück").setId(BACK)
     };
 
     private static void updateInfo(CarFilter filters, int which) {
@@ -107,16 +109,19 @@ public class FilterView {
                 case CAR_TYPE -> {
                     Element[] subOptions = { 
                         new Title().setText("Kategorie"),
-                        new Input().setText("Input:"),
                         new Button().setText("Zurück") 
                     };
 
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
-                    while (key2.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
+                    while (submenu.isOpen()) {
                         submenu.update(screen, key2);
                         key2 = screen.readInput();
+
+                        if (key2.getKeyType() == KeyType.Enter) {
+                            submenu.close();
+                        }
                     }
                 }
                 case PRICE_SPAN -> {
@@ -150,68 +155,68 @@ public class FilterView {
                 case MOTOR_TYPE -> {
                     Element[] subOptions = { 
                         new Title().setText("Motor Typ"),
-                        new Button().setText("Diesel").setId(0), 
-                        new Button().setText("Benzin").setId(1), 
-                        new Button().setText("Elektro").setId(2), 
-                        new Button().setText("Hybrid").setId(3), 
-                        new Button().setText("Kein Filter").setId(4)
+                        new Button().setText("Diesel"), 
+                        new Button().setText("Benzin"), 
+                        new Button().setText("Elektro"), 
+                        new Button().setText("Hybrid"), 
+                        new Button().setText("Kein Filter").setId(NO_FILTER),
+                        new Button().setText("Zurück").setId(BACK)
                     };
 
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
-                    while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
+                    while (submenu.isOpen()) {
                         Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
-                        if (key2.getKeyType() != KeyType.Enter) {
-                            continue;
-                        }
+                        if (key2.getKeyType() == KeyType.Enter) {
+                            switch (selected.getId()) {
+                                case NO_FILTER -> {
+                                    filters.motorType = null;
+                                }
+                                case BACK -> {}
+                                default -> {
+                                    filters.motorType = selected.getText();
+                                }
+                            }
 
-                        if (selected.getId() == Element.NO_ID) {
-                            break;
+                            updateInfo(filters, MOTOR_TYPE);
+                            submenu.close();
                         }
-                        if (selected.getId() == 4) {
-                            filters.motorType = null;
-                        }
-                        else {
-                            filters.motorType = selected.getText();
-                        }
-
-                        updateInfo(filters, MOTOR_TYPE);
                     }
 
                 }
                 case TRANSMISSION -> {
                     Element[] subOptions = { 
-                        new Title().setText("Getriebe").setId(0),
-                        new Button().setText("Automatik").setId(1), 
-                        new Button().setText("Manuell").setId(2), 
-                        new Button().setText("Kein Filter").setId(3) 
+                        new Title().setText("Getriebe"),
+                        new Button().setText("Automatik"), 
+                        new Button().setText("Manuell"), 
+                        new Button().setText("Kein Filter").setId(NO_FILTER),
+                        new Button().setText("Zurück").setId(BACK)
                     };
 
                     UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
-                    while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
+                    while (submenu.isOpen()) {
                         Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
-                        if (key2.getKeyType() != KeyType.Enter) {
-                            continue;
-                        }
+                        if (key2.getKeyType() == KeyType.Enter) {
+                            switch (selected.getId()) {
+                                case NO_FILTER -> {
+                                    filters.transmissionType = null;
+                                }
+                                case BACK -> {}
+                                default -> {
+                                    filters.transmissionType = selected.getText();
+                                }
+                            }
 
-                        if (selected.getId() == Element.NO_ID) {
-                            break;
+                            updateInfo(filters, TRANSMISSION);
+                            submenu.close();
                         }
-                        if (selected.getId() == 3) {
-                            filters.transmissionType = null;
-                        }
-                        else {
-                            filters.transmissionType = selected.getText();
-                        }
-
-                        updateInfo(filters, TRANSMISSION);
                     }
                 }
                 case RESET -> {
@@ -219,6 +224,9 @@ public class FilterView {
                     for (int i = 0; i < 5; i++) {
                         updateInfo(filters, i);
                     }
+                }
+                case BACK -> {
+                    return;
                 }
             }
 
