@@ -1,13 +1,8 @@
 package carrental.backend.json;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -18,6 +13,7 @@ import com.google.gson.JsonParser;
 
 public class EmployeeRepository {
     private static final Path EMPLOYEE_PATH = Path.of("data/availability.json");
+    private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
 
     public EmployeeRepository(String username) throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -35,7 +31,7 @@ public class EmployeeRepository {
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
     }
 
-    public int getCarsRentedOut(String username) throws IOException {
+    public static int getCarsRentedOut(String username) throws IOException {
         String json = Files.readString(EMPLOYEE_PATH);
         String arrayName = "employees";
 
@@ -55,7 +51,7 @@ public class EmployeeRepository {
         return -1;
     }
 
-    public double getRevenueOfEmployee(String username) throws IOException {
+    public static double getRevenueOfEmployee(String username) throws IOException {
         String json = Files.readString(EMPLOYEE_PATH);
         String arrayName = "employees";
 
@@ -91,9 +87,10 @@ public class EmployeeRepository {
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
     }
 
-    public void AddRevenue(String username, double revenueInEuros) throws IOException{
+    public void AddRevenue(String username, double revenueInEuros) throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+        // Write employee stats
         JsonObject root = JsonParser.parseString(Files.readString(EMPLOYEE_PATH)).getAsJsonObject();
         JsonArray employees = root.getAsJsonArray("employees");
 
@@ -102,6 +99,17 @@ public class EmployeeRepository {
             if (e.get("userName").getAsString().equals(username)) {
                 e.addProperty("revenueInEuros", e.get("revenueInEuros").getAsDouble() + revenueInEuros);
             }
+        }
+
+        Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
+
+        // Update general stats
+        root = JsonParser.parseString(Files.readString(STATISTICS_PATH)).getAsJsonObject();
+        JsonArray stats = root.getAsJsonArray();
+
+        for (JsonElement element : stats) {
+            JsonObject e = element.getAsJsonObject();
+            e.addProperty("revenueInEuros", e.get("revenueInEuros").getAsDouble() + revenueInEuros);
         }
 
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));

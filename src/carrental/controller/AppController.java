@@ -9,6 +9,7 @@ import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
 import carrental.ui.FilterView;
 import carrental.ui.LoginManager;
+import carrental.ui.Statistics;
 import carrental.ui.UserCarOverview;
 import carrental.ui.UserMainPage;
 
@@ -38,6 +39,7 @@ public class AppController {
                     case CAR_DETAILS -> handleCarDetails();
                     case CREATE_USER -> handleCreateUser();
                     case ADD_CAR -> handleAddCar();
+                    case FINANCIALS -> handleFinances();
                     case EXIT -> screens.clear();
                     default -> throw new IllegalStateException("Screen not implemented: " + screens.peek());
                 }
@@ -62,6 +64,7 @@ public class AppController {
             case SHOW_CARS -> screens.push(Screen.CAR_LIST);
             case FILTER -> screens.push(Screen.FILTERS);
             case ADD_CAR -> screens.push(Screen.ADD_CAR);
+            case FINANCES -> screens.push(Screen.FINANCIALS);
             case LOGOUT -> logout();
             case QUIT -> screens.clear();
             default -> { }
@@ -106,5 +109,9 @@ public class AppController {
         session.logout();
         screens.clear();
         screens.push(Screen.LOGIN);
+    }
+
+    private void handleFinances() throws IOException {
+        Statistics.show(terminalScreen, session.getCurrentUser().getRole());
     }
 }
