@@ -12,7 +12,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 public class EmployeeRepository {
-    private static final Path EMPLOYEE_PATH = Path.of("data/availability.json");
+    private static final Path EMPLOYEE_PATH = Path.of("data/employees.json");
     private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
 
     public EmployeeRepository(String username) throws IOException {

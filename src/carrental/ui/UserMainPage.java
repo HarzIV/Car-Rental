@@ -24,7 +24,7 @@ public class UserMainPage {
 
             case EMPLOYEE:
                 System.out.println("Die Rolle ist ein Mitarbeiter!");
-                options.add(MenuAction.STATS);
+                options.add(MenuAction.FINANCES);
                 options.add(MenuAction.ADD_CAR);
                 options.add(MenuAction.REMOVE_CAR);
                 break;
@@ -32,7 +32,6 @@ public class UserMainPage {
             case ADMIN:
                 System.out.println("Die Rolle ist ein Admin!");
                 options.add(MenuAction.FINANCES);
-                options.add(MenuAction.STATS);
                 options.add(MenuAction.EMPLOYEES);
                 options.add(MenuAction.ADD_CAR);
                 options.add(MenuAction.REMOVE_CAR);

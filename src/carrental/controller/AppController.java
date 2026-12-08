@@ -112,6 +112,6 @@ public class AppController {
     }
 
     private void handleFinances() throws IOException {
-        Statistics.show(terminalScreen, session.getCurrentUser().getRole());
+        Statistics.show(terminalScreen, session.getCurrentUser().getRole(), session.getCurrentUser().getUserName());
     }
 }

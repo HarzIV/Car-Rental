@@ -6,6 +6,7 @@ import java.util.List;
 
 import carrental.backend.User;
 import carrental.backend.json.AdminRepository;
+import carrental.backend.json.EmployeeRepository;
 import carrental.controller.MenuAction;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -13,18 +14,27 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
-
 public class Statistics {
-    public static MenuAction show(Screen screen, User.Role role) throws IOException {
+    public static MenuAction show(Screen screen, User.Role role, String username) throws IOException {
         // Employees should only see the stats from employees.json with their username
         List<MenuAction> options = new ArrayList<>();
+        String staticInfo = new String();
 
         switch (role) {
             case ADMIN:
                 options.add(MenuAction.SHOW_EMPLOYEES);
+
+                staticInfo += "Autovermietung - Statistiken";
+                staticInfo += "\n Umsatz: " + AdminRepository.getTotalRevenue() + " €";
+                staticInfo += "\n Ausgaben: " + AdminRepository.getTotalExpenditures() + " €";
+
                 break;
 
             default:
+                staticInfo += "Hallo " + username;
+                staticInfo += "\nVermittlungen: " + EmployeeRepository.getCarsRentedOut(username);
+                staticInfo += "\nErbrachter Umsatz " + EmployeeRepository.getRevenueOfEmployee(username) + " €";
+                
                 break;
         }
 
@@ -37,9 +47,10 @@ public class Statistics {
             int width = screen.getTerminalSize().getColumns();
 
             // Drei Zeilen statischer Text
-            tg.putString(0, 0, "Autovermietung - Statistiken");
-            tg.putString(0, 1, "Umsatz: " + AdminRepository.getTotalRevenue() + " €");
-            tg.putString(0, 2, "Ausgaben: " + AdminRepository.getTotalExpenditures() + " €");
+            String[] lines = staticInfo.split("\n");
+            for (int i = 0; i < lines.length; i++) {
+                tg.putString(0, i, lines[i]);
+            }
 
             // Zeile 3 bleibt leer (Absatz), Zeile 4 ist die Trennlinie
             tg.putString(0, 4, "=".repeat(width));
