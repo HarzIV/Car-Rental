@@ -6,7 +6,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import carrental.backend.json.CarRepository;
-import carrental.ui.menus.Selection;
+import carrental.ui.menus.UIElementList;
 import carrental.ui.element.Input;
 import carrental.ui.element.IntegerInput;
 import carrental.ui.element.Title;
@@ -100,7 +100,7 @@ public class AddCars {
         }
 
         // Add all elements
-        Selection menu = new Selection(title);
+        UIElementList menu = new UIElementList(title);
         menu.addElements(inputs);
         menu.addElements(new Text()); // Empty line to visually seperate the buttons, from the rest
         menu.addElements(buttons);
@@ -109,7 +109,7 @@ public class AddCars {
         KeyStroke key = new KeyStroke(KeyType.Unknown);
 
         while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-            Element element = menu.get(screen, key);
+            Element element = menu.update(screen, key);
             key = screen.readInput();
 
             if (key.getKeyType() != KeyType.Enter) {

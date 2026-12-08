@@ -12,12 +12,12 @@ import carrental.backend.PriceRange;
 import carrental.ui.element.Element;
 import carrental.ui.element.Input;
 import carrental.ui.element.Button;
-import carrental.ui.element.OptionWithPreview;
+import carrental.ui.element.ButtonWithPreview;
 import carrental.ui.element.Text;
 import carrental.ui.element.Title;
 import carrental.ui.menus.BooleanSelection;
 import carrental.ui.menus.PriceSpanInput;
-import carrental.ui.menus.Selection;
+import carrental.ui.menus.UIElementList;
 import carrental.ui.menus.TimeSpanInput;
 
 public class FilterView {
@@ -28,11 +28,11 @@ public class FilterView {
     private static final int TRANSMISSION = 4;
     private static final int RESET = 5;
 
-    private static OptionWithPreview carType = new OptionWithPreview().setText("Auto Typ").setPreview("Kein Filter");
-    private static OptionWithPreview priceRange = new OptionWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
-    private static OptionWithPreview timeSpan = new OptionWithPreview().setText("Zeitraum").setPreview("Kein Filter");
-    private static OptionWithPreview motorType = new OptionWithPreview().setText("Motor Typ").setPreview("Kein Filter");
-    private static OptionWithPreview transmission = new OptionWithPreview().setText("Getriebe").setPreview("Kein Filter");
+    private static ButtonWithPreview carType = new ButtonWithPreview().setText("Auto Typ").setPreview("Kein Filter");
+    private static ButtonWithPreview priceRange = new ButtonWithPreview().setText("Preis pro Tag").setPreview("Kein Filter");
+    private static ButtonWithPreview timeSpan = new ButtonWithPreview().setText("Zeitraum").setPreview("Kein Filter");
+    private static ButtonWithPreview motorType = new ButtonWithPreview().setText("Motor Typ").setPreview("Kein Filter");
+    private static ButtonWithPreview transmission = new ButtonWithPreview().setText("Getriebe").setPreview("Kein Filter");
 
     private static Element[] options = { 
         new Text().setText("Filter einstellen"),
@@ -41,7 +41,7 @@ public class FilterView {
         timeSpan.setId(TIME_SPAN), 
         motorType.setId(MOTOR_TYPE),
         transmission.setId(TRANSMISSION),
-        new Button().setText("Alle Zurücksetzen").setId(RESET),
+        new ButtonWithPreview().setText("Alle Zurücksetzen").setId(RESET),
         new Button().setText("Zurück")
     };
 
@@ -92,11 +92,11 @@ public class FilterView {
         CarFilter filters = CarFilter.getInstance();
         filters.dateRange = null;
 
-        Selection menu = new Selection(options);
+        UIElementList menu = new UIElementList(options);
 
         try {
         while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-            selection = menu.get(screen, key).getId();
+            selection = menu.update(screen, key).getId();
             key = screen.readInput();
 
             if (key.getKeyType() != KeyType.Enter) {
@@ -111,11 +111,11 @@ public class FilterView {
                         new Button().setText("Zurück") 
                     };
 
-                    Selection submenu = new Selection(subOptions);
+                    UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     while (key2.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-                        submenu.get(screen, key2);
+                        submenu.update(screen, key2);
                         key2 = screen.readInput();
                     }
                 }
@@ -157,11 +157,11 @@ public class FilterView {
                         new Button().setText("Kein Filter").setId(4)
                     };
 
-                    Selection submenu = new Selection(subOptions);
+                    UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
-                        Element selected = submenu.get(screen, key2);
+                        Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
                         if (key2.getKeyType() != KeyType.Enter) {
@@ -190,11 +190,11 @@ public class FilterView {
                         new Button().setText("Kein Filter").setId(3) 
                     };
 
-                    Selection submenu = new Selection(subOptions);
+                    UIElementList submenu = new UIElementList(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     while (key2.getKeyType() != KeyType.Escape && key2.getKeyType() != KeyType.Enter && key.getKeyType() != KeyType.EOF) {
-                        Element selected = submenu.get(screen, key2);
+                        Element selected = submenu.update(screen, key2);
                         key2 = screen.readInput();
 
                         if (key2.getKeyType() != KeyType.Enter) {

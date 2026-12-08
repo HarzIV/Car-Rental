@@ -16,9 +16,9 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import carrental.ui.element.Element;
-import carrental.ui.element.OptionWithPreview;
+import carrental.ui.element.ButtonWithPreview;
 
-public class Selection {
+public class UIElementList {
     private int selected = 0;
 
     private List<Element> elements = new ArrayList<>();
@@ -40,7 +40,7 @@ public class Selection {
         }
     }
 
-    public Selection(Element... elements) {
+    public UIElementList(Element... elements) {
         for (Element element : elements) {
             this.elements.add(element);
         }
@@ -70,7 +70,15 @@ public class Selection {
         elements.remove(elements.size() - 1);
     }
 
-    public Element get(Screen screen, KeyStroke key) throws IOException {
+    public void select(int index) {
+        if (index < 0 || index >= options.size()) {
+            return;
+        }
+
+        selected = index;
+    }
+
+    public Element update(Screen screen, KeyStroke key) throws IOException {
         options.get(selected).update(key);
 
         KeyType type = key == null ? KeyType.Unknown : key.getKeyType();
@@ -81,6 +89,9 @@ public class Selection {
         else if (type == KeyType.ArrowDown) {
             selected = (selected + 1) % options.size();
         } 
+
+        // hide the cursor by default (if there is no edit field selected)
+        screen.setCursorPosition(null);
         
         screen.doResizeIfNecessary();
         screen.clear();
@@ -90,31 +101,7 @@ public class Selection {
         for (int i = 0; i < elements.size(); i++) {
             Element element = elements.get(i);
 
-            g.setForegroundColor(TextColor.ANSI.DEFAULT);
-
-            if (element == options.get(selected)) {
-                if (element.isHighlightedOnSelection()) {
-                    g.putString(2, i + 1, "> " + elements.get(i), SGR.REVERSE);
-                }
-                else {
-                    g.putString(2, i + 1, "> " + elements.get(i));
-                }
-            } 
-            else if (elements.get(i).isSelectable()) {
-                g.putString(2, i + 1, "  " + elements.get(i));
-            } 
-            else {
-                SGR style = elements.get(i).getStyle();
-                if (style != null) {
-                    g.putString(2, i + 1, elements.get(i).toString(), style);
-                } else {
-                    g.putString(2, i + 1, elements.get(i).toString());
-                }
-            }
-            if (elements.get(i) instanceof OptionWithPreview && elements.get(i).isSelectable()) {
-                g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
-                g.putString(6 + maxStringLen, i + 1, ((OptionWithPreview)elements.get(i)).getPreview());
-            }
+            element.drawAt(g, 2, i + 1, element == options.get(selected), maxStringLen);
         }
 
         screen.refresh();

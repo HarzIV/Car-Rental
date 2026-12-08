@@ -1,5 +1,6 @@
 package carrental.ui.element;
 
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
@@ -8,8 +9,21 @@ public class FloatingPointInput extends Input {
         setMaxLength(9);
     }
 
+    @Override 
     public FloatingPointInput setText(String text) {
         super.setText(text);
+        return this;
+    }
+
+    @Override 
+    public FloatingPointInput setTextColor(TextColor color) {
+        super.setTextColor(color);
+        return this;
+    }
+
+    @Override 
+    public FloatingPointInput setId(int id) {
+        super.setId(id);
         return this;
     }
 
