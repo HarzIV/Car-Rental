@@ -3,6 +3,8 @@ package carrental.backend.json;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -113,5 +115,29 @@ public class EmployeeRepository {
         }
 
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
+    }
+
+    /**
+     * @return every employee username
+     */
+    public static String[] GetEveryEmployee() throws IOException{
+        List<String> temp = new ArrayList<>();
+
+        String json = Files.readString(EMPLOYEE_PATH);
+        String arrayName = "employees";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("userName")
+                    && !object.get("userName").isJsonNull()) {
+
+                temp.add(object.get("userName").getAsString());
+            }
+        }
+
+        return temp.toArray(new String[0]);
     }
 }

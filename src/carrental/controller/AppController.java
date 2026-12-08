@@ -7,6 +7,7 @@ import carrental.backend.Car;
 import carrental.ui.AddCars;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
+import carrental.ui.EmployeeStats;
 import carrental.ui.FilterView;
 import carrental.ui.LoginManager;
 import carrental.ui.Statistics;
@@ -40,6 +41,7 @@ public class AppController {
                     case CREATE_USER -> handleCreateUser();
                     case ADD_CAR -> handleAddCar();
                     case FINANCIALS -> handleFinances();
+                    case SHOW_EMPLOYEES -> handleEmployeeListing();
                     case EXIT -> screens.clear();
                     default -> throw new IllegalStateException("Screen not implemented: " + screens.peek());
                 }
@@ -64,8 +66,8 @@ public class AppController {
             case SHOW_CARS -> screens.push(Screen.CAR_LIST);
             case FILTER -> screens.push(Screen.FILTERS);
             case ADD_CAR -> screens.push(Screen.ADD_CAR);
-            case FINANCES -> screens.push(Screen.FINANCIALS);
             case LOGOUT -> logout();
+            case FINANCES -> handleFinances();
             case QUIT -> screens.clear();
             default -> { }
         }
@@ -112,6 +114,13 @@ public class AppController {
     }
 
     private void handleFinances() throws IOException {
-        Statistics.show(terminalScreen, session.getCurrentUser().getRole(), session.getCurrentUser().getUserName());
+        MenuAction action = Statistics.show(terminalScreen, session.getCurrentUser().getRole(), session.getCurrentUser().getUserName());
+        if(action == MenuAction.SHOW_EMPLOYEES) {
+            screens.push(Screen.SHOW_EMPLOYEES);
+        }
+    }
+
+    private void handleEmployeeListing() throws IOException {
+        EmployeeStats.show(terminalScreen);
     }
 }
