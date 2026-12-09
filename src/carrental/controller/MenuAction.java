@@ -8,6 +8,7 @@ package carrental.controller;
 public enum MenuAction {
     LOGIN("Anmelden"),
     SHOW_CARS("Autos anzeigen"),
+    SHOW_MAIN_MENU("Hauptmenü öffnen"),
     FILTER("Filtern"),
     DETAILS("Details anzeigen"),
     BOOK("Buchen"),

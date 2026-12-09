@@ -13,9 +13,13 @@ import carrental.backend.json.UserRepository;
 import carrental.controller.MenuAction;
 
 public class CreateUser {
-    public static MenuAction show(Screen screen) throws IOException {
+    public static MenuAction show(Screen screen, User user) throws IOException {
         String[] input = { "", "" }; // Username, Password
-        User.Role[] roles = User.Role.values();
+        User.Role[] roles = new User.Role[]{User.Role.CLIENT};
+        if (user != null && user.getRole() == User.Role.ADMIN) {
+            roles = User.Role.values();
+        }
+
         int role = 0;                // Index in roles
         int active = 0;              // 0 = Name, 1 = Passwort, 2 = Rolle, 3 = Erstellen
         String meldung = "";
@@ -55,7 +59,7 @@ public class CreateUser {
                     meldung = "Bitte alle Felder ausfüllen.";
                 } else {
                     boolean signInWorked = UserRepository.createUser(input[0], input[1], roles[role]);
-                    if(signInWorked) return MenuAction.LOGIN;
+                    if(signInWorked) return MenuAction.BACK;
                 }
             }
         }

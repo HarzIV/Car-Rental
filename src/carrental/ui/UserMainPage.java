@@ -41,6 +41,7 @@ public class UserMainPage {
                 System.out.println("Die Rolle ist ein Admin!");
                 options.add(MenuAction.FINANCES);
                 options.add(MenuAction.EMPLOYEES);
+                options.add(MenuAction.CREATE_USER);
                 options.add(MenuAction.ADD_CAR);
                 options.add(MenuAction.REMOVE_CAR);
                 break;
@@ -75,7 +76,7 @@ public class UserMainPage {
             } else if (type == KeyType.Enter) {
                 return options.get(selected);
             } else if (type == KeyType.Escape || type == KeyType.EOF) {
-                return MenuAction.QUIT;
+                return MenuAction.BACK;
             }
         }
     }

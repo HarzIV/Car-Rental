@@ -18,11 +18,11 @@ import carrental.backend.Car;
 import carrental.backend.CarFilter;
 import carrental.ui.AddCars;
 import carrental.ui.BookingView;
+import carrental.ui.CarLeasingApp;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
 import carrental.ui.EmployeeStats;
 import carrental.ui.FilterView;
-import carrental.ui.LoginManager;
 import carrental.ui.Statistics;
 import carrental.ui.UserCarOverview;
 import carrental.ui.UserMainPage;
@@ -91,11 +91,11 @@ public class AppController {
     }
 
     private void handleLogin() throws IOException {
-        if (LoginManager.login(terminalScreen, session) == null) {
-            screens.push(Screen.CREATE_USER);
-        } else {
-            screens.clear();
-            screens.push(Screen.MAIN_MENU);
+        MenuAction action = CarLeasingApp.login(terminalScreen, session);
+        switch (action) {
+            case CREATE_USER -> screens.push(Screen.CREATE_USER);
+            case SHOW_MAIN_MENU -> screens.push(Screen.MAIN_MENU);
+            case QUIT -> screens.clear();
         }
     }
 
@@ -104,9 +104,11 @@ public class AppController {
         switch (action) {
             case SHOW_CARS -> screens.push(Screen.CAR_LIST);
             case FILTER -> screens.push(Screen.FILTERS);
+            case CREATE_USER -> screens.push(Screen.CREATE_USER);
             case ADD_CAR -> screens.push(Screen.ADD_CAR);
             case LOGOUT -> logout();
             case FINANCES -> handleFinances();
+            case BACK -> screens.pop();
             case QUIT -> screens.clear();
             default -> { }
         }
@@ -148,10 +150,8 @@ public class AppController {
     }
 
     private void handleCreateUser() throws IOException {
-        MenuAction action = CreateUser.show(terminalScreen);
-        if (action == MenuAction.LOGIN || action == MenuAction.BACK) {
-            screens.pop();
-        }
+        MenuAction action = CreateUser.show(terminalScreen, session.getCurrentUser());
+        screens.pop();
     }
 
     private void handleAddCar() throws IOException {
