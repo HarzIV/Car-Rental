@@ -7,12 +7,27 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+
 import carrental.Main;
-import carrental.backend.User;
 import carrental.controller.MenuAction;
 import carrental.controller.SessionManager;
 
 public class CarLeasingApp {
+
+        private static final String[] BILD = {
+            "                                   /----------\\",
+            "        ----------             --//       ///",
+            "    /----        --\\\\/----------        //---------------                                                                       /----\\",
+            "  ///    /----\\     ||             ------/             //                                                                       |   ||",
+            "  |      \\--  \\-----/----------------//    ---\\     ---///--------\\ //--------\\|----|  /----/--------\\ |----------\\ /--------\\/-/   |-|",
+            "  |        -------\\ |     |  \\\\          ///  |     |  //   /-\\   |//   /-\\   \\|    | /   ///  /--\\  \\\\|    --    ||/  /--\\   -\\   /--|",
+            "  \\\\---           \\\\|     |    \\        //   ||    ||  |    \\-----//   /--|    |   ||//  //    ---|   ||   |/||   ||   \\------||   |",
+            "/-----------\\      \\|    ||  //         \\\\   |     |   \\\\--    -\\\\|   /-------||   |//  /||   --------|    | |    |\\\\-     -\\\\|   ||",
+            "|      \\-  -/     /|     | //     --     \\\\  |    ||  ------\\|   ||   |  /----||   -/  //|    | /----||   | ||   |------\\    ||   |",
+            "\\\\      ----     //|     |//    ///\\\\      \\|     |   |   \\-/   //\\   \\--/  // |      // |\\   \\-/   /|    | |    |   \\--/  //|    \\-|",
+            " \\--------------- |-------------/   \\\\------------|   \\---------/ \\\\--------/  |-----//   \\--------/ |---/| |---/|\\--------/ \\------|"
+        };
+
 
     /** Compatibility entry point; Main owns the terminal lifecycle. */
     public static void main() throws IOException {
@@ -28,12 +43,16 @@ public class CarLeasingApp {
 
         while (true) {
             TextGraphics g = neueSeite(screen, "CAR LEASING - ANMELDUNG");
-            g.putString(2, 3, (active == 0 ? "> " : "  ") + "Benutzername: " + input[0]);
-            g.putString(2, 4, (active == 1 ? "> " : "  ") + "Passwort:     "
+            for (int i = 0; i < BILD.length; i++) {
+                g.putString(2, 3 + i, BILD[i]);
+            }
+            int formRow = BILD.length + 4;
+            g.putString(2, formRow, (active == 0 ? "> " : "  ") + "Benutzername: " + input[0]);
+            g.putString(2, formRow + 1, (active == 1 ? "> " : "  ") + "Passwort:     "
                     + "*".repeat(input[1].length()));
-            g.putString(2, 5, (active == 2 ? "> " : "  ") + "Account erstellen");
-            g.putString(2, 7, "[Enter] Auswählen   [ESC] Beenden");
-            g.putString(2, 8, meldung, SGR.BOLD);
+            g.putString(2, formRow + 2, (active == 2 ? "> " : "  ") + "Account erstellen");
+            g.putString(2, formRow + 4, "[Enter] Auswählen   [ESC] Beenden");
+            g.putString(2, formRow + 5, meldung, SGR.BOLD);
             screen.refresh();
 
             KeyStroke key = screen.readInput();
