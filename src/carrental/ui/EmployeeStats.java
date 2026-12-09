@@ -1,17 +1,21 @@
 package carrental.ui;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
-import carrental.backend.json.AdminRepository;
 import carrental.backend.json.EmployeeRepository;
 import carrental.controller.MenuAction;
 
 public class EmployeeStats {
+
+    /**
+     * 
+     * @param screen Screen object
+     * @return Desired MenuAction
+     * @throws IOException
+     */
     public static MenuAction show(Screen screen) throws IOException {
         screen.clear();
 
