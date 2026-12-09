@@ -137,64 +137,6 @@ public class CarRepository {
     }
 
     /**
-     * Returns the availabiliy - current time is handeled by this method
-     * 
-     * @param car
-     * @param role
-     * @return If car is available currently or not
-     */
-    public static boolean checkIfCarisCurrentlyAvailable(Car car) throws IOException {
-        Instant timeOfCheck = Instant.now();
-
-        return checkIfCarisCurrentlyAvailable(car, timeOfCheck);
-    }
-
-    /**
-     * Returns the availabiliy - Use this for checks in the future only
-     * 
-     * @param car
-     * @param role
-     * @param timeOfCheck
-     * @return If car is available currently or not
-     */
-    public static boolean checkIfCarisCurrentlyAvailable(Car car, Instant timeOfCheck) throws IOException {
-        String plate = car.numberPlate;
-
-        String json = Files.readString(CAR_AVAILABILTIY);
-        String arrayName = "notAvailable";
-
-        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-        for (JsonElement element : root.getAsJsonArray(arrayName)) {
-            JsonObject object = element.getAsJsonObject();
-
-            if (object.has("numberPlate")
-                    && !object.get("numberPlate").isJsonNull()
-                    && object.get("numberPlate").getAsString().equals(plate)) {
-
-                // Store unavailability dates
-                String from = object.get("from").getAsString();
-                String to = object.get("to").getAsString();
-
-                // Convert them to Instant for comparision
-                Instant unavailableFrom = LocalDate.parse(from, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
-                        .toInstant();
-                Instant unavailableTo = LocalDate.parse(to, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
-                        .toInstant();
-
-                // If the time of check is between from and to
-                if (!timeOfCheck.isBefore(unavailableFrom) && timeOfCheck.isBefore(unavailableTo)) {
-                    return false;
-                } else {
-                    continue;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    /**
      * Checks if a String array contains a certain String as a member.
      * 
      * @param array  Array to search in

@@ -28,9 +28,64 @@
                     "userName": "admin"
                 }
             ]
+        },
+        {
+            "numberPlate": "BS-KL-500",
+            "timeSpans": [
+                {
+                    "from": "2026-12-10",
+                    "to": "2026-12-13",
+                    "reason": "booked",
+                    "userName": "admin"
+                },
+                {
+                    "from": "2026-12-14",
+                    "to": "2026-12-15",
+                    "reason": "booked",
+                    "userName": "admin"
+                }
+            ]
         }
     ],
     "log": [
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
+        "Das Auto GS-FN-67 wurde vom 11.12.2026 bis 13.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 14.12.2026 bis 15.12.2026 von admin gebucht. Preis: 64.00 € insgesamt.\n",
+        "Das Auto BS-KL-500 wurde vom 10.12.2026 bis 13.12.2026 von admin gebucht. Preis: 128.00 € insgesamt.\n",
         "Das Auto GS-FN-67 wurde vom 09.12.2026 bis 10.12.2026 von admin gebucht. Preis: 200,00 € insgesamt.\n",
         "Das Auto GS-FN-67 wurde vom 27.12.2026 bis 29.12.2026 von admin gebucht. Preis: 300,00 € insgesamt.\n",
         "Das Auto GS-FN-67 wurde vom 14.12.2026 bis 20.12.2026 von admin gebucht. Preis: 700,00 € insgesamt.\n",
