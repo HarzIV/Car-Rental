@@ -66,10 +66,10 @@ public class TimeSpanInput {
                         // confirm first date
                         startDate = selectedDate;
 
-                        // second date must be greater
-                        selectedDate = startDate.plusDays(1);
+                        // second date must be greater or equal
+                        selectedDate = startDate.plusDays(0);
 
-                    } else if (selectedDate.isAfter(startDate)) {
+                    } else if (selectedDate.isAfter(startDate) || selectedDate.isEqual(startDate)) {
                         // confirm second date
                         return new DateRange(startDate, selectedDate);
                     }
@@ -92,9 +92,9 @@ public class TimeSpanInput {
 
             // prevent selecting a second date smaller than the start date
             if (startDate != null &&
-                !selectedDate.isAfter(startDate)) {
+                selectedDate.isBefore(startDate)) {
 
-                selectedDate = startDate.plusDays(1);
+                selectedDate = startDate.plusDays(0);
             }
         }
     }

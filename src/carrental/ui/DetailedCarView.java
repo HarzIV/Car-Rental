@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Locale;
 
 import carrental.backend.Car;
+import carrental.controller.MenuAction;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -15,6 +16,12 @@ public class DetailedCarView {
 
     private static final int WIDTH = 68;
     private static final int INNER = WIDTH - 2;
+
+    private static Car lastSelected = null;
+
+    public static Car getLastSelectedCar() {
+        return lastSelected;
+    }
 
     private static final String[] BILD = {
             "           ______________________",
@@ -32,10 +39,11 @@ public class DetailedCarView {
      * @param index selected car
      * @throws IOException
      */
-    public static void show(Screen screen, Car[] cars, int index) throws IOException {
+    public static MenuAction show(Screen screen, Car[] cars, int index) throws IOException {
         if (cars.length == 0) {
-            return;
+            return MenuAction.BACK;
         }
+
         index = Math.max(0, Math.min(index, cars.length - 1));
         String meldung = "";
 
@@ -45,20 +53,25 @@ public class DetailedCarView {
             draw(screen.newTextGraphics(), cars[index], meldung);
             screen.refresh();
 
+            lastSelected = cars[index];
+
             KeyStroke key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                return; // zurück zur Liste
-            } else if (type == KeyType.ArrowLeft) {
+                return MenuAction.BACK; // zurück zur Liste
+            }
+            else if (type == KeyType.ArrowLeft) {
                 index = (index - 1 + cars.length) % cars.length;
                 meldung = "";
-            } else if (type == KeyType.ArrowRight) {
+            } 
+            else if (type == KeyType.ArrowRight) {
                 index = (index + 1) % cars.length;
                 meldung = "";
-            } else if (type == KeyType.Character
-                    && Character.toLowerCase(key.getCharacter()) == 'b') {
-                meldung = "Buchung noch nicht verfügbar: Backend fehlt.";
+            } 
+            else if (type == KeyType.Character
+                    && Character.toLowerCase(key.getCharacter()) == 'm') {
+                return MenuAction.BOOK;
             }
         }
     }
@@ -92,7 +105,7 @@ public class DetailedCarView {
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
                 "Status:   Unbekannt"));
         line(g, y++, "=");
-        row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
+        row(g, y++, spread(" [M] Jetzt mieten", "[<] Vorheriges   [>] Nächstes "));
         line(g, y++, "=");
 
         g.putString(1, y, meldung, SGR.BOLD);
