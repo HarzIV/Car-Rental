@@ -66,7 +66,7 @@ public class Input extends Element {
 
     @Override
     public String toString() {
-        return super.toString() + input.toString();
+        return super.toString();
     }
 
     @Override
@@ -88,10 +88,14 @@ public class Input extends Element {
 
     @Override
     public void drawAt(TextGraphics textGraphics, int x, int y, boolean selected, int maxStringLen) {
+        int inputOffset = x + toString().length() + 2;
+        
         // draw a blinking cursor when selected
         if (selected) {
-            textGraphics.putString(x + toString().length() + 2, y, "_", SGR.BLINK);
+            textGraphics.putString(inputOffset + getInput().length(), y, "_", SGR.BLINK);
         }
+
+        textGraphics.putString(inputOffset, y, getInput());
 
         // main draw call
         super.drawAt(textGraphics, x, y, selected, maxStringLen);
