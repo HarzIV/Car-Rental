@@ -2,129 +2,53 @@
     "notAvailable": [
         {
             "numberPlate": "GS-FN-67",
-            "from": "19.11.2026",
-            "to": "23.11.2026",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "26.11.2026",
-            "to": "29.11.2026",
-            "reason": "rented",
-            "userID": 3
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "10.12.2026",
-            "to": "14.12.2026",
-            "reason": "rented",
-            "userID": 12
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "15.12.2026",
-            "to": "15.12.2026",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "05.12.2026",
-            "to": "15.12.2026",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "20.12.2026",
-            "to": "27.12.2026",
-            "reason": "rented",
-            "userID": 5
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "30.12.2026",
-            "to": "02.01.2027",
-            "reason": "rented",
-            "userID": 9
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "11.01.2027",
-            "to": "13.01.2027",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "05.02.2027",
-            "to": "12.02.2027",
-            "reason": "rented",
-            "userID": 3
-        },
-        {
-            "numberPlate": "GS-FN-67",
-            "from": "26.02.2027",
-            "to": "01.03.2027",
-            "reason": "rented",
-            "userID": 15
+            "timeSpans": [
+                {
+                    "from": "19.11.2026",
+                    "to": "23.11.2026",
+                    "reason": "maintenance",
+                    "userName": "67enjoyer"
+                },
+                {
+                    "from": "2026-12-09",
+                    "to": "2026-12-12",
+                    "reason": "booked",
+                    "userName": "Klaus"
+                },
+                {
+                    "from": "2027-01-06",
+                    "to": "2027-01-07",
+                    "reason": "booked",
+                    "userName": "admin"
+                },
+                {
+                    "from": "2026-12-09",
+                    "to": "2027-04-28",
+                    "reason": "booked",
+                    "userName": "admin"
+                },
+                {
+                    "from": "2027-01-06",
+                    "to": "2027-01-07",
+                    "reason": "booked",
+                    "userName": "admin"
+                }
+            ]
         },
         {
             "numberPlate": "BS-AB-101",
-            "from": "01.12.2026",
-            "to": "08.12.2026",
-            "reason": "rented",
-            "userID": 2
-        },
-        {
-            "numberPlate": "BS-AB-101",
-            "from": "18.12.2026",
-            "to": "22.12.2026",
-            "reason": "rented",
-            "userID": 11
-        },
-        {
-            "numberPlate": "BS-CD-214",
-            "from": "04.12.2026",
-            "to": "04.12.2026",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "WOB-EF-33",
-            "from": "12.12.2026",
-            "to": "19.12.2026",
-            "reason": "rented",
-            "userID": 8
+            "timeSpans": []
         },
         {
             "numberPlate": "H-GH-482",
-            "from": "23.12.2026",
-            "to": "03.01.2027",
-            "reason": "rented",
-            "userID": 4
-        },
-        {
-            "numberPlate": "H-OP-450",
-            "from": "07.01.2027",
-            "to": "09.01.2027",
-            "reason": "rented",
-            "userID": 6
-        },
-        {
-            "numberPlate": "BS-TM-3E",
-            "from": "14.12.2026",
-            "to": "16.12.2026",
-            "reason": "maintenance",
-            "userID": 0
-        },
-        {
-            "numberPlate": "H-YZ-911",
-            "from": "31.12.2026",
-            "to": "01.01.2027",
-            "reason": "rented",
-            "userID": 13
+            "timeSpans": [
+                {
+                    "from": "2027-01-06",
+                    "to": "2027-01-07",
+                    "reason": "booked",
+                    "userName": "admin"
+                }
+            ]
         }
     ]
 }

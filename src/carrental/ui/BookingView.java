@@ -1,7 +1,6 @@
 package carrental.ui;
 
 import java.io.IOException;
-import java.lang.annotation.ElementType;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -11,6 +10,8 @@ import com.googlecode.lanterna.screen.Screen;
 import carrental.backend.Car;
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
+import carrental.backend.json.CarRepository;
+import carrental.controller.SessionManager;
 import carrental.ui.element.Button;
 import carrental.ui.element.ButtonWithPreview;
 import carrental.ui.element.Element;
@@ -27,7 +28,7 @@ public class BookingView {
       * Returns when done with the booking process.
       * @param screen The current terminal screen of type com.googlecode.lanterna.screen.Screen.
       */ 
-    public static void show(Screen screen) throws IOException {
+    public static void show(Screen screen, String username) throws IOException {
         // just close the menu when no car was selected (theoretically impossible)
         Car car = DetailedCarView.getLastSelectedCar();
         if (car == null) {
@@ -85,6 +86,7 @@ public class BookingView {
         }
 
         KeyStroke key = new KeyStroke(KeyType.Unknown);
+        double totalPrice = 0;
 
         while (menu.isOpen()) {
             // reloading the info if a date range is set
@@ -92,8 +94,9 @@ public class BookingView {
                 menu.setElements(menuElementsDateSelected);
 
                 long dayCount = dateRange.dayCount();
+                totalPrice = car.pricePerDayInEuro * dayCount;
                 textDayCount.setText(String.format("Anzahl Tage:                        %d", dayCount));
-                textPriceForTheTimeSpan.setText(String.format("Preis für den angegebenen Zeitraum: %.2f€", car.pricePerDayInEuro * dayCount));
+                textPriceForTheTimeSpan.setText(String.format("Preis für den angegebenen Zeitraum: %.2f€", totalPrice));
                 buttonDateSpan.setPreview(dateRange.toString());
             }
 
@@ -116,6 +119,7 @@ public class BookingView {
 
                     if (confirmation) {
                         // book here
+                        CarRepository.bookCar(car.numberPlate, username, dateRange, totalPrice);
                     }
                 }
                 else if (element == buttonBack) {

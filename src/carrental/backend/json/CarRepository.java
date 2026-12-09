@@ -11,6 +11,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import carrental.backend.DateRange;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -31,6 +32,9 @@ public class CarRepository {
     private static final FormattingStyle JSON_FORMATTING_STYLE = FormattingStyle.PRETTY.withIndent("    ");
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+    private static final String DEFAULT_BOOKING_REASON = "booked";
+    private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
 
     /**
      * Creates a new car in the Cars.json file. This way when a car is created,
@@ -138,12 +142,10 @@ public class CarRepository {
      * @param role
      * @return If car is available currently or not
      */
-    //TODO : Add a functionality for the role parameter
-    
     public static boolean checkIfCarisCurrentlyAvailable(Car car) throws IOException {
         Instant timeOfCheck = Instant.now();
         
-        return checkIfCarisCurrentlyAvailable(car, role, timeOfCheck);
+        return checkIfCarisCurrentlyAvailable(car, timeOfCheck);
     }
 
     /**
@@ -151,11 +153,10 @@ public class CarRepository {
      * 
      * @param car
      * @param role
-     * @param timeOfCheck 
+     * @param timeOfCheck
      * @return If car is available currently or not
      */
-    //TODO : Add a functionality for the role parameter
-    public static boolean checkIfCarisCurrentlyAvailable(Car car, Role role, Instant timeOfCheck) throws IOException {
+    public static boolean checkIfCarisCurrentlyAvailable(Car car, Instant timeOfCheck) throws IOException {
         String plate = car.numberPlate;
 
         String json = Files.readString(CAR_AVAILABILTIY);
@@ -271,5 +272,104 @@ public class CarRepository {
      */
     public static String[] getTransmissionTypes() {
         return getInstancesOfCaterogry("transmission"); 
+    }
+
+    public static boolean bookCar(String numberplate, String username, DateRange daterange, double totalPrice)
+            throws IOException {
+        JsonObject newTimespan = new JsonObject();
+        // Numberplate
+        // from Array
+        // to Array
+        // reason Array
+        // Username Array
+
+        // TODO: if car is booked return false
+
+        if (!isCarInList(numberplate)) {
+            JsonObject newCar = new JsonObject();
+            newCar.addProperty("numberPlate", numberplate);
+            newCar.add("timeSpans", new JsonArray());
+
+            try {
+                // reading the JSON file
+                String jsonContent = Files.readString(CAR_AVAILABILTIY);
+
+                // parse
+                JsonObject root = JsonParser.parseString(jsonContent).getAsJsonObject();
+                JsonArray unavailabilityArray = root.getAsJsonArray("notAvailable");
+
+                unavailabilityArray.add(newCar);
+
+                Gson gson = new GsonBuilder().setFormattingStyle(JSON_FORMATTING_STYLE).create();
+
+                Files.writeString(CAR_AVAILABILTIY, gson.toJson(root));
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        newTimespan.addProperty("from", daterange.start().toString());
+        newTimespan.addProperty("to", daterange.end().toString());
+        newTimespan.addProperty("reason", DEFAULT_BOOKING_REASON);
+        newTimespan.addProperty("userName", username);
+
+        // Write to availability.json
+        try {
+            // reading the JSON file
+            String jsonContent = Files.readString(CAR_AVAILABILTIY);
+
+            // parse
+            JsonObject root = JsonParser.parseString(jsonContent).getAsJsonObject();
+            JsonArray notAvailable = root.getAsJsonArray("notAvailable");
+
+            JsonArray timeSpans = null;
+            for (JsonElement element : notAvailable) {
+                JsonObject car = element.getAsJsonObject();
+                if (car.get("numberPlate").getAsString().equals(numberplate)) {
+                    timeSpans = car.getAsJsonArray("timeSpans");
+                    break;
+                }
+            }
+
+            timeSpans.add(newTimespan);
+
+            Gson gson = new GsonBuilder().setFormattingStyle(JSON_FORMATTING_STYLE).create();
+
+            Files.writeString(CAR_AVAILABILTIY, gson.toJson(root));
+
+            // Update statistics.json
+
+            root = JsonParser.parseString(Files.readString(STATISTICS_PATH)).getAsJsonObject();
+
+            JsonObject financial = root.getAsJsonArray("financial").get(0).getAsJsonObject();
+
+            double revenue = financial.get("revenueInEuros").getAsDouble();
+            financial.addProperty("revenueInEuros", revenue + totalPrice);
+
+            Files.writeString(STATISTICS_PATH, new GsonBuilder().setPrettyPrinting().create().toJson(root));
+
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static boolean isCarInList(String plate) throws IOException {
+        String json = Files.readString(CAR_AVAILABILTIY);
+        String arrayName = "notAvailable";
+
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        for (JsonElement element : root.getAsJsonArray(arrayName)) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.has("numberPlate")
+                    && !object.get("numberPlate").isJsonNull()
+                    && object.get("numberPlate").getAsString().equals(plate)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

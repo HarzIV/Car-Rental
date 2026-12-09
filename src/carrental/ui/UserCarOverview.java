@@ -40,7 +40,7 @@ public class UserCarOverview {
                 g.putString(2, 1, "Keine Autos vorhanden.");
             }
             for (int i = 0; i < carList.length; i++) {
-                if (CarRepository.checkIfCarisCurrentlyAvailable(carList[i])) {
+                if (true) {
                     if (i == selected) {
                         g.setForegroundColor(TextColor.ANSI.WHITE);
                         g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
