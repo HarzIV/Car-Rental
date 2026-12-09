@@ -16,6 +16,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 
 import javax.management.relation.Role;
 
@@ -141,40 +142,8 @@ public class CarRepository {
     
     public static boolean checkIfCarisCurrentlyAvailable(Car car, Role role) throws IOException {
         Instant timeOfCheck = Instant.now();
-        String plate = car.numberPlate;
-
-        String json = Files.readString(CAR_AVAILABILTIY);
-        String arrayName = "notAvailable";
-
-        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-        for (JsonElement element : root.getAsJsonArray(arrayName)) {
-            JsonObject object = element.getAsJsonObject();
-
-            if (object.has("numberPlate")
-                    && !object.get("numberPlate").isJsonNull()
-                    && object.get("numberPlate").getAsString().equals(plate)) {
-
-                // Store unavailability dates
-                String from = object.get("from").getAsString();
-                String to = object.get("to").getAsString();
-
-                // Convert them to Instant for comparision
-                Instant unavailableFrom = LocalDate.parse(from, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
-                        .toInstant();
-                Instant unavailableTo = LocalDate.parse(to, TIME_FORMAT).atStartOfDay(ZoneId.of("Europe/Berlin"))
-                        .toInstant();
-
-                // If the time of check is between from and to
-                if (!timeOfCheck.isBefore(unavailableFrom) && timeOfCheck.isBefore(unavailableTo)) {
-                    return false;
-                } else {
-                    continue;
-                }
-            }
-        }
-
-        return true;
+        
+        return checkIfCarisCurrentlyAvailable(car, role, timeOfCheck);
     }
 
     /**
@@ -221,5 +190,86 @@ public class CarRepository {
         }
 
         return true;
+    }
+
+    /**
+     * Checks if a String array contains a certain String as a member.
+     * @param array Array to search in
+     * @param member String to search for
+     * @return Returns {@code true} if the array contains the member and {@code false} if it doesn't
+     */
+    private static boolean contains(String[] array, String member) {
+        boolean isIn = false;
+        
+        for (String instance : array) {
+            if (member.equals(instance)) {
+                isIn = true;
+                break;
+            }
+            else if (instance == null) {
+                break;
+            }
+        }
+
+        return isIn;
+    }
+
+    /**
+     * Finds all different instances of the specified category.
+     * @param category The category for with the method should check in the JSON file
+     * @return Returns an empty array if there are no instances of that category. Other
+     *         it return an array filled with all the instances.
+     */
+    private static String[] getInstancesOfCaterogry(String category) {
+        String[] instances = {};
+
+        try {
+            String jsonContent = Files.readString(CARS_JSON_PATH);
+
+            // Parse
+            JsonObject root = JsonParser.parseString(jsonContent).getAsJsonObject();
+            JsonArray jsonCarArray = root.getAsJsonArray("cars");
+
+            instances = new String[jsonCarArray.size()];
+
+            // Loop over car array and save every new instance of the category
+            int instanceCount = 0;
+            for (int i = 0; i < jsonCarArray.size(); i++) {
+                JsonObject carObject = jsonCarArray.get(i).getAsJsonObject();
+                String currentInstance = carObject.get(category).getAsString();
+
+                if (!contains(instances, currentInstance)) {
+                    instances[instanceCount] = currentInstance;
+                    instanceCount++;
+                }
+            }
+
+            // Cut off null section
+            instances = Arrays.copyOf(instances, instanceCount);
+        } catch (Exception e) {
+
+        }
+        return instances;
+    }
+
+    /**
+     * @return Returns all different categorys of cars.
+     */
+    public static String[] getCarCategorys() {
+        return getInstancesOfCaterogry("category");
+    }
+
+    /**
+     * @return Returns all different types of motors.
+     */
+    public static String[] getMotorTypes() {
+        return getInstancesOfCaterogry("motor");
+    }
+
+    /**
+     * @return Returns all different types of transmissions.
+     */
+    public static String[] getTransmissionTypes() {
+        return getInstancesOfCaterogry("transmission"); 
     }
 }
