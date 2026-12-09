@@ -31,10 +31,10 @@ public class Statistics {
         List<MenuAction> options = new ArrayList<>();
         String staticInfo = new String();
 
+        options.add(MenuAction.SHOW_EMPLOYEES);
+
         switch (role) {
             case ADMIN:
-                options.add(MenuAction.SHOW_EMPLOYEES);
-
                 staticInfo += "Autovermietung - Statistiken";
                 staticInfo += "\n Umsatz: " + AdminRepository.getTotalRevenue() + " €";
                 staticInfo += "\n Ausgaben: " + AdminRepository.getTotalExpenditures() + " €";
