@@ -1,5 +1,7 @@
 package carrental.backend;
 
+import carrental.backend.json.CarRepository;
+
 public class CarFilter {
     public String category;
     public PriceRange priceRange;
@@ -22,11 +24,11 @@ public class CarFilter {
     private static CarFilter singleton;
 
     public boolean matches(Car car) {
-        return (category == null || category.equalsIgnoreCase(car.category))
-            && (motorType == null || motorType.equalsIgnoreCase(car.motor))
+        return (category == null         || category.equalsIgnoreCase(car.category))
+            && (motorType == null        || motorType.equalsIgnoreCase(car.motor))
             && (transmissionType == null || transmissionType.equalsIgnoreCase(car.transmission))
-            && (priceRange == null || (car.pricePerDayInEuro >= priceRange.min()
-                && car.pricePerDayInEuro <= priceRange.max()));
+            && (priceRange == null       || (car.pricePerDayInEuro >= priceRange.min() && car.pricePerDayInEuro <= priceRange.max()))
+            && (dateRange == null        || CarRepository.isCarAvailable(car, dateRange));
     }
 
     public static CarFilter getInstance() {
