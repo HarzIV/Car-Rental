@@ -11,14 +11,13 @@ import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
 import carrental.ui.element.Element;
-import carrental.ui.element.Input;
 import carrental.ui.element.Button;
 import carrental.ui.element.ButtonWithPreview;
 import carrental.ui.element.Text;
 import carrental.ui.element.Title;
 import carrental.ui.menus.BooleanSelection;
 import carrental.ui.menus.PriceSpanInput;
-import carrental.ui.menus.UIElementList;
+import carrental.ui.menus.BasicMenu;
 import carrental.ui.menus.TimeSpanInput;
 
 public class FilterView {
@@ -107,9 +106,9 @@ public class FilterView {
         CarFilter filters = CarFilter.getInstance();
 
         // creating the main menu
-        UIElementList menu = new UIElementList(options);
+        BasicMenu menu = new BasicMenu(options);
 
-        while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
+        while (menu.isOpen()) {
             // get the current selection
             int selection = menu.update(screen, key).getId();
             key = screen.readInput();
@@ -131,7 +130,7 @@ public class FilterView {
                     };
 
                     // creating a submenu
-                    UIElementList submenu = new UIElementList(subOptions);
+                    BasicMenu submenu = new BasicMenu(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring
@@ -200,7 +199,7 @@ public class FilterView {
                     };
 
                     // creating the submenu
-                    UIElementList submenu = new UIElementList(subOptions);
+                    BasicMenu submenu = new BasicMenu(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring
@@ -239,7 +238,7 @@ public class FilterView {
                     };
 
                     // creating the submenu
-                    UIElementList submenu = new UIElementList(subOptions);
+                    BasicMenu submenu = new BasicMenu(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring

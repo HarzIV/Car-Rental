@@ -15,7 +15,7 @@ import carrental.ui.element.Element;
  * A Container Class for the UI Elements carrental.ui.element.*. Used to create a basic
  * menu structure in the terminal with little code.
  */ 
-public class UIElementList {
+public class BasicMenu {
     private List<Element> elements = new ArrayList<>();
     private List<Element> options = new ArrayList<>();
     private int selected = 0;
@@ -46,7 +46,7 @@ public class UIElementList {
      * 
      * @param elements  Any amount of UI-Elements
      */
-    public UIElementList(Element... elements) {
+    public BasicMenu(Element... elements) {
         for (Element element : elements) {
             this.elements.add(element);
         }

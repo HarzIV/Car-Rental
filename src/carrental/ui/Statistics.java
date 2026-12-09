@@ -8,6 +8,11 @@ import carrental.backend.User;
 import carrental.backend.json.AdminRepository;
 import carrental.backend.json.EmployeeRepository;
 import carrental.controller.MenuAction;
+import carrental.ui.element.Button;
+import carrental.ui.element.Element;
+import carrental.ui.element.Text;
+import carrental.ui.menus.BasicMenu;
+
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;

@@ -27,7 +27,7 @@ public class BooleanSelection {
     public static boolean get(Screen screen, String title, String optionTrue, String optionFalse) {
 
         // Creating the UI
-        UIElementList menu = new UIElementList(new Element[]{
+        BasicMenu menu = new BasicMenu(new Element[]{
             new Title().setText(title),
             new Button().setText(optionTrue).setId(1),
             new Button().setText(optionFalse).setId(0)

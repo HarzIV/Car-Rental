@@ -6,7 +6,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import carrental.backend.json.CarRepository;
-import carrental.ui.menus.UIElementList;
+import carrental.ui.menus.BasicMenu;
 import carrental.ui.element.Input;
 import carrental.ui.element.IntegerInput;
 import carrental.ui.element.Title;
@@ -100,7 +100,7 @@ public class AddCars {
         }
 
         // Add all elements
-        UIElementList menu = new UIElementList(title);
+        BasicMenu menu = new BasicMenu(title);
         menu.addElements(inputs);
         menu.addElements(new Text()); // Empty line to visually seperate the buttons, from the rest
         menu.addElements(buttons);
