@@ -6,7 +6,6 @@ import java.util.List;
 
 import carrental.backend.User;
 import carrental.backend.json.AdminRepository;
-import carrental.backend.json.EmployeeRepository;
 import carrental.controller.MenuAction;
 
 import com.googlecode.lanterna.SGR;

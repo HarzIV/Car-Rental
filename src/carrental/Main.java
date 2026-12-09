@@ -12,10 +12,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
         Car[] cars = CarRepository.getCarArray();
 
-        DefaultTerminalFactory factory = new DefaultTerminalFactory()
-        .setForceTextTerminal(false)
-        .setPreferTerminalEmulator(true)
-        .setTerminalEmulatorTitle("Car Rental System");
+        DefaultTerminalFactory factory = new DefaultTerminalFactory();
+        factory.setForceTextTerminal(true);
 
         try (Screen terminalScreen = factory.createScreen()) {
             terminalScreen.startScreen();

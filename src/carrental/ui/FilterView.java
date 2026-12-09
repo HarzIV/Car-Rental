@@ -1,7 +1,6 @@
 package carrental.ui;
 
 import java.io.IOException;
-import java.security.Key;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;

@@ -11,7 +11,6 @@ import carrental.backend.Car;
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.json.CarRepository;
-import carrental.controller.SessionManager;
 import carrental.ui.element.Button;
 import carrental.ui.element.ButtonWithPreview;
 import carrental.ui.element.Element;

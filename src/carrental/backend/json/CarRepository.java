@@ -13,14 +13,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import carrental.backend.DateRange;
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
-
-import javax.management.relation.Role;
 
 import carrental.backend.Car;
 
