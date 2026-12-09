@@ -13,7 +13,7 @@ import com.googlecode.lanterna.screen.Screen;
 
 public class DetailedCarView {
 
-    private static final int WIDTH = 68;          // Gesamtbreite inkl. Rahmen
+    private static final int WIDTH = 68;
     private static final int INNER = WIDTH - 2;
 
     private static final String[] BILD = {
@@ -25,7 +25,13 @@ public class DetailedCarView {
             "     \\___/                     \\___/"
     };
 
-    /** Zeigt die Detailseite. Startet beim Auto mit dem übergebenen Index. */
+    /**
+     * 
+     * @param screen Screen object
+     * @param cars every car that should show up
+     * @param index selected car
+     * @throws IOException
+     */
     public static void show(Screen screen, Car[] cars, int index) throws IOException {
         if (cars.length == 0) {
             return;

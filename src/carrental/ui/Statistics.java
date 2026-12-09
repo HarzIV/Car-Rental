@@ -8,10 +8,6 @@ import carrental.backend.User;
 import carrental.backend.json.AdminRepository;
 import carrental.backend.json.EmployeeRepository;
 import carrental.controller.MenuAction;
-import carrental.ui.element.Button;
-import carrental.ui.element.Element;
-import carrental.ui.element.Text;
-import carrental.ui.menus.BasicMenu;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -20,6 +16,16 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 public class Statistics {
+
+    /**
+     * This method shows financial statistics and other depending on the given role
+     * @param screen Screen object
+     * @param role Active session role. This can be {@code User.Role.ADMIN},
+     *                  {@code User.Role.EMPLOYEE} or {@code User.Role.CLIENT}
+     * @param username Active session username
+     * @return Desired MenuAction
+     * @throws IOException
+     */
     public static MenuAction show(Screen screen, User.Role role, String username) throws IOException {
         // Employees should only see the stats from employees.json with their username
         List<MenuAction> options = new ArrayList<>();

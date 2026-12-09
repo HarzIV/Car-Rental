@@ -9,7 +9,6 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import carrental.Main;
 import carrental.backend.User;
-import carrental.controller.MenuAction;
 import carrental.controller.SessionManager;
 
 public class CarLeasingApp {

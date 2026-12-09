@@ -30,6 +30,13 @@
         },
         {
             "numberPlate": "GS-FN-67",
+            "from": "05.12.2026",
+            "to": "15.12.2026",
+            "reason": "maintenance",
+            "userID": 0
+        },
+        {
+            "numberPlate": "GS-FN-67",
             "from": "20.12.2026",
             "to": "27.12.2026",
             "reason": "rented",

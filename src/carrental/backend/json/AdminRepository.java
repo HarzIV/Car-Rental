@@ -11,6 +11,10 @@ import com.google.gson.JsonParser;
 public class AdminRepository {
     private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
 
+    /**
+     * @return (double) total revenue made by the company
+     * @throws IOException
+     */
     public static double getTotalRevenue() throws IOException {
         String json = Files.readString(STATISTICS_PATH);
         String arrayName = "financial";
@@ -25,6 +29,10 @@ public class AdminRepository {
         return -1.0;
     }
 
+    /**
+     * @return (double) total expenditures
+     * @throws IOException
+     */
     public static double getTotalExpenditures() throws IOException {
         String json = Files.readString(STATISTICS_PATH);
         String arrayName = "financial";

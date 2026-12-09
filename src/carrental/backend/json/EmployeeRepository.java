@@ -17,6 +17,12 @@ public class EmployeeRepository {
     private static final Path EMPLOYEE_PATH = Path.of("data/employees.json");
     private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
 
+    /**
+     * This constructor writes a new employee in employees.json
+     * Every value is set to a standard value except of the username
+     * @param username
+     * @throws IOException
+     */
     public EmployeeRepository(String username) throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
@@ -33,6 +39,12 @@ public class EmployeeRepository {
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
     }
 
+
+    /**
+     * @param username
+     * @return cars rented out by the employee
+     * @throws IOException
+     */
     public static int getCarsRentedOut(String username) throws IOException {
         String json = Files.readString(EMPLOYEE_PATH);
         String arrayName = "employees";
@@ -53,6 +65,11 @@ public class EmployeeRepository {
         return -1;
     }
 
+    /**
+     * @param username
+     * @return (double) revenue made by the employee
+     * @throws IOException
+     */
     public static double getRevenueOfEmployee(String username) throws IOException {
         String json = Files.readString(EMPLOYEE_PATH);
         String arrayName = "employees";
@@ -73,6 +90,11 @@ public class EmployeeRepository {
         return -1.0;
     }
 
+    /**
+     * Add one to "carsRentedOut" by employee
+     * @param username
+     * @throws IOException
+     */
     public void AddRentedCar(String username) throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
@@ -89,6 +111,12 @@ public class EmployeeRepository {
         Files.writeString(EMPLOYEE_PATH, gson.toJson(root));
     }
 
+    /**
+     * Adds "revenueInEuros" onto total "revenueInEuros" of employee
+     * @param username username of employee
+     * @param revenueInEuros desired additional revenue
+     * @throws IOException
+     */
     public void AddRevenue(String username, double revenueInEuros) throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
