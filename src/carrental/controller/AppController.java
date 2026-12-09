@@ -143,7 +143,7 @@ public class AppController {
     }
 
     private void handleBooking() throws IOException {
-        BookingView.show(terminalScreen);
+        BookingView.show(terminalScreen, session.getCurrentUser().getUserName());
         screens.pop();
     }
 
