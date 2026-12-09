@@ -144,7 +144,7 @@ public class CarRepository {
      */
     public static boolean checkIfCarisCurrentlyAvailable(Car car) throws IOException {
         Instant timeOfCheck = Instant.now();
-        
+
         return checkIfCarisCurrentlyAvailable(car, timeOfCheck);
     }
 
@@ -195,19 +195,20 @@ public class CarRepository {
 
     /**
      * Checks if a String array contains a certain String as a member.
-     * @param array Array to search in
+     * 
+     * @param array  Array to search in
      * @param member String to search for
-     * @return Returns {@code true} if the array contains the member and {@code false} if it doesn't
+     * @return Returns {@code true} if the array contains the member and
+     *         {@code false} if it doesn't
      */
     private static boolean contains(String[] array, String member) {
         boolean isIn = false;
-        
+
         for (String instance : array) {
             if (member.equals(instance)) {
                 isIn = true;
                 break;
-            }
-            else if (instance == null) {
+            } else if (instance == null) {
                 break;
             }
         }
@@ -217,8 +218,11 @@ public class CarRepository {
 
     /**
      * Finds all different instances of the specified category.
-     * @param category The category for with the method should check in the JSON file
-     * @return Returns an empty array if there are no instances of that category. Other
+     * 
+     * @param category The category for with the method should check in the JSON
+     *                 file
+     * @return Returns an empty array if there are no instances of that category.
+     *         Other
      *         it return an array filled with all the instances.
      */
     private static String[] getInstancesOfCaterogry(String category) {
@@ -271,11 +275,12 @@ public class CarRepository {
      * @return Returns all different types of transmissions.
      */
     public static String[] getTransmissionTypes() {
-        return getInstancesOfCaterogry("transmission"); 
+        return getInstancesOfCaterogry("transmission");
     }
 
     /**
      * Books a car if it's still available in {@code daterange} time.
+     * 
      * @param numberplate
      * @param username
      * @param daterange
@@ -348,19 +353,66 @@ public class CarRepository {
 
             // Update statistics.json
 
-            root = JsonParser.parseString(Files.readString(STATISTICS_PATH)).getAsJsonObject();
+            JsonObject financial_root = JsonParser.parseString(Files.readString(STATISTICS_PATH)).getAsJsonObject();
 
-            JsonObject financial = root.getAsJsonArray("financial").get(0).getAsJsonObject();
+            JsonObject financial = financial_root.getAsJsonArray("financial").get(0).getAsJsonObject();
 
             double revenue = financial.get("revenueInEuros").getAsDouble();
             financial.addProperty("revenueInEuros", revenue + totalPrice);
 
-            Files.writeString(STATISTICS_PATH, new GsonBuilder().setPrettyPrinting().create().toJson(root));
+            Files.writeString(STATISTICS_PATH, new GsonBuilder().setPrettyPrinting().create().toJson(financial_root));
+
+            // Log book
+            String log = """
+                    Das Auto %s wurde vom %s bis %s von %s gebucht. Preis: %.2f € insgesamt.
+                    """.formatted(
+                    numberplate,
+                    daterange.start().format(TIME_FORMAT),
+                    daterange.end().format(TIME_FORMAT),
+                    username,
+                    totalPrice);
+            LogBookingActivity(log);
 
             return true;
         } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
+    }
+
+    private static void LogBookingActivity(String logEntry) throws IOException {
+        JsonObject root = JsonParser.parseString(Files.readString(CAR_AVAILABILTIY)).getAsJsonObject();
+
+        JsonArray oldLog = root.has("log") ? root.getAsJsonArray("log") : new JsonArray();
+
+        JsonArray newLog = new JsonArray();
+        newLog.add(logEntry);
+        newLog.addAll(oldLog);
+
+        root.add("log", newLog);
+
+        Files.writeString(CAR_AVAILABILTIY,
+                new GsonBuilder().setFormattingStyle(JSON_FORMATTING_STYLE).create().toJson(root));
+    }
+
+    public static String getBookingActivityLog() throws IOException {
+        JsonObject root = JsonParser.parseString(Files.readString(CAR_AVAILABILTIY)).getAsJsonObject();
+
+        if (!root.has("log") || root.getAsJsonArray("log").size() == 0) {
+            return "Keine Buchungen vorhanden.";
+        }
+
+        JsonArray log = root.getAsJsonArray("log");
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < log.size(); i++) {
+            sb.append(i + 1)
+                    .append(". ")
+                    .append(log.get(i).getAsString().strip())
+                    .append(System.lineSeparator());
+        }
+
+        return sb.toString();
     }
 
     private static boolean isCarInList(String plate) throws IOException {
