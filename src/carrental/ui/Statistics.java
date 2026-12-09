@@ -37,14 +37,11 @@ public class Statistics {
             case ADMIN:
                 staticInfo += "Autovermietung - Statistiken";
                 staticInfo += "\n Umsatz: " + AdminRepository.getTotalRevenue() + " €";
-                staticInfo += "\n Ausgaben: " + AdminRepository.getTotalExpenditures() + " €";
 
                 break;
 
             default:
                 staticInfo += "Hallo " + username;
-                staticInfo += "\nVermittlungen: " + EmployeeRepository.getCarsRentedOut(username);
-                staticInfo += "\nErbrachter Umsatz " + EmployeeRepository.getRevenueOfEmployee(username) + " €";
                 
                 break;
         }
@@ -57,13 +54,11 @@ public class Statistics {
             TextGraphics tg = screen.newTextGraphics();
             int width = screen.getTerminalSize().getColumns();
 
-            // Drei Zeilen statischer Text
             String[] lines = staticInfo.split("\n");
             for (int i = 0; i < lines.length; i++) {
                 tg.putString(0, i, lines[i]);
             }
 
-            // Zeile 3 bleibt leer (Absatz), Zeile 4 ist die Trennlinie
             tg.putString(0, 4, "=".repeat(width));
 
             // Optionen ab Zeile 5
@@ -82,11 +77,10 @@ public class Statistics {
             KeyStroke key = screen.readInput();
 
             if (key.getKeyType() == KeyType.Escape || key.getKeyType() == KeyType.EOF) {
-                return null;
+                return MenuAction.BACK;
             }
 
-            // Ohne Optionen gibt es nichts auszuwählen
-            if (options.isEmpty()) {
+            if (options.isEmpty ()) {
                 continue;
             }
 

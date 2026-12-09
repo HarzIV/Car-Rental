@@ -28,22 +28,4 @@ public class AdminRepository {
 
         return -1.0;
     }
-
-    /**
-     * @return (double) total expenditures
-     * @throws IOException
-     */
-    public static double getTotalExpenditures() throws IOException {
-        String json = Files.readString(STATISTICS_PATH);
-        String arrayName = "financial";
-
-        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-        for (JsonElement element : root.getAsJsonArray(arrayName)) {
-            JsonObject object = element.getAsJsonObject();
-            return object.get("expendituresInEuros").getAsDouble();
-        }
-
-        return -1.0;
-    }
 }

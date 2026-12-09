@@ -1,9 +1,7 @@
 {
   "financial": [
     {
-      "revenueInEuros": 668.0,
-      "expendituresInEuros": 0,
-      "capacityUtilizationInPercent": 0
+      "revenueInEuros": 668.0
     }
   ]
 }
