@@ -9,6 +9,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import carrental.Main;
 import carrental.backend.User;
+import carrental.controller.MenuAction;
 import carrental.controller.SessionManager;
 
 public class CarLeasingApp {
@@ -20,12 +21,7 @@ public class CarLeasingApp {
 
     // ---------- Sign in ----------
 
-    // Returns the authenticated backend user.
-    public static User anmelden(Screen screen) throws IOException {
-        return anmelden(screen, new SessionManager());
-    }
-
-    public static User anmelden(Screen screen, SessionManager session) throws IOException {
+    public static MenuAction login(Screen screen, SessionManager session) throws IOException {
         String[] input = { "", "" }; // Username, Password
         int active = 0; // 0 = Name, 1 = Passwort, 2 = Account erstellen
         String meldung = "";
@@ -44,7 +40,7 @@ public class CarLeasingApp {
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                return null;
+                return MenuAction.QUIT;
             } else if (type == KeyType.ArrowUp) {
                 active = (active + 2) % 3;
             } else if (type == KeyType.ArrowDown) {
@@ -58,12 +54,12 @@ public class CarLeasingApp {
                     active = 1;
                 } else if (active == 1) {
                     if (LoginManager.login(input[0], input[1], session)) {
-                        return session.getCurrentUser();
+                        return MenuAction.SHOW_MAIN_MENU;
                     }
                     meldung = "Benutzername oder Passwort falsch.";
                     input[1] = "";
                 } else {
-                    return null;
+                    return MenuAction.CREATE_USER;
                 }
             }
         }
