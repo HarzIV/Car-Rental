@@ -20,6 +20,7 @@ import carrental.ui.element.Text;
 import carrental.ui.element.Title;
 import carrental.ui.menus.BasicMenu;
 import carrental.ui.menus.BooleanSelection;
+import carrental.ui.menus.InfoBox;
 import carrental.ui.menus.TimeSpanInput;
 
 public class BookingView {
@@ -119,7 +120,16 @@ public class BookingView {
 
                     if (confirmation) {
                         // book here
-                        CarRepository.bookCar(car.numberPlate, username, dateRange, totalPrice);
+                        boolean result = CarRepository.bookCar(car.numberPlate, username, dateRange, totalPrice);
+
+                        if (result) {
+                            InfoBox.show(screen, "Buchung", "Ihre Buchung ist bestätigt.");
+                        }
+                        else {
+                            InfoBox.show(screen, "Buchung", "Ihre Buchung ist fehlgeschlagen.");
+                        }
+
+                        menu.close();
                     }
                 }
                 else if (element == buttonBack) {
