@@ -38,8 +38,10 @@ public class BooleanSelection {
         try {
             // only exits when a selection is done or the program ends
             while (key.getKeyType() != KeyType.EOF) {
-                Element element = menu.update(screen, key);
+                menu.draw(screen);
+
                 key = screen.readInput();
+                Element element = menu.update(key);
 
                 if (key.getKeyType() != KeyType.Enter) {
                     continue;

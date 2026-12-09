@@ -105,12 +105,13 @@ public class AddCars {
         menu.addElements(new Text()); // Empty line to visually seperate the buttons, from the rest
         menu.addElements(buttons);
 
-
         KeyStroke key = new KeyStroke(KeyType.Unknown);
 
-        while (key.getKeyType() != KeyType.Escape && key.getKeyType() != KeyType.EOF) {
-            Element element = menu.update(screen, key);
+        while (menu.isOpen()) {
+            menu.draw(screen);
+
             key = screen.readInput();
+            Element element = menu.update(key);
 
             if (key.getKeyType() != KeyType.Enter) {
                 continue;
@@ -148,7 +149,7 @@ public class AddCars {
             }
              // Go back
             else if (element == buttons[2]) {
-                break;
+                menu.close();
             }
         }
 

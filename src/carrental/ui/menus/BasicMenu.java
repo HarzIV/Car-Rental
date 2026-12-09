@@ -133,7 +133,7 @@ public class BasicMenu {
     }
 
     /**
-     * Handles the whole selection logic, updates and renders the UI-Elements.
+     * Handles the whole selection logic and updates the UI-Elements.
      * 
      * @param screen The current terminal window of type com.googlecode.lanterna.screen.Screen.
      * @param key    The currently pressed key of type com.googlecode.lanterna.input.KeyStroke. Result of
@@ -142,9 +142,11 @@ public class BasicMenu {
      * @return  Returns the currently selected element or {@code null} when theres
      *          no selectable element.
      */
-    public Element update(Screen screen, KeyStroke key) throws IOException {
+    public Element update(KeyStroke key) {
         // updating only the selected UI-Element.
-        options.get(selected).update(key);
+        if (selected >= 0 && selected < options.size()) {
+            options.get(selected).update(key);
+        }
 
         KeyType type = key == null ? KeyType.Unknown : key.getKeyType();
 
@@ -158,7 +160,22 @@ public class BasicMenu {
         else if (type == KeyType.Escape || type == KeyType.EOF) {
             open = false;
         }
+        
+        // return the selected option
+        if (selected >= 0 && selected < options.size()) {
+            return options.get(selected);
+        }
 
+        // no selectable object or selection out of bounds
+        return null;
+    }
+
+    /**
+     * Draws the Menu
+     * 
+     * @param screen The current terminal window of type com.googlecode.lanterna.screen.Screen.
+     */
+    public void draw(Screen screen) throws IOException {
         // hide the cursor by default (if there is no edit field selected)
         screen.setCursorPosition(null);
         
@@ -178,13 +195,5 @@ public class BasicMenu {
 
         // show the screen
         screen.refresh();
-        
-        // return the selected option
-        if (selected >= 0 && selected < options.size()) {
-            return options.get(selected);
-        }
-
-        // no selectable object or selection out of bounds
-        return null;
     }
 }

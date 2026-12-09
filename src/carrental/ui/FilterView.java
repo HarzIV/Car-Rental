@@ -109,9 +109,11 @@ public class FilterView {
         BasicMenu menu = new BasicMenu(options);
 
         while (menu.isOpen()) {
+            menu.draw(screen);
+
             // get the current selection
-            int selection = menu.update(screen, key).getId();
             key = screen.readInput();
+            int selection = menu.update(key).getId();
 
             if (key.getKeyType() != KeyType.Enter) {
                 continue;
@@ -135,8 +137,10 @@ public class FilterView {
 
                     // finishes after the user is done configuring
                     while (submenu.isOpen()) {
-                        submenu.update(screen, key2);
+                        submenu.draw(screen);
+
                         key2 = screen.readInput();
+                        submenu.update(key2);
 
                         if (key2.getKeyType() == KeyType.Enter) {
                             // something selected
@@ -204,8 +208,10 @@ public class FilterView {
 
                     // finishes after the user is done configuring
                     while (submenu.isOpen()) {
-                        Element selected = submenu.update(screen, key2);
+                        submenu.draw(screen);
+
                         key2 = screen.readInput();
+                        Element selected = submenu.update(key2);
 
                         if (key2.getKeyType() == KeyType.Enter) {
                             // something selected
@@ -243,8 +249,10 @@ public class FilterView {
 
                     // finishes after the user is done configuring
                     while (submenu.isOpen()) {
-                        Element selected = submenu.update(screen, key2);
+                        submenu.draw(screen);
+
                         key2 = screen.readInput();
+                        Element selected = submenu.update(key2);
 
                         if (key2.getKeyType() == KeyType.Enter) {
                             // something selected
