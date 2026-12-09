@@ -34,6 +34,7 @@ public class DetailedCarView {
     };
 
     /**
+     * Shows a detailed view of the selected car.
      * 
      * @param screen Screen object
      * @param cars every car that should show up
