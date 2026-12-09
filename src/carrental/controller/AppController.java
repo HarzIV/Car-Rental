@@ -135,7 +135,7 @@ public class AppController {
     }
 
     private void handleCarDetails() throws IOException {
-        MenuAction action = DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+        MenuAction action = DetailedCarView.show(terminalScreen, visibleCars, selectedCarIndex);
         switch (action) {
             case BACK -> screens.pop();
             case BOOK -> screens.push(Screen.BOOKING);
