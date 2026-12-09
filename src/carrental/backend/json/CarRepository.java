@@ -528,6 +528,12 @@ public class CarRepository {
         return false;
     }
 
+    /**
+     * Get all days on which a specific car is unavailable.
+     * @param car The car for which to check
+     * @return Returns array containing all unavailable days LocalDate
+     * @throws IOException
+     */
     public static LocalDate[] getUnavailableDays(Car car) throws IOException {
         String availabilityFile = Files.readString(CAR_AVAILABILTIY);
         JsonObject root = JsonParser.parseString(availabilityFile).getAsJsonObject();
