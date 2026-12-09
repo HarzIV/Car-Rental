@@ -8,6 +8,7 @@ import com.googlecode.lanterna.input.KeyType;
 
 import carrental.backend.Car;
 import carrental.ui.AddCars;
+import carrental.ui.BookingView;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
 import carrental.ui.EmployeeStats;
@@ -50,6 +51,7 @@ public class AppController {
                     case FILTERS -> handleFilters();
                     case CAR_LIST -> handleCarList();
                     case CAR_DETAILS -> handleCarDetails();
+                    case BOOKING -> handleBooking();
                     case CREATE_USER -> handleCreateUser();
                     case ADD_CAR -> handleAddCar();
                     case FINANCIALS -> handleFinances();
@@ -103,7 +105,15 @@ public class AppController {
     }
 
     private void handleCarDetails() throws IOException {
-        DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+        MenuAction action = DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+        switch (action) {
+            case BACK -> screens.pop();
+            case BOOK -> screens.push(Screen.BOOKING);
+        }
+    }
+
+    private void handleBooking() throws IOException {
+        BookingView.show(terminalScreen);
         screens.pop();
     }
 
