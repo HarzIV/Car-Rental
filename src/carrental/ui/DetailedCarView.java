@@ -114,7 +114,7 @@ public class DetailedCarView {
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
                 "Status:   Unbekannt"));
         line(g, y++, "=");
-        row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
+        row(g, y++, spread(" [M] Jetzt mieten", "[<] Vorheriges   [>] Nächstes "));
         if (canBlock) {
             row(g, y++, " [S] Fahrzeug sperren");
         }
