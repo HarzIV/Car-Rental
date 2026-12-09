@@ -12,7 +12,7 @@ import com.googlecode.lanterna.screen.Screen;
 import carrental.backend.json.CarRepository;
 import carrental.controller.MenuAction;
 
-public class EmployeeStats {
+public class LogView {
 
     /**
      * @param screen Screen object
