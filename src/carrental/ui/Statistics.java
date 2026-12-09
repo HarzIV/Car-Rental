@@ -33,6 +33,7 @@ public class Statistics {
 
         options.add(MenuAction.SHOW_EMPLOYEES);
 
+        //Add static text elements depending on the role
         switch (role) {
             case ADMIN:
                 staticInfo += "Autovermietung - Statistiken";
@@ -61,7 +62,6 @@ public class Statistics {
 
             tg.putString(0, 4, "=".repeat(width));
 
-            // Optionen ab Zeile 5
             for (int i = 0; i < options.size(); i++) {
                 String label = options.get(i).name();
 
