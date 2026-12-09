@@ -26,6 +26,7 @@ public class UserMainPage {
         List<MenuAction> options = new ArrayList<>();
         options.add(MenuAction.SHOW_CARS);
 
+        //Add options depending on the role
         switch (role) {
             case CLIENT:
                 break;
