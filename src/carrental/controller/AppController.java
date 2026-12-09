@@ -107,7 +107,7 @@ public class AppController {
             case CREATE_USER -> screens.push(Screen.CREATE_USER);
             case ADD_CAR -> screens.push(Screen.ADD_CAR);
             case LOGOUT -> logout();
-            case FINANCES -> handleFinances();
+            case FINANCES -> screens.push(Screen.FINANCIALS);
             case BACK -> screens.pop();
             case QUIT -> screens.clear();
             default -> { }
@@ -173,9 +173,13 @@ public class AppController {
         if(action == MenuAction.SHOW_EMPLOYEES) {
             screens.push(Screen.SHOW_EMPLOYEES);
         }
+        if(action == MenuAction.BACK) {
+            screens.pop();
+        }
     }
 
     private void handleEmployeeListing() throws IOException {
         EmployeeStats.show(terminalScreen);
+        screens.pop();
     }
 }
