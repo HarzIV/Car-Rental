@@ -43,14 +43,14 @@ public class BookingView {
 
         // menu for no dates selected
         Element[] menuElementsNoDateSelected = new Element[]{
-            new Title().setText("Auto mieten - " + car.name),
+            new Title().setText(car.name + " mieten"),
             buttonDateSpan,
             buttonBack,
             new Text(),
             new Text().setText("Es muss ein Zeitraum ausgewählt werden!").setTextColor(TextColor.ANSI.RED)
         };
         Element[] menuElementsNotAvailableForTheDate = new Element[]{
-            new Title().setText("Auto mieten - " + car.name),
+            new Title().setText(car.name + " mieten"),
             buttonDateSpan,
             buttonBack,
             new Text(),
@@ -63,10 +63,11 @@ public class BookingView {
             new Text(),
             new SeperatorLine(),
             new Text(),
-            new Text().setText(String.format("Preis pro Tag: %.2f€", car.pricePerDayInEuro)),
+            new Text().setText(String.format("Preis pro Tag:                      %.2f€", car.pricePerDayInEuro)),
             textDayCount,
             new Text(),
             textPriceForTheTimeSpan,
+            new Text().setText(String.format("Kaution:                            %.2f€", (double)car.deposit)),
             new Text(),
             new SeperatorLine(),
             new Text(),
@@ -91,7 +92,7 @@ public class BookingView {
                 menu.setElements(menuElementsDateSelected);
 
                 long dayCount = dateRange.dayCount();
-                textDayCount.setText(String.format("Anzahl Tage:   %d", dayCount));
+                textDayCount.setText(String.format("Anzahl Tage:                        %d", dayCount));
                 textPriceForTheTimeSpan.setText(String.format("Preis für den angegebenen Zeitraum: %.2f€", car.pricePerDayInEuro * dayCount));
                 buttonDateSpan.setPreview(dateRange.toString());
             }

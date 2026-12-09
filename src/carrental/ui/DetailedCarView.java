@@ -64,7 +64,7 @@ public class DetailedCarView {
                 meldung = "";
             } 
             else if (type == KeyType.Character
-                    && Character.toLowerCase(key.getCharacter()) == 'b') {
+                    && Character.toLowerCase(key.getCharacter()) == 'm') {
                 return MenuAction.BOOK;
             }
         }
@@ -99,7 +99,7 @@ public class DetailedCarView {
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
                 "Status:   Unbekannt"));
         line(g, y++, "=");
-        row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
+        row(g, y++, spread(" [M] Jetzt mieten", "[<] Vorheriges   [>] Nächstes "));
         line(g, y++, "=");
 
         g.putString(1, y, meldung, SGR.BOLD);
