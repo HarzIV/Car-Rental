@@ -2,12 +2,7 @@ package carrental.ui;
 
 import java.io.IOException;
 
-import javax.xml.crypto.dsig.keyinfo.KeyValue;
-
 import carrental.backend.Car;
-import carrental.backend.User.Role;
-import carrental.backend.json.CarRepository;
-import carrental.ui.menus.BasicMenu;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
@@ -40,22 +35,12 @@ public class UserCarOverview {
                 g.putString(2, 1, "Keine Autos vorhanden.");
             }
             for (int i = 0; i < carList.length; i++) {
-                if (true) {
-                    if (i == selected) {
-                        g.setForegroundColor(TextColor.ANSI.WHITE);
-                        g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
-                    } else {
-                        g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
-                        g.putString(2, i + 1, "  " + carList[i].name);
-                    }
+                if (i == selected) {
+                    g.setForegroundColor(TextColor.ANSI.WHITE);
+                    g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
                 } else {
-                    if (i == selected) {
-                        g.setForegroundColor(TextColor.ANSI.RED);
-                        g.putString(2, i + 1, "> " + carList[i].name + "    (Aktuell nicht verfügbar)", SGR.REVERSE);
-                    } else {
-                        g.setForegroundColor(TextColor.ANSI.RED);
-                        g.putString(2, i + 1, "  " + carList[i].name + "    (Aktuell nicht verfügbar)");
-                    }
+                    g.setForegroundColor(TextColor.ANSI.WHITE);
+                    g.putString(2, i + 1, "  " + carList[i].name);
                 }
             }
             g.setForegroundColor(TextColor.ANSI.WHITE);

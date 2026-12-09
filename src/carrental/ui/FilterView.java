@@ -10,6 +10,7 @@ import com.googlecode.lanterna.screen.Screen;
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.PriceRange;
+import carrental.backend.json.CarRepository;
 import carrental.ui.element.Element;
 import carrental.ui.element.Button;
 import carrental.ui.element.ButtonWithPreview;
@@ -58,7 +59,12 @@ public class FilterView {
     private static void updateInfo(CarFilter filters, int which) {
         switch (which) {
             case CAR_TYPE -> {
-                
+                if (filters.category == null) {
+                    carType.setPreview("Kein Filter");
+                }
+                else {
+                    carType.setPreview(filters.category.toString());
+                }
             }
             case PRICE_SPAN -> {
                 if (filters.priceRange == null) {
@@ -126,13 +132,18 @@ public class FilterView {
                 case CAR_TYPE -> {
                     // selection for the car type
 
-                    Element[] subOptions = { 
-                        new Title().setText("Kategorie"),
-                        new Button().setText("Zurück") 
-                    };
-
                     // creating a submenu
-                    BasicMenu submenu = new BasicMenu(subOptions);
+                    BasicMenu submenu = new BasicMenu(
+                        new Title().setText("Kategorie")
+                    );
+                    // selection for the car type
+                    for (String category : CarRepository.getCarCategorys()) {
+                        submenu.addElements(new Button().setText(category));
+                    }
+                    submenu.addElements(
+                        new Button().setText("Kein Filter").setId(NO_FILTER),
+                        new Button().setText("Zurück").setId(BACK)
+                    );
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring
@@ -140,10 +151,21 @@ public class FilterView {
                         submenu.draw(screen);
 
                         key2 = screen.readInput();
-                        submenu.update(key2);
+                        Element selected = submenu.update(key2);
 
                         if (key2.getKeyType() == KeyType.Enter) {
                             // something selected
+                            switch (selected.getId()) {
+                                case NO_FILTER -> {
+                                    filters.category = null;
+                                }
+                                case BACK -> {}
+                                default -> {
+                                    filters.category = selected.getText();
+                                }
+                            }
+
+                            updateInfo(filters, CAR_TYPE);
                             submenu.close();
                         }
                     }
@@ -190,20 +212,20 @@ public class FilterView {
                 }
                 case MOTOR_TYPE -> {
                     // selection for the motor type
-    
-                    // UI-Elements
-                    Element[] subOptions = { 
-                        new Title().setText("Motor Typ"),
-                        new Button().setText("Diesel"), 
-                        new Button().setText("Benzin"), 
-                        new Button().setText("Elektro"), 
-                        new Button().setText("Hybrid"), 
+
+                    // creating a submenu
+                    BasicMenu submenu = new BasicMenu(
+                        new Title().setText("Kategorie")
+                    );
+                    // selection for the car type
+                    for (String motorType : CarRepository.getMotorTypes()) {
+                        submenu.addElements(new Button().setText(motorType));
+                    }
+                    submenu.addElements(
                         new Button().setText("Kein Filter").setId(NO_FILTER),
                         new Button().setText("Zurück").setId(BACK)
-                    };
+                    );
 
-                    // creating the submenu
-                    BasicMenu submenu = new BasicMenu(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring
@@ -234,17 +256,19 @@ public class FilterView {
                 case TRANSMISSION -> {
                     // selection for the transmission type
 
-                    // UI-Elements
-                    Element[] subOptions = { 
-                        new Title().setText("Getriebe"),
-                        new Button().setText("Automatik"), 
-                        new Button().setText("Manuell"), 
+                    // creating a submenu
+                    BasicMenu submenu = new BasicMenu(
+                        new Title().setText("Kategorie")
+                    );
+                    // selection for the car type
+                    for (String transmission : CarRepository.getTransmissionTypes()) {
+                        submenu.addElements(new Button().setText(transmission));
+                    }
+                    submenu.addElements(
                         new Button().setText("Kein Filter").setId(NO_FILTER),
                         new Button().setText("Zurück").setId(BACK)
-                    };
+                    );
 
-                    // creating the submenu
-                    BasicMenu submenu = new BasicMenu(subOptions);
                     KeyStroke key2 = new KeyStroke(KeyType.Unknown);
 
                     // finishes after the user is done configuring
