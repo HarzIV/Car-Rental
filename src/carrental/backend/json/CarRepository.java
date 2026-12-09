@@ -37,7 +37,7 @@ public class CarRepository {
 
     private static final String DEFAULT_BOOKING_REASON = "booked";
     private static final Path STATISTICS_PATH = Path.of("data/statistics.json");
-
+    
     /**
      * Creates a new car in the Cars.json file. This way when a car is created,
      * it will be saved and can't accidentally be forgotten.
@@ -374,6 +374,97 @@ public class CarRepository {
                     daterange.end().format(TIME_FORMAT),
                     username,
                     totalPrice);
+            LogBookingActivity(log);
+
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /**
+     * Blocks a car if for {@code daterange} time.
+     * 
+     * @param numberplate
+     * @param username
+     * @param daterange
+     * @param reason
+     * @return if it worked or not
+     * @throws IOException
+     */
+    public static boolean blockCar(String numberplate, String username, DateRange daterange, String reason) throws IOException {
+        JsonObject newTimespan = new JsonObject();
+
+        if (!isCarInList(numberplate)) {
+            JsonObject newCar = new JsonObject();
+            newCar.addProperty("numberPlate", numberplate);
+            newCar.add("timeSpans", new JsonArray());
+
+            try {
+                // reading the JSON file
+                String jsonContent = Files.readString(CAR_AVAILABILTIY);
+
+                // parse
+                JsonObject root = JsonParser.parseString(jsonContent).getAsJsonObject();
+                JsonArray unavailabilityArray = root.getAsJsonArray("notAvailable");
+
+                unavailabilityArray.add(newCar);
+
+                Gson gson = new GsonBuilder().setFormattingStyle(JSON_FORMATTING_STYLE).create();
+
+                Files.writeString(CAR_AVAILABILTIY, gson.toJson(root));
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        newTimespan.addProperty("from", daterange.start().toString());
+        newTimespan.addProperty("to", daterange.end().toString());
+        newTimespan.addProperty("reason", reason);
+        newTimespan.addProperty("userName", username);
+
+        // Write to availability.json
+        try {
+            // reading the JSON file
+            String jsonContent = Files.readString(CAR_AVAILABILTIY);
+
+            // parse
+            JsonObject root = JsonParser.parseString(jsonContent).getAsJsonObject();
+            JsonArray notAvailable = root.getAsJsonArray("notAvailable");
+
+            JsonArray timeSpans = null;
+            for (JsonElement element : notAvailable) {
+                JsonObject car = element.getAsJsonObject();
+                if (car.get("numberPlate").getAsString().equals(numberplate)) {
+                    timeSpans = car.getAsJsonArray("timeSpans");
+                    break;
+                }
+            }
+
+            timeSpans.add(newTimespan);
+
+            Gson gson = new GsonBuilder().setFormattingStyle(JSON_FORMATTING_STYLE).create();
+
+            Files.writeString(CAR_AVAILABILTIY, gson.toJson(root));
+
+            // Update statistics.json
+
+            JsonObject financial_root = JsonParser.parseString(Files.readString(STATISTICS_PATH)).getAsJsonObject();
+
+            JsonObject financial = financial_root.getAsJsonArray("financial").get(0).getAsJsonObject();
+
+            Files.writeString(STATISTICS_PATH, new GsonBuilder().setPrettyPrinting().create().toJson(financial_root));
+
+            // Log book
+            String log = """
+                    Das Auto %s wurde vom %s bis %s von %s gesperrt. Grund: %s.
+                    """.formatted(
+                    numberplate,
+                    daterange.start().format(TIME_FORMAT),
+                    daterange.end().format(TIME_FORMAT),
+                    username,
+                    reason);
             LogBookingActivity(log);
 
             return true;

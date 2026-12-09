@@ -17,6 +17,7 @@ import com.googlecode.lanterna.input.KeyType;
 import carrental.backend.Car;
 import carrental.backend.CarFilter;
 import carrental.ui.AddCars;
+import carrental.ui.BlockCarView;
 import carrental.ui.BookingView;
 import carrental.ui.CarLeasingApp;
 import carrental.ui.CreateUser;
@@ -145,7 +146,7 @@ public class AppController {
     }
 
     private void handleBooking() throws IOException {
-        BookingView.show(terminalScreen, session.getCurrentUser().getUserName());
+        BlockCarView.show(terminalScreen, session.getCurrentUser().getUserName());
         screens.pop();
     }
 
