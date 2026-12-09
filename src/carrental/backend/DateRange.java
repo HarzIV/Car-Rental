@@ -8,6 +8,9 @@ import java.time.temporal.ChronoUnit;
  * A record containing two Dates of type java.time.LocalDate.
  */ 
 public record DateRange(LocalDate start, LocalDate end) {
+    /**
+     * @return Returns the days between start and end
+     */
     public long dayCount() {
         if (start == null || end == null) return 0;
 

@@ -44,6 +44,11 @@ public class IntegerInput extends Input {
         return Integer.parseInt(input.toString());
     }
 
+    /**    
+     * Handles the character input aswell as backspace input
+     * 
+     * @see carrental.ui.element.Input#update(com.googlecode.lanterna.input.KeyStroke)
+     */
     @Override
     public void update(KeyStroke key) {
         if (key == null) {

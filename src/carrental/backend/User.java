@@ -10,6 +10,9 @@ public class User {
     private String hashedPassword;
     private boolean authenticated;
 
+    /**
+     * The User Role deciding what the current user is allowed to do and what not
+     */
     public enum Role {
         CLIENT,
         EMPLOYEE,

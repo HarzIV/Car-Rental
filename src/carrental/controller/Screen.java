@@ -22,5 +22,5 @@ public enum Screen {
     EMPLOYEES,
     EXIT,
     CREATE_USER,
-    SHOW_EMPLOYEES
+    SHOW_LOGS
 }

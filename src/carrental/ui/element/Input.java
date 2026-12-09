@@ -69,6 +69,11 @@ public class Input extends Element {
         return super.toString();
     }
 
+    /**    
+     * Handles the character input aswell as backspace input
+     * 
+     * @see carrental.ui.element.Element#update(com.googlecode.lanterna.input.KeyStroke)
+     */
     @Override
     public void update(KeyStroke key) {
         if (key == null) {
@@ -86,6 +91,11 @@ public class Input extends Element {
         }
     }
 
+    /**
+     * Draws the text and the input string as seperate elements
+     * 
+     * @see carrental.ui.element.Element#drawAt(com.googlecode.lanterna.graphics.TextGraphics, int, int, boolean, int)
+     */
     @Override
     public void drawAt(TextGraphics textGraphics, int x, int y, boolean selected, int maxStringLen) {
         int inputOffset = x + toString().length() + 2;

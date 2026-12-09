@@ -50,6 +50,12 @@ public class ButtonWithPreview extends Button {
         return preview;
     }
 
+
+    /** 
+     * Renders the button and the preview seperately
+     * 
+     * @see carrental.ui.element.Element#drawAt(com.googlecode.lanterna.graphics.TextGraphics, int, int, boolean, int)
+     */
     @Override
     public void drawAt(TextGraphics textGraphics, int x, int y, boolean selected, int maxStringLen) {
         maxStringLen = Math.max(maxStringLen, getText().length());

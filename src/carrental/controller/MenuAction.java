@@ -9,6 +9,7 @@ public enum MenuAction {
     LOGIN("Anmelden"),
     SHOW_CARS("Autos anzeigen"),
     SHOW_MAIN_MENU("Hauptmenü öffnen"),
+    SHOW_LOGS("Verkaufslogs öffnen"),
     FILTER("Filtern"),
     DETAILS("Details anzeigen"),
     BOOK("Buchen"),
