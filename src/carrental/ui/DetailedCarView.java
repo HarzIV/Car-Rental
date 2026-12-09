@@ -11,11 +11,18 @@ import com.googlecode.lanterna.screen.Screen;
 
 import carrental.backend.Car;
 import carrental.backend.User;
+import carrental.controller.MenuAction;
 
 public class DetailedCarView {
 
     private static final int WIDTH = 68;
     private static final int INNER = WIDTH - 2;
+
+    private static Car lastSelected = null;
+
+    public static Car getLastSelectedCar() {
+        return lastSelected;
+    }
 
     private static final String[] BILD = {
             "           ______________________",
@@ -32,12 +39,14 @@ public class DetailedCarView {
      * @param cars every car that should show up
      * @param index selected car
      * @param currentUser logged-in user, used to determine staff actions
+     * @return the navigation action selected by the user
      * @throws IOException
      */
-    public static void show(Screen screen, Car[] cars, int index, User currentUser) throws IOException {
+    public static MenuAction show(Screen screen, Car[] cars, int index, User currentUser) throws IOException {
         if (cars.length == 0) {
-            return;
+            return MenuAction.BACK;
         }
+
         index = Math.max(0, Math.min(index, cars.length - 1));
         String meldung = "";
         boolean canBlock = currentUser != null
@@ -49,20 +58,25 @@ public class DetailedCarView {
             draw(screen.newTextGraphics(), cars[index], meldung, canBlock);
             screen.refresh();
 
+            lastSelected = cars[index];
+
             KeyStroke key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                return; // zurück zur Liste
-            } else if (type == KeyType.ArrowLeft) {
+                return MenuAction.BACK; // zurück zur Liste
+            }
+            else if (type == KeyType.ArrowLeft) {
                 index = (index - 1 + cars.length) % cars.length;
                 meldung = "";
-            } else if (type == KeyType.ArrowRight) {
+            }
+            else if (type == KeyType.ArrowRight) {
                 index = (index + 1) % cars.length;
                 meldung = "";
             } else if (type == KeyType.Character
-                    && Character.toLowerCase(key.getCharacter()) == 'b') {
-                meldung = "Buchung noch nicht verfügbar: Backend fehlt.";
+                    && (Character.toLowerCase(key.getCharacter()) == 'b'
+                    || Character.toLowerCase(key.getCharacter()) == 'm')) {
+                return MenuAction.BOOK;
             } else if (canBlock && type == KeyType.Character
                     && Character.toLowerCase(key.getCharacter()) == 's') {
                 // TODO: Connect the block action once the backend is available.
