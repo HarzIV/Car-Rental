@@ -37,14 +37,11 @@ public class Statistics {
             case ADMIN:
                 staticInfo += "Autovermietung - Statistiken";
                 staticInfo += "\n Umsatz: " + AdminRepository.getTotalRevenue() + " €";
-                staticInfo += "\n Ausgaben: " + AdminRepository.getTotalExpenditures() + " €";
 
                 break;
 
             default:
                 staticInfo += "Hallo " + username;
-                staticInfo += "\nVermittlungen: " + EmployeeRepository.getCarsRentedOut(username);
-                staticInfo += "\nErbrachter Umsatz " + EmployeeRepository.getRevenueOfEmployee(username) + " €";
                 
                 break;
         }
