@@ -1,12 +1,14 @@
 package carrental.controller;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Stack;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import carrental.backend.Car;
+import carrental.backend.CarFilter;
 import carrental.ui.AddCars;
 import carrental.ui.CreateUser;
 import carrental.ui.DetailedCarView;
@@ -22,8 +24,10 @@ public class AppController {
     private final Stack<Screen> screens = new Stack<>();
     private final SessionManager session = new SessionManager();
     private final Car[] cars;
+    private Car[] visibleCars = new Car[0];
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
     private int selectedCarIndex;
+
 
     public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
         this.cars = cars;
@@ -91,7 +95,12 @@ public class AppController {
     }
 
     private void handleCarList() throws IOException {
-        int index = UserCarOverview.selectCar(terminalScreen, cars, selectedCarIndex);
+        CarFilter filter = CarFilter.getInstance();
+
+        visibleCars = Arrays.stream(cars).filter(filter::matches).toArray(Car[]::new);
+
+        int index = UserCarOverview.selectCar(terminalScreen, visibleCars, selectedCarIndex);
+
         if (index == UserCarOverview.BACK) {
             screens.pop();
         } else if (index == UserCarOverview.OPEN_FILTER) {
@@ -103,7 +112,7 @@ public class AppController {
     }
 
     private void handleCarDetails() throws IOException {
-        DetailedCarView.show(terminalScreen, cars, selectedCarIndex);
+        DetailedCarView.show(terminalScreen, visibleCars, selectedCarIndex);
         screens.pop();
     }
 

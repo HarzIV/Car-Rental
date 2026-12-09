@@ -21,6 +21,14 @@ public class CarFilter {
 
     private static CarFilter singleton;
 
+    public boolean matches(Car car) {
+        return (category == null || category.equalsIgnoreCase(car.category))
+            && (motorType == null || motorType.equalsIgnoreCase(car.motor))
+            && (transmissionType == null || transmissionType.equalsIgnoreCase(car.transmission))
+            && (priceRange == null || (car.pricePerDayInEuro >= priceRange.min()
+                && car.pricePerDayInEuro <= priceRange.max()));
+    }
+
     public static CarFilter getInstance() {
         if (singleton == null) {
             singleton = new CarFilter();
