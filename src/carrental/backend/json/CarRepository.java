@@ -17,13 +17,15 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import javax.management.relation.Role;
 
-// import carrental.backend.Hash;
 import carrental.backend.Car;
-// import carrental.backend.Hash;
+
+import carrental.backend.CarFilter;
+import carrental.backend.DateRange;
 
 public class CarRepository {
     private static final Path CARS_JSON_PATH = Path.of("data/cars.json");
@@ -109,9 +111,10 @@ public class CarRepository {
      * Parses the cars.json file for all cars.
      * 
      * @return Returns an array containing all cars in cars.json as a Car object.
+     *         Returns an empty array when there are no cars in cars.json.
      */
     public static Car[] getCarArray() {
-        Car[] carArray = null;
+        Car[] carArray = {};
 
         try {
             String jsonContent = Files.readString(CARS_JSON_PATH);
@@ -432,5 +435,41 @@ public class CarRepository {
         }
 
         return false;
+    }
+
+    public static LocalDate[] getUnavailableDays(Car car) throws IOException {
+        String availabilityFile = Files.readString(CAR_AVAILABILTIY);
+        JsonObject root = JsonParser.parseString(availabilityFile).getAsJsonObject();
+        
+        ArrayList<LocalDate> unavailableDays = new ArrayList<>();
+
+        for (JsonElement element : root.getAsJsonArray("notAvailable")) {
+            JsonObject object = element.getAsJsonObject();
+
+            if (object.get("numberPlate").equals(car.numberPlate)) {
+                JsonArray timeSpans = object.getAsJsonArray();
+                
+                for (JsonElement timeSpan : timeSpans) {
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+                    LocalDate from = LocalDate.parse(timeSpan.getAsJsonObject().get("from").getAsString(), formatter);
+                    LocalDate to = LocalDate.parse(timeSpan.getAsJsonObject().get("to").getAsString(), formatter);
+
+                    // need to execute at leas once, incase the car is only unavailable to on day
+                    do {
+                        unavailableDays.add(from);
+                        from = from.plusDays(1);
+
+                    } while(!from.isEqual(to));
+                    // Add last day
+                    unavailableDays.add(to);
+                }
+
+                // Break out of the loop because the car has been found
+                break;
+            }
+        }
+
+        return unavailableDays.toArray(new LocalDate[unavailableDays.size()]);
     }
 }
