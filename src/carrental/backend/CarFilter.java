@@ -2,6 +2,9 @@ package carrental.backend;
 
 import carrental.backend.json.CarRepository;
 
+/**
+  * The car filters represented as a singleton class
+  */
 public class CarFilter {
     public String category;
     public PriceRange priceRange;
@@ -9,6 +12,9 @@ public class CarFilter {
     public String motorType;
     public String transmissionType;
 
+    /**
+     * Resets all filter attributes
+     */
     public void reset() {
         category = null;
         motorType = null;
@@ -23,6 +29,11 @@ public class CarFilter {
 
     private static CarFilter singleton;
 
+    /**
+     * Determines whether a car matches the filters or not
+     * @param car The car object
+     * @return Returns whether it does or not
+     */
     public boolean matches(Car car) {
         return (category == null         || category.equalsIgnoreCase(car.category))
             && (motorType == null        || motorType.equalsIgnoreCase(car.motor))
@@ -31,6 +42,9 @@ public class CarFilter {
             && (dateRange == null        || CarRepository.isCarAvailable(car, dateRange));
     }
 
+    /**
+     * @return Returns the only instance of this class
+     */
     public static CarFilter getInstance() {
         if (singleton == null) {
             singleton = new CarFilter();

@@ -73,6 +73,11 @@ public class Selector extends Element {
         return super.toString() + getSelectedOption();
     }
     
+    /**    
+     * Handles the events for key presses of ArrowLeft and ArrowRight
+     * 
+     * @see carrental.ui.element.Element#update(com.googlecode.lanterna.input.KeyStroke)
+     */
     @Override
     public void update(KeyStroke key) {
         if (key == null) {

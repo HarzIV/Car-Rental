@@ -558,7 +558,7 @@ public class CarRepository {
                             unavailableDays.add(from);
                             from = from.plusDays(1);
     
-                        } while(!from.isEqual(to));
+                        } while(!from.isAfter(to));
                         // Add last day
                         unavailableDays.add(to);
                     }

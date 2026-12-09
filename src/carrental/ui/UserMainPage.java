@@ -31,20 +31,19 @@ public class UserMainPage {
                 break;
 
             case EMPLOYEE:
-                System.out.println("Die Rolle ist ein Mitarbeiter!");
                 options.add(MenuAction.ADD_CAR);
                 options.add(MenuAction.FINANCES);
+                options.add(MenuAction.SHOW_LOGS);
                 break;
 
             case ADMIN:
-                System.out.println("Die Rolle ist ein Admin!");
                 options.add(MenuAction.CREATE_USER);
                 options.add(MenuAction.ADD_CAR);
                 options.add(MenuAction.FINANCES);
+                options.add(MenuAction.SHOW_LOGS);
                 break;
 
             default:
-                System.out.println("Keine eindeutige Rolle übergeben!");
                 return MenuAction.QUIT;
         }
         options.add(MenuAction.LOGOUT);

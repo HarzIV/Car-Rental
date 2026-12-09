@@ -7,6 +7,11 @@ public class SeperatorLine extends Text {
 
     }
 
+    /**    
+     * Draws a line out of '=' over the terminal screen
+     * 
+     * @see carrental.ui.element.Element#drawAt(com.googlecode.lanterna.graphics.TextGraphics, int, int, boolean, int)
+     */
     @Override
     public void drawAt(TextGraphics textGraphics, int x, int y, boolean selected, int maxStringLen) {
         int length = textGraphics.getSize().getColumns();
