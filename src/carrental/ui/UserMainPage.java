@@ -33,7 +33,6 @@ public class UserMainPage {
 
             case EMPLOYEE:
                 options.add(MenuAction.ADD_CAR);
-                options.add(MenuAction.FINANCES);
                 options.add(MenuAction.SHOW_LOGS);
                 break;
 

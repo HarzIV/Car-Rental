@@ -50,13 +50,6 @@ public class BookingView {
             new Text(),
             new Text().setText("Es muss ein Zeitraum ausgewählt werden!").setTextColor(TextColor.ANSI.RED)
         };
-        Element[] menuElementsNotAvailableForTheDate = new Element[]{
-            new Title().setText(car.name + " mieten"),
-            buttonDateSpan,
-            buttonBack,
-            new Text(),
-            new Text().setText("Das Auto ist in diesem Zeitraum nicht verfügbar!").setTextColor(TextColor.ANSI.RED)
-        };
         // menu for dates selected
         Element[] menuElementsDateSelected = new Element[]{
             new Title().setText(car.name + " mieten"),
