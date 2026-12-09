@@ -274,6 +274,15 @@ public class CarRepository {
         return getInstancesOfCaterogry("transmission"); 
     }
 
+    /**
+     * Books a car if it's still available in {@code daterange} time.
+     * @param numberplate
+     * @param username
+     * @param daterange
+     * @param totalPrice
+     * @return if it worked or not
+     * @throws IOException
+     */
     public static boolean bookCar(String numberplate, String username, DateRange daterange, double totalPrice)
             throws IOException {
         JsonObject newTimespan = new JsonObject();
