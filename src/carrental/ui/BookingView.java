@@ -11,7 +11,6 @@ import carrental.backend.Car;
 import carrental.backend.CarFilter;
 import carrental.backend.DateRange;
 import carrental.backend.json.CarRepository;
-import carrental.controller.SessionManager;
 import carrental.ui.element.Button;
 import carrental.ui.element.ButtonWithPreview;
 import carrental.ui.element.Element;
@@ -50,13 +49,6 @@ public class BookingView {
             buttonBack,
             new Text(),
             new Text().setText("Es muss ein Zeitraum ausgewählt werden!").setTextColor(TextColor.ANSI.RED)
-        };
-        Element[] menuElementsNotAvailableForTheDate = new Element[]{
-            new Title().setText(car.name + " mieten"),
-            buttonDateSpan,
-            buttonBack,
-            new Text(),
-            new Text().setText("Das Auto ist in diesem Zeitraum nicht verfügbar!").setTextColor(TextColor.ANSI.RED)
         };
         // menu for dates selected
         Element[] menuElementsDateSelected = new Element[]{
