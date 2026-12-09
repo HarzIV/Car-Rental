@@ -14,6 +14,7 @@ public enum Screen {
     CAR_DETAILS,
     FILTERS,
     BOOKING,
+    BLOCKING,
     ADD_CAR,
     REMOVE_CAR,
     STATISTICS,

@@ -80,8 +80,7 @@ public class DetailedCarView {
                 return MenuAction.BOOK;
             } else if (canBlock && type == KeyType.Character
                     && Character.toLowerCase(key.getCharacter()) == 's') {
-                // TODO: Connect the block action once the backend is available.
-                meldung = "Sperren noch nicht verfügbar: Backend fehlt.";
+                return MenuAction.BLOCK;
             }
         }
     }

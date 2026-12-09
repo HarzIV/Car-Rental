@@ -547,7 +547,6 @@ public class CarRepository {
                 JsonArray timeSpans = object.getAsJsonArray("timeSpans");
                 
                 for (JsonElement timeSpan : timeSpans) {
-                    System.out.println("here");
                     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
                     LocalDate from = LocalDate.parse(timeSpan.getAsJsonObject().get("from").getAsString(), formatter);

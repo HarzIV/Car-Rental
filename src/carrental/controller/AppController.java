@@ -78,6 +78,7 @@ public class AppController {
                     case CAR_LIST -> handleCarList();
                     case CAR_DETAILS -> handleCarDetails();
                     case BOOKING -> handleBooking();
+                    case BLOCKING -> handleBlocking();
                     case CREATE_USER -> handleCreateUser();
                     case ADD_CAR -> handleAddCar();
                     case FINANCIALS -> handleFinances();
@@ -142,6 +143,7 @@ public class AppController {
         switch (action) {
             case BACK -> screens.pop();
             case BOOK -> screens.push(Screen.BOOKING);
+            case BLOCK -> screens.push(Screen.BLOCKING);
         }
     }
 
@@ -150,8 +152,13 @@ public class AppController {
         screens.pop();
     }
 
+    private void handleBlocking() throws IOException {
+        BlockCarView.show(terminalScreen, session.getCurrentUser().getUserName());
+        screens.pop();
+    }
+
     private void handleCreateUser() throws IOException {
-        MenuAction action = CreateUser.show(terminalScreen, session.getCurrentUser());
+        CreateUser.show(terminalScreen, session.getCurrentUser());
         screens.pop();
     }
 

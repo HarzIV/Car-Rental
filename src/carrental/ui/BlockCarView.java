@@ -83,7 +83,7 @@ public class BlockCarView {
             if (key.getKeyType() == KeyType.Enter) {
                 if (element == buttonDateSpan) {
                     // date range selection
-                    dateRange = TimeSpanInput.get(screen);
+                    dateRange = TimeSpanInput.get(screen, CarRepository.getUnavailableDays(car), true);
                 }
                 else if (element == buttonRent) {
                     // blocking process with confirmation before

@@ -27,10 +27,13 @@ public class TimeSpanInput {
       * @param screen  The current terminal screen of type com.googlecode.lanterna.screen.Screen.
       * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
       *                         exclude days.
+      * @param allowSelectingUnavailableDays
       * @return Returns a date range of type DateRange.
       */
-    private static DateRange selectDateRange(Screen screen, LocalDate[] unavailableDays) throws IOException {
-        if (unavailableDays == null) {
+    private static DateRange selectDateRange(Screen screen, LocalDate[] unavailableDays, boolean allowSelectingUnavailableDays) throws IOException {
+        LocalDate[] shownUnavailableDays = unavailableDays;
+        
+        if (unavailableDays == null || allowSelectingUnavailableDays) {
             unavailableDays = new LocalDate[0];
         }
 
@@ -38,9 +41,11 @@ public class TimeSpanInput {
         LocalDate selectedDate = LocalDate.now();
         LocalDate startDate = null;
 
+        selectedDate = getNextAvailable(selectedDate, shownUnavailableDays, KeyType.ArrowRight);
+
         while (true) {
             // drawing the calendar
-            drawCalendar(screen, selectedDate, startDate, unavailableDays);
+            drawCalendar(screen, selectedDate, startDate, shownUnavailableDays);
 
             KeyStroke key = screen.readInput();
 
@@ -137,11 +142,20 @@ public class TimeSpanInput {
         }
     }
 
+    /**
+      * Get the next possible date for the key input. 
+      * @param current  The current date the cursor is on
+      * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
+      *                         exclude days.
+      * @param input  The keyboard input
+      * @return Returns the next possible day. If theres none, it returns null.
+      */
     private static LocalDate getNextAvailable(LocalDate current, LocalDate[] unavailableDays, KeyType input) {
         if (current.isBefore(LocalDate.now())) {
             return null;
         }
 
+        // search the next possible day
         while (Arrays.asList(unavailableDays).contains(current)) {
             switch (input) {
                 case ArrowLeft -> current = current.minusDays(1);
@@ -249,8 +263,13 @@ public class TimeSpanInput {
                 g.putString(x, y, " " + label + " ");
 
             } 
-            else if (date.isBefore(LocalDate.now()) || Arrays.asList(unavailableDays).contains(date)) {
-                // dates before today or unavailable days
+            else if (date.isBefore(LocalDate.now())) {
+                // dates before today
+                g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
+                g.putString(x, y, " " + label + " ");
+            } 
+            else if (Arrays.asList(unavailableDays).contains(date)) {
+                // unavailable days
                 g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
                 g.putString(x, y, " " + label + " ");
             } 
@@ -290,7 +309,7 @@ public class TimeSpanInput {
       */
     public static DateRange get(Screen screen) {
         try {
-            return selectDateRange(screen, new LocalDate[0]);
+            return selectDateRange(screen, new LocalDate[0], false);
         }
         catch (Exception e) {
             return null;
@@ -307,7 +326,25 @@ public class TimeSpanInput {
       */
     public static DateRange get(Screen screen, LocalDate[] unavailableDays) {
         try {
-            return selectDateRange(screen, unavailableDays);
+            return selectDateRange(screen, unavailableDays, false);
+        }
+        catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+      * Select a date range. Returns when user is done selecting.
+      * @param screen The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
+      *                         exclude days.
+      * @param allowSelectingUnavailableDays
+      * @return Returns either the date range of type DateRange, or {@code null}, if an exception 
+      *         occurs or the menu is closed with Escape or EOF.
+      */
+    public static DateRange get(Screen screen, LocalDate[] unavailableDays, boolean allowSelectingUnavailableDays) {
+        try {
+            return selectDateRange(screen, unavailableDays, allowSelectingUnavailableDays);
         }
         catch (Exception e) {
             return null;

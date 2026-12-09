@@ -12,6 +12,7 @@ public enum MenuAction {
     FILTER("Filtern"),
     DETAILS("Details anzeigen"),
     BOOK("Buchen"),
+    BLOCK("Sperren"),
     ADD_CAR("Auto hinzufügen"),
     REMOVE_CAR("Auto entfernen"),
     FINANCES("Finanzen"),
