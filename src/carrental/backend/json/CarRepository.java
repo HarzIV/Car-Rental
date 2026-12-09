@@ -139,7 +139,7 @@ public class CarRepository {
      */
     //TODO : Add a functionality for the role parameter
     
-    public static boolean checkIfCarisCurrentlyAvailable(Car car, Role role) throws IOException {
+    public static boolean checkIfCarisCurrentlyAvailable(Car car) throws IOException {
         Instant timeOfCheck = Instant.now();
         String plate = car.numberPlate;
 

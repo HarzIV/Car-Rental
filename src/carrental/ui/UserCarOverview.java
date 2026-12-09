@@ -20,10 +20,16 @@ public class UserCarOverview {
     public static final int BACK = -1;
     public static final int OPEN_FILTER = -2;
 
+    /**
+     * This method handles the CarOverview UI
+     * @param screen screen object
+     * @param carList every car that should show up
+     * @param initialIndex standard highlighted car
+     * @return index of selected car in carList
+     * @throws IOException
+     */
     public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
         int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
-
-        //Selection.get(screen, "", null, null);
 
         while (true) {
             screen.doResizeIfNecessary();
@@ -34,8 +40,7 @@ public class UserCarOverview {
                 g.putString(2, 1, "Keine Autos vorhanden. [ESC] Zurück");
             }
             for (int i = 0; i < carList.length; i++) {
-                // TODO: Session role must be implemented later
-                if (CarRepository.checkIfCarisCurrentlyAvailable(carList[i], null)) {
+                if (CarRepository.checkIfCarisCurrentlyAvailable(carList[i])) {
                     if (i == selected) {
                         g.setForegroundColor(TextColor.ANSI.WHITE);
                         g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
@@ -46,16 +51,18 @@ public class UserCarOverview {
                 } else {
                     if (i == selected) {
                         g.setForegroundColor(TextColor.ANSI.RED);
-                        g.putString(2, i + 1, "> " + carList[i].name, SGR.REVERSE);
+                        g.putString(2, i + 1, "> " + carList[i].name + "    (Aktuell nicht verfügbar)", SGR.REVERSE);
                     } else {
                         g.setForegroundColor(TextColor.ANSI.RED);
-                        g.putString(2, i + 1, "  " + carList[i].name);
+                        g.putString(2, i + 1, "  " + carList[i].name + "    (Aktuell nicht verfügbar)");
                     }
                 }
             }
             screen.refresh();
 
-            KeyStroke key = screen.readInput(); // wartet auf Taste
+            //Handle input
+
+            KeyStroke key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
