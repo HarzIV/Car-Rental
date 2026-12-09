@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
+import java.util.Arrays;
 import java.util.Locale;
 
 import com.googlecode.lanterna.SGR;
@@ -24,16 +25,22 @@ public class TimeSpanInput {
     /**
       * The main method for selecting the date range.
       * @param screen  The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
+      *                         exclude days.
       * @return Returns a date range of type DateRange.
       */
-    private static DateRange selectDateRange(Screen screen) throws IOException {
+    private static DateRange selectDateRange(Screen screen, LocalDate[] unavailableDays) throws IOException {
+        if (unavailableDays == null) {
+            unavailableDays = new LocalDate[0];
+        }
+
         // first possible date is today
         LocalDate selectedDate = LocalDate.now();
         LocalDate startDate = null;
 
         while (true) {
             // drawing the calendar
-            drawCalendar(screen, selectedDate, startDate);
+            drawCalendar(screen, selectedDate, startDate, unavailableDays);
 
             KeyStroke key = screen.readInput();
 
@@ -42,6 +49,8 @@ public class TimeSpanInput {
             }
 
             KeyType type = key.getKeyType();
+
+            LocalDate oldSelectedDate = selectedDate.plusDays(0);
 
             // selecting the date with arrow keys
             switch (type) {
@@ -76,6 +85,10 @@ public class TimeSpanInput {
                     break;
 
                 case Escape:
+                    if (startDate != null) {
+                        startDate = null;
+                        break;
+                    } 
                 case EOF:
                     return null;
 
@@ -87,14 +100,30 @@ public class TimeSpanInput {
             if (selectedDate != null &&
                 !selectedDate.isAfter(LocalDate.now().minusDays(1))) {
 
-                selectedDate = LocalDate.now();    
+                selectedDate = LocalDate.now();
+            }
+
+            // prevents selecting unavailable days
+            else if (Arrays.asList(unavailableDays).contains(selectedDate)) {
+                selectedDate = oldSelectedDate;
             }
 
             // prevent selecting a second date smaller than the start date
-            if (startDate != null &&
+            else if (startDate != null &&
                 selectedDate.isBefore(startDate)) {
 
                 selectedDate = startDate.plusDays(0);
+            }
+
+            // check if the span includes unavailable days
+            else if (startDate != null) {
+                for (LocalDate current = startDate.plusDays(0);
+                    !current.isAfter(selectedDate);
+                    current = current.plusDays(1)) {
+                    if (Arrays.asList(unavailableDays).contains(current)) {
+                        selectedDate = oldSelectedDate;
+                    }
+                }
             }
         }
     }
@@ -104,8 +133,14 @@ public class TimeSpanInput {
       * @param screen       The current terminal screen of type com.googlecode.lanterna.screen.Screen.
       * @param selectedDate The currently selected date of type java.time.LocalDate.
       * @param startDate    The first selected date. Pass {@code null}, if no date is already selected.
+      * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
+      *                         exclude days.
       */
-    private static void drawCalendar(Screen screen, LocalDate selectedDate, LocalDate startDate) throws IOException {
+    private static void drawCalendar(Screen screen, LocalDate selectedDate, LocalDate startDate, LocalDate[] unavailableDays) throws IOException {
+        if (unavailableDays == null) {
+            unavailableDays = new LocalDate[0];
+        }
+
         screen.clear();
 
         TextGraphics g = screen.newTextGraphics();
@@ -184,8 +219,8 @@ public class TimeSpanInput {
                 g.putString(x, y, " " + label + " ");
 
             } 
-            else if (date.isBefore(LocalDate.now())) {
-                // dates before today
+            else if (date.isBefore(LocalDate.now()) || Arrays.asList(unavailableDays).contains(date)) {
+                // dates before today or unavailable days
                 g.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
                 g.putString(x, y, " " + label + " ");
             } 
@@ -225,7 +260,24 @@ public class TimeSpanInput {
       */
     public static DateRange get(Screen screen) {
         try {
-            return selectDateRange(screen);
+            return selectDateRange(screen, new LocalDate[0]);
+        }
+        catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+      * Select a date range. Returns when user is done selecting.
+      * @param screen The current terminal screen of type com.googlecode.lanterna.screen.Screen.
+      * @param unavailableDays  An array containing excluded days. Give {@code null} an array of size 0 to not
+      *                         exclude days.
+      * @return Returns either the date range of type DateRange, or {@code null}, if an exception 
+      *         occurs or the menu is closed with Escape or EOF.
+      */
+    public static DateRange get(Screen screen, LocalDate[] unavailableDays) {
+        try {
+            return selectDateRange(screen, unavailableDays);
         }
         catch (Exception e) {
             return null;
