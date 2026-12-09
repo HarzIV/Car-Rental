@@ -37,7 +37,7 @@ public class UserCarOverview {
             TextGraphics g = screen.newTextGraphics();
 
             if (carList.length == 0) {
-                g.putString(2, 1, "Keine Autos vorhanden. [ESC] Zurück");
+                g.putString(2, 1, "Keine Autos vorhanden.");
             }
             for (int i = 0; i < carList.length; i++) {
                 if (CarRepository.checkIfCarisCurrentlyAvailable(carList[i])) {
@@ -58,6 +58,12 @@ public class UserCarOverview {
                     }
                 }
             }
+            g.setForegroundColor(TextColor.ANSI.WHITE);
+            int hintRow = Math.max(1, carList.length) + 2;
+            if (carList.length > 0) {
+                g.putString(2, hintRow++, "[↑/↓] Auswählen   [Enter] Fahrzeugdetails");
+            }
+            g.putString(2, hintRow, "[F] Filter   [ESC] Zurück");
             screen.refresh();
 
             //Handle input

@@ -133,7 +133,7 @@ public class AppController {
     }
 
     private void handleCarDetails() throws IOException {
-        DetailedCarView.show(terminalScreen, visibleCars, selectedCarIndex);
+        DetailedCarView.show(terminalScreen, visibleCars, selectedCarIndex, session.getCurrentUser());
         screens.pop();
     }
 

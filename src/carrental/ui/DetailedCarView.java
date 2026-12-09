@@ -3,13 +3,14 @@ package carrental.ui;
 import java.io.IOException;
 import java.util.Locale;
 
-import carrental.backend.Car;
-
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+
+import carrental.backend.Car;
+import carrental.backend.User;
 
 public class DetailedCarView {
 
@@ -30,19 +31,22 @@ public class DetailedCarView {
      * @param screen Screen object
      * @param cars every car that should show up
      * @param index selected car
+     * @param currentUser logged-in user, used to determine staff actions
      * @throws IOException
      */
-    public static void show(Screen screen, Car[] cars, int index) throws IOException {
+    public static void show(Screen screen, Car[] cars, int index, User currentUser) throws IOException {
         if (cars.length == 0) {
             return;
         }
         index = Math.max(0, Math.min(index, cars.length - 1));
         String meldung = "";
+        boolean canBlock = currentUser != null
+                && (currentUser.getRole() == User.Role.ADMIN || currentUser.getRole() == User.Role.EMPLOYEE);
 
         while (true) {
             screen.doResizeIfNecessary();
             screen.clear();
-            draw(screen.newTextGraphics(), cars[index], meldung);
+            draw(screen.newTextGraphics(), cars[index], meldung, canBlock);
             screen.refresh();
 
             KeyStroke key = screen.readInput();
@@ -59,11 +63,15 @@ public class DetailedCarView {
             } else if (type == KeyType.Character
                     && Character.toLowerCase(key.getCharacter()) == 'b') {
                 meldung = "Buchung noch nicht verfügbar: Backend fehlt.";
+            } else if (canBlock && type == KeyType.Character
+                    && Character.toLowerCase(key.getCharacter()) == 's') {
+                // TODO: Connect the block action once the backend is available.
+                meldung = "Sperren noch nicht verfügbar: Backend fehlt.";
             }
         }
     }
 
-    private static void draw(TextGraphics g, Car c, String meldung) {
+    private static void draw(TextGraphics g, Car c, String meldung, boolean canBlock) {
         int y = 0;
 
         line(g, y++, "=");
@@ -93,6 +101,9 @@ public class DetailedCarView {
                 "Status:   Unbekannt"));
         line(g, y++, "=");
         row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
+        if (canBlock) {
+            row(g, y++, " [S] Fahrzeug sperren");
+        }
         line(g, y++, "=");
 
         g.putString(1, y, meldung, SGR.BOLD);
