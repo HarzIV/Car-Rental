@@ -16,9 +16,6 @@ import carrental.ui.element.Button;
 import carrental.ui.element.Text;
 
 public class AddCars {
-    // Set to red at the beginning, to signal that this is only an example
-    // private static TextColor entryFieldColor = TextColor.ANSI.RED;
-    
     private static final String[] inputNames = {
         "Age requirements:       ",
         "Brand:                  ",
@@ -65,12 +62,21 @@ public class AddCars {
         "GO BACK"
     };
 
+    /**
+     * Clears all inputs in the given array, by setting them to ""
+     * @param inputs
+     */
     private static void clearInputs(Input[] inputs) {
         for (Input input : inputs) {
             input.setInput("");
         }
     }
 
+    /**
+     * Show the UI page to add cars.
+     * @param screen
+     * @throws IOException
+     */
     public static void show(Screen screen) throws IOException {
         Element title = new Title().setText("Create new Car");
         
