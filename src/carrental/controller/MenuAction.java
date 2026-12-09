@@ -1,5 +1,10 @@
 package carrental.controller;
 
+/**
+ * Identifies user actions returned by the application's menus.
+ * 
+ * <p>Each action has a German display label returned by {@link #toString()}.
+ */
 public enum MenuAction {
     LOGIN("Anmelden"),
     SHOW_CARS("Autos anzeigen"),
@@ -22,7 +27,12 @@ public enum MenuAction {
     MenuAction(String label) {
         this.label = label;
     }
-
+    
+    /**
+     * Returns the action's display label.
+     *
+     * @return the German menu label
+     */
     @Override
     public String toString() {
         return label;

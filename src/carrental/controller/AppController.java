@@ -1,3 +1,10 @@
+/**
+ * Coordinates navigation between the application's terminal screens.
+ * 
+ * <p> Screens are managed via a stack, one login session is shared by views 
+ * and all views use the same Lanterna screen.
+ */
+
 package carrental.controller;
 
 import java.io.IOException;
@@ -28,13 +35,27 @@ public class AppController {
     private final com.googlecode.lanterna.screen.Screen terminalScreen;
     private int selectedCarIndex;
 
-
+    /**
+     * Creates a controller with the login screen as its initial view.
+     * 
+     * @param cars vehicles available for browsing
+     * @param terminalScreen the initialized and started Lanterna screen
+     */
     public AppController(Car[] cars, com.googlecode.lanterna.screen.Screen terminalScreen) {
         this.cars = cars;
         this.terminalScreen = terminalScreen;
         screens.push(Screen.LOGIN);
     }
 
+    /**
+     * Runs the navigation loop until the screen stack is empty or an
+     * end-of-input event is detected.
+     * 
+     * <p>The current session is cleared when the loop finishes, including
+     * when a view throws an exception.
+     * 
+     * @throws IOException if terminal input or output, or a view's file operation, fails
+     */
     public void run() throws IOException {
         terminalScreen.setCursorPosition(null);
         try {
@@ -128,6 +149,9 @@ public class AppController {
         screens.pop();
     }
 
+    /**
+     * Clears the current session and resets navigation to the login screen.
+     */
     private void logout() {
         session.logout();
         screens.clear();
