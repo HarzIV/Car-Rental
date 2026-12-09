@@ -537,11 +537,12 @@ public class CarRepository {
         for (JsonElement element : root.getAsJsonArray("notAvailable")) {
             JsonObject object = element.getAsJsonObject();
 
-            if (object.get("numberPlate").equals(car.numberPlate)) {
-                JsonArray timeSpans = object.getAsJsonArray();
+            if (object.get("numberPlate").getAsString().equals(car.numberPlate)) {
+                JsonArray timeSpans = object.getAsJsonArray("timeSpans");
                 
                 for (JsonElement timeSpan : timeSpans) {
-                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+                    System.out.println("here");
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
                     LocalDate from = LocalDate.parse(timeSpan.getAsJsonObject().get("from").getAsString(), formatter);
                     LocalDate to = LocalDate.parse(timeSpan.getAsJsonObject().get("to").getAsString(), formatter);

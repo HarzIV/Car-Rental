@@ -100,12 +100,21 @@ public class TimeSpanInput {
             if (selectedDate != null &&
                 !selectedDate.isAfter(LocalDate.now().minusDays(1))) {
 
-                selectedDate = LocalDate.now();
+                selectedDate = oldSelectedDate;
             }
 
             // prevents selecting unavailable days
-            else if (Arrays.asList(unavailableDays).contains(selectedDate)) {
-                selectedDate = oldSelectedDate;
+            else if (startDate == null &&
+                Arrays.asList(unavailableDays).contains(selectedDate)) {
+
+                LocalDate next = getNextAvailable(selectedDate, unavailableDays, key.getKeyType());
+
+                if (next != null) {
+                    selectedDate = next;
+                }
+                else {
+                    selectedDate = oldSelectedDate;
+                }
             }
 
             // prevent selecting a second date smaller than the start date
@@ -126,6 +135,27 @@ public class TimeSpanInput {
                 }
             }
         }
+    }
+
+    private static LocalDate getNextAvailable(LocalDate current, LocalDate[] unavailableDays, KeyType input) {
+        if (current.isBefore(LocalDate.now())) {
+            return null;
+        }
+
+        while (Arrays.asList(unavailableDays).contains(current)) {
+            switch (input) {
+                case ArrowLeft -> current = current.minusDays(1);
+                case ArrowRight -> current = current.plusDays(1);
+                case ArrowUp -> current = current.minusWeeks(1);
+                case ArrowDown -> current = current.plusWeeks(1);
+            }
+
+            if (current.isBefore(LocalDate.now())) {
+                return null;
+            }
+        }
+
+        return current;
     }
 
     /**

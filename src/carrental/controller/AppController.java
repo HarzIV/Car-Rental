@@ -146,7 +146,7 @@ public class AppController {
     }
 
     private void handleBooking() throws IOException {
-        BlockCarView.show(terminalScreen, session.getCurrentUser().getUserName());
+        BookingView.show(terminalScreen, session.getCurrentUser().getUserName());
         screens.pop();
     }
 

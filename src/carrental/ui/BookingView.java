@@ -112,7 +112,7 @@ public class BookingView {
             if (key.getKeyType() == KeyType.Enter) {
                 if (element == buttonDateSpan) {
                     // date range selection
-                    dateRange = TimeSpanInput.get(screen);
+                    dateRange = TimeSpanInput.get(screen, CarRepository.getUnavailableDays(car));
                 }
                 else if (element == buttonRent) {
                     // booking process with confirmation before
