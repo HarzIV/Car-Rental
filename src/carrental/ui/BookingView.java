@@ -120,10 +120,9 @@ public class BookingView {
 
                     if (confirmation) {
                         // book here
-                        boolean result = CarRepository.isCarAvailable(car, dateRange);
+                        boolean result = CarRepository.bookCar(car, username, dateRange, totalPrice);
 
                         if (result) {
-                            CarRepository.bookCar(car.numberPlate, username, dateRange, totalPrice);
                             InfoBox.show(screen, "Buchung", "Ihre Buchung ist bestätigt.");
                         }
                         else {

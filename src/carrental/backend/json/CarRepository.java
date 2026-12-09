@@ -24,8 +24,6 @@ import javax.management.relation.Role;
 
 import carrental.backend.Car;
 
-import carrental.backend.CarFilter;
-import carrental.backend.DateRange;
 
 public class CarRepository {
     private static final Path CARS_JSON_PATH = Path.of("data/cars.json");
@@ -291,7 +289,7 @@ public class CarRepository {
      * @return if it worked or not
      * @throws IOException
      */
-    public static boolean bookCar(String numberplate, String username, DateRange daterange, double totalPrice)
+    public static boolean bookCar(Car carObject, String username, DateRange daterange, double totalPrice)
             throws IOException {
         JsonObject newTimespan = new JsonObject();
         // Numberplate
@@ -300,7 +298,11 @@ public class CarRepository {
         // reason Array
         // Username Array
 
-        // TODO: if car is booked return false
+        if (!isCarAvailable(carObject, daterange)) {
+            return false;
+        }
+
+        String numberplate = carObject.numberPlate;
 
         if (!isCarInList(numberplate)) {
             JsonObject newCar = new JsonObject();
