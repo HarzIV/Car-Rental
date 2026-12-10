@@ -57,9 +57,9 @@ public class AddCars {
     };
 
     private static final String[] buttonNames = {
-        "SAVE NEW CAR",
-        "RESET ALL OPTIONS",
-        "GO BACK"
+        "Neues Auto speichern",
+        "Zurücksetzen",
+        "Zurück"
     };
 
     /**
