@@ -17,20 +17,20 @@ import carrental.ui.element.Text;
 
 public class AddCars {
     private static final String[] inputNames = {
-        "Age requirements:       ",
-        "Brand:                  ",
-        "Category:               ",
-        "Usage per 100km:        ",
-        "Required deposit:       ",
-        "Door count:             ",
-        "Force in HP:            ",
-        "Max kilometers per day: ",
-        "Motor:                  ",
-        "Name:                   ",
-        "Plate number:           ",
-        "Daily rate:             ",
-        "Seat count:             ",
-        "Transmition type:       ",
+        "Mindestalter:               ",
+        "Marke:                      ",
+        "Kategorie:                  ",
+        "Verbrauch pro 100km         ",
+        "Kaution:                    ",
+        "Türen:                      ",
+        "Leistung in HP:             ",
+        "Maximale Kilometer pro Tag: ",
+        "Motor:                      ",
+        "Name:                       ",
+        "Nummernschild:              ",
+        "Preis pro Tag:              ",
+        "Sitze:                      ",
+        "Getriebe:                   ",
     };
 
     private static enum InputType {
