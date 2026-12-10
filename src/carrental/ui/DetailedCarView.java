@@ -36,9 +36,9 @@ public class DetailedCarView {
     /**
      * Shows a detailed view of the selected car.
      * 
-     * @param screen Screen object
-     * @param cars every car that should show up
-     * @param index selected car
+     * @param screen      Screen object
+     * @param cars        every car that should show up
+     * @param index       selected car
      * @param currentUser logged-in user, used to determine staff actions
      * @return the navigation action selected by the user
      * @throws IOException
@@ -53,6 +53,7 @@ public class DetailedCarView {
         boolean canBlock = currentUser != null
                 && (currentUser.getRole() == User.Role.ADMIN || currentUser.getRole() == User.Role.EMPLOYEE);
 
+        // Main loop to draw options
         while (true) {
             screen.doResizeIfNecessary();
             screen.clear();
@@ -61,22 +62,21 @@ public class DetailedCarView {
 
             lastSelected = cars[index];
 
+            // handle input
             KeyStroke key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
             if (type == KeyType.Escape || type == KeyType.EOF) {
-                return MenuAction.BACK; // zurück zur Liste
-            }
-            else if (type == KeyType.ArrowLeft) {
+                return MenuAction.BACK;
+            } else if (type == KeyType.ArrowLeft) {
                 index = (index - 1 + cars.length) % cars.length;
                 meldung = "";
-            }
-            else if (type == KeyType.ArrowRight) {
+            } else if (type == KeyType.ArrowRight) {
                 index = (index + 1) % cars.length;
                 meldung = "";
             } else if (type == KeyType.Character
                     && (Character.toLowerCase(key.getCharacter()) == 'b'
-                    || Character.toLowerCase(key.getCharacter()) == 'm')) {
+                            || Character.toLowerCase(key.getCharacter()) == 'm')) {
                 return MenuAction.BOOK;
             } else if (canBlock && type == KeyType.Character
                     && Character.toLowerCase(key.getCharacter()) == 's') {
@@ -114,7 +114,7 @@ public class DetailedCarView {
         row(g, y++, columns(" Mindestalter: " + c.ageRequirement,
                 "Status:   Unbekannt"));
         line(g, y++, "=");
-        row(g, y++, spread(" [M] Jetzt mieten", "[<] Vorheriges   [>] Nächstes "));
+        row(g, y++, spread(" [B] Jetzt buchen", "[<] Vorheriges   [>] Nächstes "));
         if (canBlock) {
             row(g, y++, " [S] Fahrzeug sperren");
         }
@@ -130,7 +130,9 @@ public class DetailedCarView {
         g.putString(0, y, "+" + zeichen.repeat(INNER) + "+");
     }
 
-    /** Inhaltszeile mit Rahmen; wird auf die feste Breite aufgefüllt bzw. gekürzt. */
+    /**
+     * Calculate row width
+     */
     private static void row(TextGraphics g, int y, String text) {
         g.putString(0, y, "|" + fit(text, INNER) + "|");
     }

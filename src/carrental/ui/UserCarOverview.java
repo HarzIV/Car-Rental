@@ -26,6 +26,7 @@ public class UserCarOverview {
     public static int selectCar(Screen screen, Car[] carList, int initialIndex) throws IOException {
         int selected = carList.length == 0 ? 0 : Math.max(0, Math.min(initialIndex, carList.length - 1));
 
+        // Main loop to draw options
         while (true) {
             screen.doResizeIfNecessary();
             screen.clear();

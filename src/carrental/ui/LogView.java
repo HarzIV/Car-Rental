@@ -26,6 +26,7 @@ public class LogView {
 
         int offset = 0;
 
+        // Main loop to draw options
         while (true) {
             TerminalSize size = screen.doResizeIfNecessary();
             if (size == null) {
@@ -44,6 +45,7 @@ public class LogView {
             screen.clear();
             tg.putString(1, 0, "Buchungslog");
 
+            // draw calculated wrapped text
             for (int i = 0; i < visibleRows && offset + i < lines.size(); i++) {
                 tg.putString(1, headerRows + i, lines.get(offset + i));
             }
@@ -52,6 +54,7 @@ public class LogView {
                     "↑/↓ scrollen, PgUp/PgDn blättern, Esc zurück  (" + (offset + 1) + "/" + (maxOffset + 1) + ")");
             screen.refresh();
 
+            // handle input
             KeyStroke key = screen.readInput();
             if (key == null) continue;
 

@@ -26,7 +26,7 @@ public class UserMainPage {
         List<MenuAction> options = new ArrayList<>();
         options.add(MenuAction.SHOW_CARS);
 
-        //Add options depending on the role
+        // Add options depending on the role
         switch (role) {
             case CLIENT:
                 break;
@@ -50,6 +50,7 @@ public class UserMainPage {
         options.add(MenuAction.QUIT);
         int selected = 0;
 
+        // Main loop to draw options
         while (true) {
             screen.doResizeIfNecessary();
             screen.clear();
@@ -63,6 +64,7 @@ public class UserMainPage {
             }
             screen.refresh();
 
+            // handle input
             var key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
             if (type == KeyType.ArrowUp) {

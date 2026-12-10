@@ -55,6 +55,7 @@ public class CarLeasingApp {
             g.putString(2, formRow + 5, meldung, SGR.BOLD);
             screen.refresh();
 
+            //handle input
             KeyStroke key = screen.readInput();
             KeyType type = key == null ? KeyType.EOF : key.getKeyType();
 
